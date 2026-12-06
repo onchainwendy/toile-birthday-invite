@@ -168,7 +168,7 @@
           setTimeout(function () {
             var letter = $("#letter");
             if (letter) letter.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 1900);
+          }, 3200);
         } else {
           var letter = $("#letter");
           if (letter) letter.scrollIntoView();
