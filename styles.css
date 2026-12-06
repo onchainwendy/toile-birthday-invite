@@ -161,16 +161,16 @@ html, body{ max-width:100%; overflow-x:hidden; }
   position:absolute; inset:0; width:100%; height:100%; object-fit:fill;
   filter:drop-shadow(0 26px 40px rgba(61,90,128,.28));
 }
-/* clip = the envelope pocket area (body of the open envelope). The card rises
-   INSIDE the pocket: starts fully hidden below the pocket lip, ends with its
+/* clip = the envelope pocket opening. The card rises UP through the pocket:
+   starts fully hidden BELOW the pocket lip (inside the envelope), ends with its
    top peeking just above the pocket. Card is rotated 90deg (landscape) and
    rotates back to upright while rising. */
 .envelope-open__liner-clip{
-  position:absolute; left:50%; top:34%; translate:-50% 0;
-  width:98%; height:66%; overflow:hidden; pointer-events:none;
+  position:absolute; left:50%; top:28%; translate:-50% 0;
+  width:98%; height:72%; overflow:hidden; pointer-events:none;
 }
 .envelope-open__liner{
-  position:absolute; left:50%; translate:-50% 0; top:120%;
+  position:absolute; left:50%; translate:-50% 0; top:115%;
   width:74%; aspect-ratio:896/1200;
   transform-origin:50% 50%;
   transition:top 2.3s cubic-bezier(.22,1,.36,1) .5s, transform 2.3s cubic-bezier(.22,1,.36,1) .5s;
@@ -178,7 +178,7 @@ html, body{ max-width:100%; overflow-x:hidden; }
   filter:drop-shadow(0 12px 22px rgba(61,90,128,.25));
 }
 .hero.is-opened .envelope-open__liner{
-  top:30%;
+  top:14%;
   transform:rotate(0deg);
 }
 .envelope-open__liner-img{ width:100%; height:100%; object-fit:fill; }
