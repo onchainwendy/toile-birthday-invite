@@ -137,13 +137,44 @@ html, body{ max-width:100%; overflow-x:hidden; }
           mask-image:radial-gradient(ellipse 120% 90% at 50% 45%, #000 62%, transparent 100%);
 }
 .hero__eyebrow{
-  font-family:var(--serif); font-style:italic;
-  font-size:clamp(1.05rem,3vw,1.35rem); letter-spacing:.08em;
-  color:var(--gold); text-transform:none; padding:0 1em;
+  font-family:var(--serif); font-style:italic; font-weight:600;
+  font-size:clamp(1.6rem,5.5vw,2.4rem); letter-spacing:.05em; line-height:1.2;
+  color:#8a6d2b; text-transform:none; padding:0 1em;
+  text-shadow:0 1px 0 #fffdf8;
+}
+
+.envelope-wrap{ position:relative; width:min(78vw,420px); }
+
+/* opened-envelope state (shown after unsealing) */
+.envelope-open{
+  position:absolute; inset:-8% 0 0; z-index:3; pointer-events:none;
+  display:grid; place-items:center;
+  opacity:0; visibility:hidden;
+  transform:translateY(26px) scale(.92);
+  transition:opacity .8s var(--ease), transform .9s cubic-bezier(.34,1.56,.64,1), visibility 0s .9s;
+}
+.hero.is-opened .envelope-open{ opacity:1; visibility:visible; transform:none; }
+.envelope-open__shell{
+  width:100%;
+  filter:drop-shadow(0 26px 40px rgba(61,90,128,.28));
+}
+.envelope-open__liner-clip{
+  position:absolute; left:50%; bottom:16%; translate:-50% 0;
+  width:60%; aspect-ratio:896/1200; overflow:hidden; pointer-events:none;
+}
+.envelope-open__liner{
+  position:absolute; left:0; top:100%; width:100%;
+  filter:drop-shadow(0 10px 18px rgba(61,90,128,.2));
+  transition:top 1.1s cubic-bezier(.22,.61,.36,1) .35s;
+}
+.hero.is-opened .envelope-open__liner{ top:6%; }
+.hero.is-opened .envelope{
+  opacity:0; transform:scale(.94); visibility:hidden;
+  transition:opacity .55s var(--ease), transform .55s var(--ease), visibility 0s .6s;
 }
 
 .envelope{
-  position:relative; width:min(78vw,420px); aspect-ratio:771/555;
+  position:relative; width:100%; aspect-ratio:771/555;
   transition:transform .6s var(--ease); overflow:visible;
 }
 .envelope:hover{ transform:translateY(-6px) rotate(-.6deg); }
@@ -200,6 +231,8 @@ html, body{ max-width:100%; overflow-x:hidden; }
   font-size:clamp(2.6rem,9vw,5.4rem); color:var(--ink); letter-spacing:.01em;
   text-shadow:0 1px 0 #fff;
 }
+/* cover keeps only: eyebrow, envelope, big title */
+.hero__meta, .hero__scrollcue{ display:none !important; }
 .hero__meta .dot{ font-size:.85rem; letter-spacing:.24em; text-transform:uppercase; color:var(--blue); }
 .hero__scrollcue{
   margin-top:clamp(10px,2vh,20px); display:inline-flex; flex-direction:column; align-items:center; gap:8px;

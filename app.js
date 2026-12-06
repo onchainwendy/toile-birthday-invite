@@ -160,12 +160,15 @@
       env.addEventListener("click", function () {
         if (opened) return; opened = true;
         env.classList.add("is-open");
+        /* swap the sealed envelope for the opened one (shell + risen card) */
+        var hero = env.closest(".hero");
+        if (hero) hero.classList.add("is-opened");
         if (!reduceMotion) {
           burstConfetti();
           setTimeout(function () {
             var letter = $("#letter");
             if (letter) letter.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 650);
+          }, 1900);
         } else {
           var letter = $("#letter");
           if (letter) letter.scrollIntoView();
