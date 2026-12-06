@@ -153,9 +153,18 @@
       }
     }
 
-    /* ---------- envelope open ---------- */
+    /* ---------- envelope open → the letter flies out → home ---------- */
     var env = $("#envelopeBtn");
     var opened = false;
+
+    function leaveForHome() {
+      try { sessionStorage.setItem("envelope", "1"); } catch (e) {}
+      var m = $("#music");
+      if (m && !m.paused) m.pause();
+      document.documentElement.classList.add("is-leaving");
+      setTimeout(function () { window.location.href = "home.html"; }, reduceMotion ? 120 : 600);
+    }
+
     if (env) {
       env.addEventListener("click", function () {
         if (opened) return; opened = true;
@@ -165,16 +174,26 @@
         if (hero) hero.classList.add("is-opened");
         if (!reduceMotion) {
           burstConfetti();
-          setTimeout(function () {
-            var letter = $("#letter");
-            if (letter) letter.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 3200);
+          /* the letter finishes rising at ~2.8s; once it is clear of the
+             envelope it swells and leaves the frame, then the page cuts */
+          setTimeout(function () { if (hero) hero.classList.add("is-flying"); }, 2700);
+          setTimeout(leaveForHome, 4050);
         } else {
-          var letter = $("#letter");
-          if (letter) letter.scrollIntoView();
+          setTimeout(leaveForHome, 250);
         }
       });
     }
+
+    /* coming back with the Back button: the cover may be restored from the
+       back/forward cache mid-flight, veil still up — re-seal it */
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      opened = false;
+      var h = $("#hero");
+      if (h) h.classList.remove("is-opened", "is-flying");
+      if (env) env.classList.remove("is-open");
+      document.documentElement.classList.remove("is-leaving");
+    });
 
     /* ---------- countdown ---------- */
     var target = new Date(PARTY.dateISO).getTime();
@@ -205,7 +224,7 @@
         lastA11y = Date.now();
       }
     }
-    tick(); setInterval(tick, 1000);
+    tick(); if ($("#clock")) setInterval(tick, 1000);
 
     /* ---------- polaroid tilt ---------- */
     if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {

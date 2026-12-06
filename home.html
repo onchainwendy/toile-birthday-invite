@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kien Mattheu — The Invitation</title>
+<meta name="description" content="You are invited to celebrate Kien Mattheu's first birthday. A blue toile keepsake invitation.">
+<meta name="theme-color" content="#f7f3ea">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kien Mattheu — 1st Birthday">
+<meta property="og:description" content="You are invited to a blue-toile first birthday celebration.">
+<meta property="og:image" content="assets/cover-bg.jpg">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f7f3ea'/><path d='M6 12l10 7 10-7' fill='none' stroke='%233a5783' stroke-width='2' stroke-linecap='round'/><rect x='6' y='12' width='20' height='12' rx='2' fill='none' stroke='%233a5783' stroke-width='2'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css?v=31">
+
+<!-- arriving from the cover: start under the paper veil, card still swollen -->
+<script>
+try{
+  if(sessionStorage.getItem("envelope")==="1"){
+    document.documentElement.classList.add("from-cover");
+    sessionStorage.removeItem("envelope");
+  }
+}catch(e){}
+</script>
+</head>
+<body>
+
+<!-- paper grain + ambient toile wash -->
+<div class="grain" aria-hidden="true"></div>
+<div class="toile-bg" aria-hidden="true"></div>
+<div class="toile-wash" aria-hidden="true"></div>
+
+<!-- scroll progress hairline -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- floating sky life (parallax drift) -->
+<div class="sky" aria-hidden="true">
+  <img src="assets/cloud.webp" alt="" class="floaty floaty--c1" data-depth="0.06" decoding="async">
+  <img src="assets/cloud.webp" alt="" class="floaty floaty--c2" data-depth="0.10" decoding="async">
+  <img src="assets/balloon-one.webp" alt="" class="floaty floaty--balloon" data-depth="0.14" decoding="async">
+  <img src="assets/monstera.webp" alt="" class="floaty floaty--leaf" data-depth="0.08" decoding="async">
+</div>
+
+<!-- confetti canvas -->
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<!-- music control (vinyl) -->
+<button class="vinyl" id="vinylBtn" type="button" aria-pressed="false" aria-label="Play background music">
+  <img src="assets/vinyl.webp" alt="" class="vinyl__disc" aria-hidden="true" decoding="async">
+  <span class="vinyl__hub" aria-hidden="true"><img src="assets/vinyl-bow.webp" alt="" class="vinyl__bow" decoding="async"></span>
+  <span class="vinyl__ring" aria-hidden="true"></span>
+</button>
+
+<audio id="music" loop preload="metadata" src="assets/music-box.mp3"></audio>
+
+<!-- paper veil used for the page-to-page match cut -->
+<div class="page-veil" aria-hidden="true"></div>
+
+<main id="top">
+
+  <h1 class="visually-hidden">Kien Mattheu’s First Birthday Invitation</h1>
+
+  <!-- =====================================================
+       1 · THE INVITATION CARD — the letter, now the main page
+       ===================================================== -->
+  <section class="card-section section home-hero" id="letter" aria-label="The invitation">
+    <div class="card-stage">
+      <img src="assets/cloud.webp" alt="" class="card-stage__cloud card-stage__cloud--left" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="assets/cloud.webp" alt="" class="card-stage__cloud card-stage__cloud--right" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="assets/giraffe-standing.webp" alt="" class="card-stage__giraffe" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="assets/elephant.webp" alt="" class="card-stage__elephant" aria-hidden="true" loading="lazy" decoding="async">
+
+      <article class="inv-card" aria-label="Invitation card">
+        <img src="assets/card-toile-frame.webp" alt="" class="inv-card__frame" aria-hidden="true" fetchpriority="high" decoding="async">
+        <img src="assets/bow.webp" alt="" class="inv-card__bow" aria-hidden="true" loading="lazy" decoding="async">
+
+        <div class="inv-card__oval">
+          <p class="inv-card__cue">CALLING ALL</p>
+          <h2 class="inv-card__theme script">Party Animals</h2>
+          <img src="assets/teddy-bear.webp" alt="" class="inv-card__bear" aria-hidden="true" loading="lazy" decoding="async">
+          <p class="inv-card__intro">JOIN US TO CELEBRATE</p>
+          <p class="inv-card__name script"><span data-name>Kien Mattheu</span>’s <span class="inv-card__ord">1<sup>st</sup></span> Birthday</p>
+
+          <div class="inv-card__date">
+            <span class="inv-card__dtag" id="cdDayShort">Thu</span>
+            <span class="inv-card__dnum" id="cdDayNum">7</span>
+            <span class="inv-card__dtag" id="cdMonthShort">Jan</span>
+          </div>
+
+          <p class="inv-card__time" id="cdTime">at 3:00 pm</p>
+          <p class="inv-card__venue" id="cdVenue">143 Villa · Anywhere St.</p>
+        </div>
+      </article>
+    </div>
+
+    <img src="assets/deco-lion.webp" alt="" class="deco deco--lion" aria-hidden="true" loading="lazy" decoding="async">
+  </section>
+
+  <!-- =====================================================
+       2 · COUNTDOWN
+       ===================================================== -->
+  <section class="countdown section" id="countdown" aria-label="Countdown to the party">
+    <div class="countdown__inner reveal">
+      <p class="eyebrow eyebrow--light">the hours are turning</p>
+
+      <div class="clock" id="clock" role="timer" aria-live="off">
+        <div class="unit"><b id="cdDays">0</b><span>days</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdHours">00</b><span>hrs</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdMins">00</b><span>min</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdSecs">00</b><span>sec</span></div>
+      </div>
+
+      <p class="countdown__note" id="cdNote">Counting down to a very special day.</p>
+      <p class="visually-hidden" id="cdA11y" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       3 · THE GALLERY — MEET THE BIRTHDAY BOY
+       ===================================================== -->
+  <section class="gallery section" id="gallery" aria-label="Photos">
+    <header class="section__head reveal">
+      <p class="eyebrow">the little man</p>
+      <h2 class="section__title"><span class="script">Kien Mattheu</span></h2>
+    </header>
+
+    <div class="gallery__stage">
+      <figure class="polaroid polaroid--a reveal" data-tilt>
+        <div class="polaroid__photo">
+          <img src="assets/photo-kien-1.webp" alt="Kien Mattheu looking to the side" loading="lazy" decoding="async">
+        </div>
+        <figcaption>one year of joy</figcaption>
+        <img src="assets/bow.webp" alt="" class="polaroid__bow" aria-hidden="true" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="polaroid polaroid--b reveal" data-tilt>
+        <div class="polaroid__photo">
+          <img src="assets/photo-kien-2.webp" alt="Kien Mattheu laughing with both hands up" loading="lazy" decoding="async">
+        </div>
+        <figcaption>hands up for cake</figcaption>
+      </figure>
+
+      <img src="assets/deco-horse.webp" alt="" class="scene scene--pony" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="assets/elephant.webp" alt="" class="scene scene--elephant reveal" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="assets/teddy-bear.webp" alt="" class="scene scene--teddy reveal" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <img src="assets/deco-rabbit.webp" alt="" class="deco deco--rabbit" aria-hidden="true" loading="lazy" decoding="async">
+  </section>
+
+  <!-- =====================================================
+       4 · THE DETAILS
+       ===================================================== -->
+  <section class="details section" id="details" aria-label="Party details">
+    <img src="assets/giraffe-standing.webp" alt="" class="deco deco--giraffe" aria-hidden="true" loading="lazy" decoding="async">
+    <header class="section__head reveal">
+      <p class="eyebrow">the particulars</p>
+      <h2 class="section__title"><span class="script">All the details</span></h2>
+    </header>
+
+    <div class="details__grid">
+      <article class="dcard reveal" data-reveal-group>
+        <span class="dcard__num">01</span>
+        <h3 class="dcard__title">The gathering</h3>
+        <p class="dcard__body" data-details>Our little one is turning one! Join us for an afternoon of love, laughter and the sweetest memories as we celebrate this milestone together.</p>
+      </article>
+
+      <article class="dcard reveal" data-reveal-group>
+        <span class="dcard__num">02</span>
+        <h3 class="dcard__title">Dress code</h3>
+        <p class="dcard__body" data-dress>Theme: Cool &amp; Fresh. Wear whatever blue feels like you — the softer the better.</p>
+        <ul class="swatches" id="swatches" aria-label="Suggested palette"></ul>
+      </article>
+
+      <article class="dcard reveal" data-reveal-group>
+        <span class="dcard__num">03</span>
+        <h3 class="dcard__title">A gift registry</h3>
+        <p class="dcard__body" data-registry>Your presence is the only gift we ask for. If you’d still like to mark the day, the registry is just a click away.</p>
+        <p class="dcard__cta"><a class="btn btn--ghost" id="registryBtn" href="#" target="_blank" rel="noopener">Visit the registry</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       5 · RSVP
+       ===================================================== -->
+  <section class="rsvp section" id="rsvp" aria-label="Kindly reply">
+    <img src="assets/deco-cake.webp" alt="" class="deco deco--cake" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="rsvp__wrap reveal">
+      <header class="section__head section__head--center">
+        <p class="eyebrow">kindly reply</p>
+        <h2 class="section__title"><span class="script">Will you join us?</span></h2>
+        <p class="rsvp__deadline" id="rsvpDeadline">Kindly reply by December 28</p>
+      </header>
+
+      <form class="rsvp__form" id="rsvpForm" novalidate>
+        <label class="field">
+          <span class="field__label">Your name</span>
+          <input class="field__input" type="text" name="name" autocomplete="name" required>
+        </label>
+
+        <div class="field field--choice">
+          <span class="field__label">Will you be able to attend?</span>
+          <div class="choices" role="radiogroup" aria-label="Will you attend">
+            <label class="choice"><input type="radio" name="attend" value="yes" required><span>Absolutely, wouldn’t miss it</span></label>
+            <label class="choice"><input type="radio" name="attend" value="no"><span>Sending love from afar</span></label>
+          </div>
+        </div>
+
+        <div class="field field--choice">
+          <span class="field__label">Bringing a guest?</span>
+          <div class="choices" role="radiogroup" aria-label="Bringing a guest">
+            <label class="choice"><input type="radio" name="guest" value="yes"><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="guest" value="no" checked><span>No</span></label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Guest name(s)</span>
+          <input class="field__input" type="text" name="guestNames" autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span class="field__label">A sweet note for the baby</span>
+          <textarea class="field__input field__input--area" name="message" rows="2"></textarea>
+        </label>
+
+        <button class="btn btn--solid" type="submit" id="submitBtn">
+          <span class="btn__label">Send my reply</span>
+        </button>
+        <p class="rsvp__privacy">Your reply is seen only by the family hosting the party.</p>
+      </form>
+
+      <div class="rsvp__thanks" id="thanks" hidden>
+        <img src="assets/giraffe-sitting.webp" alt="" class="rsvp__thanks-art" aria-hidden="true" loading="lazy" decoding="async">
+        <h3 class="script">Thank you!</h3>
+        <p id="thanksLine">We can’t wait to celebrate with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="assets/deco-bouquet.webp" alt="" class="deco deco--bouquet" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="footer__bow" aria-hidden="true"><img src="assets/bow.webp" alt="" loading="lazy" decoding="async"></div>
+    <p class="footer__script script">With all our love</p>
+    <p class="footer__name" data-name>Kien Mattheu &amp; family</p>
+    <p class="footer__fine">Hand-touched in blue toile · a one-of-a-kind keepsake</p>
+  </footer>
+
+</main>
+
+<script src="app.js?v=15"></script>
+</body>
+</html>
