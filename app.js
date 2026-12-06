@@ -238,6 +238,7 @@
 
     /* ---------- RSVP ---------- */
     var form = $("#rsvpForm"), thanks = $("#thanks"), thanksLine = $("#thanksLine");
+    var RSVP_ENDPOINT = "https://formspree.io/f/xeakjkez";
     if (form) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -248,12 +249,29 @@
         if (!attend) { toast("Please tell us if you can come"); ok = false; }
         if (!ok) return;
 
-        form.hidden = true;
-        if (thanks) {
-          thanks.hidden = false;
-          if (thanksLine) thanksLine.textContent = name.value.trim() + " — we can’t wait to celebrate with you.";
-        }
-        if (!reduceMotion) burstConfetti();
+        /* send to Formspree (AJAX) */
+        var btn = $("#submitBtn"), label = btn ? btn.querySelector(".btn__label") : null;
+        if (label) label.textContent = "Sending…";
+        if (btn) btn.disabled = true;
+        var payload = new FormData(form);
+        payload.append("_subject", "RSVP — Kien Mattheu's 1st Birthday");
+        fetch(RSVP_ENDPOINT, {
+          method: "POST",
+          body: payload,
+          headers: { "Accept": "application/json" }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("submit failed");
+          form.hidden = true;
+          if (thanks) {
+            thanks.hidden = false;
+            if (thanksLine) thanksLine.textContent = name.value.trim() + " — we can’t wait to celebrate with you.";
+          }
+          if (!reduceMotion) burstConfetti();
+        })["catch"](function () {
+          toast("Hmm, something went wrong — please try again");
+          if (label) label.textContent = "Send my reply";
+          if (btn) btn.disabled = false;
+        });
       });
     }
 
