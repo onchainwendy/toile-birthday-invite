@@ -161,32 +161,25 @@ html, body{ max-width:100%; overflow-x:hidden; }
   position:absolute; inset:0; width:100%; height:100%; object-fit:fill;
   filter:drop-shadow(0 26px 40px rgba(61,90,128,.28));
 }
-/* clip = the envelope pocket opening. The card rises UP through the pocket:
-   starts fully hidden BELOW the pocket lip (inside the envelope), ends with its
-   top peeking just above the pocket. Card is rotated 90deg (landscape) and
-   rotates back to upright while rising. */
-.envelope-open__liner-clip{
-  position:absolute; left:50%; top:28%; translate:-50% 0;
-  width:98%; height:72%; overflow:hidden; pointer-events:none;
-}
+/* The card is sandwiched BETWEEN two copies of the envelope:
+   z1 = full shell (back), z2 = card, z3 = front copy masked to the pocket area.
+   The front copy hides everything below the pocket lip, so the card only shows
+   above the lip -> it truly looks like it is INSIDE the envelope, rising
+   straight up out of the pocket. */
+.envelope-open__shell{ z-index:1; }
 .envelope-open__liner{
-  position:absolute; left:50%; translate:-50% 0; top:115%;
-  width:74%; aspect-ratio:896/1200;
-  transform-origin:50% 50%;
-  transition:top 2.3s cubic-bezier(.22,1,.36,1) .5s, transform 2.3s cubic-bezier(.22,1,.36,1) .5s;
-  transform:rotate(90deg);
+  position:absolute; left:50%; translate:-50% 0; top:135%; z-index:2;
+  width:64%; aspect-ratio:896/1200;
+  transition:top 2.3s cubic-bezier(.22,1,.36,1) .5s;
   filter:drop-shadow(0 12px 22px rgba(61,90,128,.25));
+  pointer-events:none;
 }
-.hero.is-opened .envelope-open__liner{
-  top:14%;
-  transform:rotate(0deg);
-}
+.hero.is-opened .envelope-open__liner{ top:20%; }
 .envelope-open__liner-img{ width:100%; height:100%; object-fit:fill; }
-.envelope-open__card-text{
-  position:absolute; left:0; right:0; top:50%; translate:0 -50%;
-  margin:0; text-align:center; font-family:var(--serif); font-style:italic;
-  font-size:clamp(1.05rem,3.2vw,1.5rem); line-height:1.35; color:#3a5783;
-  padding:0 12%;
+.envelope-open__front{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:fill;
+  z-index:3; pointer-events:none;
+  clip-path:inset(32% 0 0 0);
 }
 /* the cover copy behind the envelope fades away as the letter rises */
 .hero__eyebrow, .hero__title{
