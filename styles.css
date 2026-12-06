@@ -138,7 +138,7 @@ html, body{ max-width:100%; overflow-x:hidden; }
 }
 .hero__eyebrow{
   font-family:var(--serif); font-style:italic; font-weight:600;
-  font-size:clamp(1.6rem,5.5vw,2.4rem); letter-spacing:.05em; line-height:1.2;
+  font-size:clamp(2rem,6.5vw,2.4rem); letter-spacing:.05em; line-height:1.2;
   color:#8a6d2b; text-transform:none; padding:0 1em;
   text-shadow:0 1px 0 #fffdf8;
 }
@@ -291,7 +291,7 @@ html, body{ max-width:100%; overflow-x:hidden; }
   object-fit:fill; z-index:1;
 }
 .inv-card__bow{
-  position:absolute; left:-2%; top:1.5%; width:104%; z-index:4;
+  position:absolute; left:-2%; top:-5%; width:104%; z-index:4;
   pointer-events:none; transform-origin:50% 12%;
 }
 .inv-card__oval{
@@ -508,7 +508,7 @@ html, body{ max-width:100%; overflow-x:hidden; }
   body{ line-height:1.55; }
   .vinyl{ right:14px; bottom:14px; width:58px; height:58px; }
   .hero{ padding:44px var(--gut) 70px; gap:16px; }
-  .hero__eyebrow{ font-size:.68rem; letter-spacing:.22em; }
+  .hero__eyebrow{ font-size:1.6rem; letter-spacing:.1em; }
   .envelope{ width:min(84vw,360px); }
   .letter__frame{ padding:34px 22px; }
   .letter__title .script{ font-size:1.35rem; }
