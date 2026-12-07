@@ -181,6 +181,11 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
    the shell while it waits for its turn to rise */
 .envelope-open__window{
   position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none;
+  /* the last rows of the shell art are transparent, so the liner's leading
+     edge could flash through as a strip under the envelope as the rise
+     starts. The clip is drawn a hair above the floor (and, unlike overflow,
+     clip-path also survives GPU compositing) */
+  clip-path:inset(0 0 12px 0);
 }
 .envelope-open__liner{
   position:absolute; left:50%; translate:-50% 0; top:103%;
@@ -215,7 +220,7 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
 /* flight: once the letter has risen out of the pocket, it swells toward the
    viewer and leaves the frame — the moment the site hands over to home.
    The window opens up so the scaling card is no longer clipped. */
-.hero.is-flying .envelope-open__window{ overflow:visible; }
+.hero.is-flying .envelope-open__window{ overflow:visible; clip-path:none; }
 .hero.is-flying .envelope-open__shell,
 .hero.is-flying .envelope-open__front{ opacity:0; transition:opacity .7s var(--ease); }
 .hero.is-flying .envelope-open__liner{
@@ -492,6 +497,7 @@ html.from-cover .inv-card__oval{ animation:ovalIn .8s var(--ease) .45s both; }
 .deco--giraffe{ left:0; bottom:2%; width:clamp(64px,8.5vw,112px); animation:sceneBob 12s ease-in-out infinite; }
 .deco--cake{ right:-10%; top:110px; width:clamp(84px,11vw,150px); animation-duration:13s; }
 .deco--bouquet{ right:5%; top:12%; width:clamp(72px,9vw,122px); opacity:.92; animation:sceneBob 10s ease-in-out infinite reverse; }
+.deco--balloon{ left:calc((100% - min(94vw,760px)) / 2 - 60px); top:8%; width:clamp(58px,8.5vw,108px); opacity:.9; animation:sceneBob 12s ease-in-out infinite reverse; animation-duration:14s; }
 
 /* ---------- scrollbar in the site's own ink ---------- */
 html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; }
@@ -519,6 +525,18 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 .dcard__title{ font-family:var(--serif); font-weight:600; font-size:1.5rem; color:var(--blue); margin-bottom:12px; }
 .dcard__body{ color:#4a5a75; font-size:.96rem; }
 .dcard__cta{ margin-top:18px; }
+/* little illustration centered above each card's title.
+   No filter here — a filter on a multiply-blended element makes Chrome
+   paint an unblended white square (same lesson as .scene--pony). */
+.dcard__art{
+  display:block; margin:0 auto 16px;
+  width:auto; max-width:92px; max-height:120px; height:auto;
+  pointer-events:none; opacity:.95;
+  mix-blend-mode:multiply;
+  animation:sceneBob 9s ease-in-out infinite;
+}
+.dcard:nth-child(2) .dcard__art{ animation-duration:11s; animation-direction:reverse; }
+.dcard:nth-child(3) .dcard__art{ animation-duration:13s; }
 
 .swatches{ display:flex; gap:14px; margin-top:18px; flex-wrap:wrap; }
 .swatch{ display:flex; flex-direction:column; align-items:center; gap:6px; }
@@ -603,9 +621,15 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .scene--teddy{ display:block; width:clamp(56px,16vw,80px); left:1%; right:auto; bottom:2%; }
   .deco--rabbit{ display:block; width:clamp(46px,13vw,64px); top:2%; right:4%; }
   .deco--lion{ display:block; width:clamp(56px,16vw,82px); right:20%; bottom:2%; }
-  .deco--giraffe{ display:block; width:clamp(46px,13vw,64px); left:auto; right:-1%; top:44px; bottom:auto; }
+  .deco--giraffe{ display:block; width:clamp(46px,13vw,64px); left:auto; right:0; top:44px; bottom:auto; }
   .deco--cake{ display:block; width:clamp(60px,18vw,88px); right:-1%; top:40px; z-index:1; }
   .deco--bouquet{ display:block; width:clamp(50px,14vw,70px); right:4%; top:6px; }
+  /* the "1" balloon becomes a sticker on the first details card's corner
+     instead of sitting on top of the section title */
+  .deco--balloon{ display:block; left:2%; right:auto; top:186px; width:clamp(40px,11vw,54px); z-index:1; }
+  /* details cards stack: one square slot keeps the illustrations and the
+     title baseline aligned from card to card */
+  .dcard__art{ width:92px; height:92px; max-width:none; max-height:none; object-fit:contain; margin-bottom:14px; }
 }
 @media (max-width:560px){
   :root{ --gut:18px; }

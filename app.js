@@ -172,6 +172,18 @@
         /* swap the sealed envelope for the opened one (shell + risen card) */
         var hero = env.closest(".hero");
         if (hero) hero.classList.add("is-opened");
+        /* the opened-envelope composite is a11y-hidden while it is sealed
+           (opacity 0 / visibility hidden). Once the swap starts it must be
+           exposed to the accessibility tree — and hidden again once the page
+           cuts — otherwise a hidden container keeps focus and the browser
+           drops it mid-animation, causing a visible glitch at the seal. */
+        var openEl = $("#envelopeOpen");
+        if (openEl) {
+          openEl.setAttribute("aria-hidden", "false");
+          openEl.addEventListener("transitionend", function () {
+            openEl.setAttribute("aria-hidden", "true");
+          }, { once: true });
+        }
         if (!reduceMotion) {
           burstConfetti();
           /* the letter finishes rising at ~2.8s; once it is clear of the
@@ -192,6 +204,8 @@
       var h = $("#hero");
       if (h) h.classList.remove("is-opened", "is-flying");
       if (env) env.classList.remove("is-open");
+      var openEl = $("#envelopeOpen");
+      if (openEl) openEl.setAttribute("aria-hidden", "true");
       document.documentElement.classList.remove("is-leaving");
     });
 
