@@ -411,8 +411,13 @@ html.from-cover .inv-card__oval{ animation:ovalIn .8s var(--ease) .45s both; }
   /* bigger invitation card — more display area on phones */
   .card-stage{ width:100%; padding:0; }
   .inv-card{ width:100%; max-width:520px; }
-  .card-stage__giraffe{ width:24%; right:-2%; top:-14%; }
-  .card-stage__elephant{ width:23%; left:-2%; bottom:-9%; }
+  /* the card fills the phone's width, so anything beside it hides behind it.
+     Both animals move just outside the card's own box: the giraffe stands on
+     the top edge, the elephant on the leaf below — fully visible at all times.
+     On short phones the free band above the card is small, so the giraffe
+     shrinks to fit it instead of running off-screen */
+  .card-stage__giraffe{ width:18%; right:1%; top:auto; bottom:100%; max-width:calc((100svh - 133.93cqw - 42px) * .208); }
+  .card-stage__elephant{ width:21%; left:1%; bottom:auto; top:100%; margin-top:16px; }
   /* oval gets a wider, taller frame on mobile */
   .inv-card__oval{
     left:10%; right:10%; top:9.5%; bottom:6.5%;
