@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=36">
 
 <!-- arriving from the cover: start under the paper veil, card still swollen -->
 <script>
@@ -158,6 +158,31 @@ try{
   </section>
 
   <!-- =====================================================
+       3b · THE FIRST YEAR — photoshoot album + month journey
+       ===================================================== -->
+  <section class="firstyear section" id="firstyear" aria-label="The first year">
+    <img src="assets/deco-rabbit.webp" alt="" class="deco deco--fy-rabbit" aria-hidden="true" loading="lazy" decoding="async">
+    <header class="section__head section__head--center reveal">
+      <p class="eyebrow">month zero to month eleven</p>
+      <h2 class="section__title"><span class="script">The first year</span></h2>
+      <p class="section__lede">Twelve little months, one enormous adventure — and the studio session that crowned it all.</p>
+    </header>
+
+    <div class="album reveal">
+      <div class="album__head">
+        <h3 class="album__title">The one-year photoshoot</h3>
+        <span class="album__count" id="albumCount"></span>
+      </div>
+      <div class="album__grid" id="albumGrid"></div>
+      <p class="album__hint">Tap any frame to view it full-size</p>
+    </div>
+
+    <div class="journey" id="journey" aria-label="Month by month, zero to eleven">
+      <span class="journey__spine" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- =====================================================
        4 · THE DETAILS
        ===================================================== -->
   <section class="details section" id="details" aria-label="Party details">
@@ -192,6 +217,19 @@ try{
         <p class="dcard__cta"><a class="btn btn--ghost" id="registryBtn" href="#" target="_blank" rel="noopener">Visit the registry</a></p>
       </article>
     </div>
+  </section>
+
+  <!-- =====================================================
+       4b · THE GODPARENTS
+       ===================================================== -->
+  <section class="godparents section" id="godparents" aria-label="Godfather and godmother">
+    <img src="assets/deco-bouquet.webp" alt="" class="deco deco--gp-bouquet" aria-hidden="true" loading="lazy" decoding="async">
+    <header class="section__head section__head--center reveal">
+      <p class="eyebrow">the guiding stars</p>
+      <h2 class="section__title"><span class="script">Godfather &amp; Godmother</span></h2>
+      <p class="section__lede">Two hearts promised to watch over him — beside his parents, always.</p>
+    </header>
+    <div class="gp-grid" id="gpGrid"></div>
   </section>
 
   <!-- =====================================================
@@ -262,6 +300,21 @@ try{
 
 </main>
 
-<script src="app.js?v=16"></script>
+<!-- full-size photo viewer for the album and the journey -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lightbox__scrim" data-lb-close></div>
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" id="lbImg" src="assets/photo-kien-1.webp" alt="">
+    <figcaption class="lightbox__cap">
+      <span class="lightbox__name" id="lbCap"></span>
+      <span class="lightbox__count" id="lbCount"></span>
+    </figcaption>
+    <button class="lightbox__btn lightbox__btn--prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <button class="lightbox__btn lightbox__btn--next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+    <button class="lightbox__btn lightbox__btn--close" id="lbClose" type="button" aria-label="Close viewer">&#215;</button>
+  </figure>
+</div>
+
+<script src="app.js?v=17"></script>
 </body>
 </html>
