@@ -32,6 +32,8 @@
      Godparents & the first year (edit here).
      Design-pass content: swap names, notes and photo paths with the
      real data when it arrives — the layout adapts to any count.
+     Journey frames stay blank while photo is "" — drop a path in and
+     the frame fills itself and opens in the lightbox.
      ------------------------------------------------------------ */
   var GODPARENTS = [
     { role: "Godfather", name: "Leo", relation: "Papa’s eldest brother",
@@ -49,18 +51,18 @@
       { src: "assets/album-bunny-basket.webp", alt: "Toile rabbit in a basket of blooms", cap: "Basket of blooms", tag: "toile · plate iv" }
     ],
     journey: [
-      { m: 0,  title: "Hello, world",        note: "Seven pounds of sleepy perfection; the whole room fell in love at first sight.", art: "assets/teddy-bear.webp" },
-      { m: 1,  title: "First smiles",        note: "A gummy grin at six in the morning — suddenly every sleepless night was worth it.", art: "assets/deco-rabbit.webp" },
-      { m: 2,  title: "Finding his hands",   note: "Ten tiny fingers, discovered one by one, mostly in the middle of feeds.", art: "assets/deco-horse.webp" },
-      { m: 3,  title: "The great giggle",    note: "First real laugh: a sneeze from Papa. We replayed it for a week.", art: "assets/elephant.webp" },
-      { m: 4,  title: "Rolling over",        note: "One brave flip onto his tummy, then a very confused face.", art: "assets/deco-lion.webp" },
-      { m: 5,  title: "Sitting tall",        note: "Propped by cushions, ruling the living room like a small king.", art: "assets/giraffe-sitting.webp" },
-      { m: 6,  title: "First tooth",         note: "One bottom tooth, one week of drool, a drawer full of teething rings.", art: "assets/giraffe-standing.webp" },
-      { m: 7,  title: "Crawling everywhere", note: "Speed-crawling to the one place he shouldn’t: the plant corner.", art: "assets/monstera.webp" },
-      { m: 8,  title: "Pulling to stand",    note: "Up on the sofa edge, wobbling, grinning like he’d climbed Everest.", art: "assets/deco-horse.webp" },
-      { m: 9,  title: "First words-ish",     note: "“Ba-ba-ba” — we chose to hear “baba”. Papa cried a little.", art: "assets/teddy-bear.webp" },
-      { m: 10, title: "Cruising the table",  note: "Two hands on the coffee table, one very determined lap.", art: "assets/deco-rabbit.webp" },
-      { m: 11, title: "Almost one",          note: "First steps holding two fingers, and a cake-smash rehearsal.", art: "assets/elephant.webp" }
+      { m: 0,  note: "Seven pounds of sleepy perfection.", photo: "" },
+      { m: 1,  note: "A gummy grin at six in the morning.", photo: "" },
+      { m: 2,  note: "Ten tiny fingers, discovered one by one.", photo: "" },
+      { m: 3,  note: "First real laugh — at Papa’s sneeze.", photo: "" },
+      { m: 4,  note: "One brave flip onto his tummy.", photo: "" },
+      { m: 5,  note: "Propped by cushions, ruling the room.", photo: "" },
+      { m: 6,  note: "One bottom tooth, one week of drool.", photo: "" },
+      { m: 7,  note: "Speed-crawling straight to the plant corner.", photo: "" },
+      { m: 8,  note: "Up on the sofa edge, grinning like Everest.", photo: "" },
+      { m: 9,  note: "“Ba-ba-ba” — we chose to hear “baba”.", photo: "" },
+      { m: 10, note: "Two hands on the table, one determined lap.", photo: "" },
+      { m: 11, note: "First steps holding two fingers.", photo: "" }
     ]
   };
 
@@ -92,39 +94,35 @@
       });
     });
 
-    /* ---------- godparents portraits ---------- */
+    /* ---------- godparents: one frame, one side per name ---------- */
     var gpGrid = $("#gpGrid");
-    if (gpGrid) {
-      GODPARENTS.forEach(function (g, i) {
-        if (i > 0) {
-          var amp = document.createElement("div");
-          amp.className = "gp-amp reveal"; amp.setAttribute("aria-hidden", "true"); amp.textContent = "&";
-          gpGrid.appendChild(amp);
-        }
-        var card = document.createElement("article");
-        card.className = "gp-card reveal";
-        var bow = document.createElement("img");
-        bow.className = "gp-card__bow"; bow.src = "assets/bow.webp"; bow.alt = "";
-        bow.setAttribute("aria-hidden", "true"); bow.loading = "lazy"; bow.decoding = "async";
-        var frame = document.createElement("div"); frame.className = "gp-card__frame";
+    if (gpGrid && GODPARENTS.length) {
+      var gpBow = document.createElement("img");
+      gpBow.className = "gp-frame__bow"; gpBow.src = "assets/bow.webp"; gpBow.alt = "";
+      gpBow.setAttribute("aria-hidden", "true"); gpBow.loading = "lazy"; gpBow.decoding = "async";
+      gpGrid.appendChild(gpBow);
+      GODPARENTS.forEach(function (g) {
+        var side = document.createElement("article");
+        side.className = "gp-side";
+        var frame = document.createElement("div"); frame.className = "gp-side__frame";
         var ph = document.createElement("img");
         ph.src = g.photo; ph.alt = "Portrait of " + g.name + ", the " + g.role.toLowerCase();
         ph.loading = "lazy"; ph.decoding = "async";
         frame.appendChild(ph);
-        var role = document.createElement("p"); role.className = "gp-card__role"; role.textContent = g.role;
-        var name = document.createElement("h3"); name.className = "gp-card__name"; name.textContent = g.name;
-        var rel = document.createElement("p"); rel.className = "gp-card__relation"; rel.textContent = g.relation;
-        var note = document.createElement("p"); note.className = "gp-card__note"; note.textContent = "“" + g.note + "”";
-        card.appendChild(bow); card.appendChild(frame); card.appendChild(role);
-        card.appendChild(name); card.appendChild(rel); card.appendChild(note);
-        gpGrid.appendChild(card);
+        var role = document.createElement("p"); role.className = "gp-side__role"; role.textContent = g.role;
+        var name = document.createElement("h3"); name.className = "gp-side__name"; name.textContent = g.name;
+        var rel = document.createElement("p"); rel.className = "gp-side__relation"; rel.textContent = g.relation;
+        var note = document.createElement("p"); note.className = "gp-side__note"; note.textContent = "“" + g.note + "”";
+        side.appendChild(frame); side.appendChild(role); side.appendChild(name);
+        side.appendChild(rel); side.appendChild(note);
+        gpGrid.appendChild(side);
       });
     }
 
-    /* ---------- the one-year photoshoot album ---------- */
+    /* ---------- the one-year photoshoot: a swipeable reel ---------- */
     var shootList = FIRST_YEAR.shoot.map(function (p) { return { src: p.src, alt: p.alt, cap: p.cap }; });
-    var albumGrid = $("#albumGrid"), albumCount = $("#albumCount");
-    if (albumGrid) {
+    var albumTrack = $("#albumTrack"), albumCount = $("#albumCount");
+    if (albumTrack) {
       FIRST_YEAR.shoot.forEach(function (p, i) {
         var a = document.createElement("a");
         a.className = "album__item"; a.href = p.src;
@@ -138,14 +136,51 @@
         cap.appendChild(nm); cap.appendChild(tg);
         a.appendChild(photo); a.appendChild(cap);
         a.addEventListener("click", function (e) { e.preventDefault(); openViewer(shootList, i); });
-        albumGrid.appendChild(a);
+        albumTrack.appendChild(a);
       });
       if (albumCount) albumCount.textContent = FIRST_YEAR.shoot.length + " frames";
+
+      var step = function () {
+        var kids = albumTrack.children;
+        return kids.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : albumTrack.clientWidth;
+      };
+      var clampX = function (x) {
+        return Math.max(0, Math.min(albumTrack.scrollWidth - albumTrack.clientWidth, x));
+      };
+      var glide = function (x) {
+        albumTrack.scrollTo({ left: clampX(x), behavior: reduceMotion ? "auto" : "smooth" });
+      };
+      var dotBtns = [], activeDot = -1;
+      var paintDots = function () {
+        var i = Math.round(albumTrack.scrollLeft / step());
+        i = Math.max(0, Math.min(dotBtns.length - 1, i));
+        if (i === activeDot) return;
+        activeDot = i;
+        dotBtns.forEach(function (d, k) {
+          d.classList.toggle("is-active", k === i);
+          d.setAttribute("aria-current", k === i ? "true" : "false");
+        });
+      };
+      var dots = $("#albumDots");
+      if (dots) {
+        FIRST_YEAR.shoot.forEach(function (p, i) {
+          var d = document.createElement("button");
+          d.type = "button"; d.className = "album__dot";
+          d.setAttribute("aria-label", "Go to photo " + (i + 1) + ": " + p.cap);
+          d.addEventListener("click", function () { glide(i * step()); });
+          dots.appendChild(d); dotBtns.push(d);
+        });
+      }
+      var prev = $("#albumPrev"), next = $("#albumNext");
+      if (prev) prev.addEventListener("click", function () { glide(albumTrack.scrollLeft - step()); });
+      if (next) next.addEventListener("click", function () { glide(albumTrack.scrollLeft + step()); });
+      albumTrack.addEventListener("scroll", paintDots);
+      paintDots();
     }
 
-    /* ---------- month 0 → 11 journey ---------- */
+    /* ---------- month 0 → 11 journey: a frame + one line each ---------- */
     var journeyList = FIRST_YEAR.journey.map(function (j) {
-      return { src: j.art, alt: j.title, cap: "Month " + j.m + " — " + j.title };
+      return { src: j.photo, alt: "Kien Mattheu at month " + j.m, cap: "Month " + j.m };
     });
     var journey = $("#journey");
     if (journey) {
@@ -155,22 +190,26 @@
         var dot = document.createElement("span");
         dot.className = "journey__dot"; dot.setAttribute("aria-hidden", "true");
         var card = document.createElement("div"); card.className = "journey__card";
-        var medal = document.createElement("div"); medal.className = "journey__medal";
-        var num = document.createElement("b"); num.textContent = String(j.m);
-        var mlab = document.createElement("span"); mlab.textContent = "month";
-        medal.appendChild(num); medal.appendChild(mlab);
-        var body = document.createElement("div");
-        var t = document.createElement("h3"); t.className = "journey__title"; t.textContent = j.title;
-        var n = document.createElement("p"); n.className = "journey__note"; n.textContent = j.note;
-        body.appendChild(t); body.appendChild(n);
-        var art = document.createElement("button");
-        art.type = "button"; art.className = "journey__artbtn";
-        art.setAttribute("aria-label", "View the month " + j.m + " illustration full-size");
-        var ai = document.createElement("img");
-        ai.src = j.art; ai.alt = ""; ai.setAttribute("aria-hidden", "true"); ai.loading = "lazy"; ai.decoding = "async";
-        art.appendChild(ai);
-        art.addEventListener("click", function () { openViewer(journeyList, i); });
-        card.appendChild(medal); card.appendChild(body); card.appendChild(art);
+        if (j.photo) {
+          var pb = document.createElement("button");
+          pb.type = "button"; pb.className = "journey__photo";
+          pb.setAttribute("aria-label", "View the month " + j.m + " photo full-size");
+          var pi = document.createElement("img");
+          pi.src = j.photo; pi.alt = "Kien Mattheu at month " + j.m; pi.loading = "lazy"; pi.decoding = "async";
+          pb.appendChild(pi);
+          pb.addEventListener("click", function () { openViewer(journeyList, i); });
+          card.appendChild(pb);
+        } else {
+          var blank = document.createElement("div");
+          blank.className = "journey__photo journey__photo--blank";
+          blank.setAttribute("aria-hidden", "true");
+          card.appendChild(blank);
+        }
+        var cap = document.createElement("p"); cap.className = "journey__cap";
+        var mo = document.createElement("span"); mo.className = "journey__month"; mo.textContent = "month " + j.m;
+        var n = document.createElement("span"); n.className = "journey__note"; n.textContent = j.note;
+        cap.appendChild(mo); cap.appendChild(n);
+        card.appendChild(cap);
         item.appendChild(dot); item.appendChild(card);
         journey.appendChild(item);
       });

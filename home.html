@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 
 <!-- arriving from the cover: start under the paper veil, card still swollen -->
 <script>
@@ -104,29 +104,7 @@ try{
   </section>
 
   <!-- =====================================================
-       2 · COUNTDOWN
-       ===================================================== -->
-  <section class="countdown section" id="countdown" aria-label="Countdown to the party">
-    <div class="countdown__inner reveal">
-      <p class="eyebrow eyebrow--light">the hours are turning</p>
-
-      <div class="clock" id="clock" role="timer" aria-live="off">
-        <div class="unit"><b id="cdDays">0</b><span>days</span></div>
-        <i class="sep" aria-hidden="true">·</i>
-        <div class="unit"><b id="cdHours">00</b><span>hrs</span></div>
-        <i class="sep" aria-hidden="true">·</i>
-        <div class="unit"><b id="cdMins">00</b><span>min</span></div>
-        <i class="sep" aria-hidden="true">·</i>
-        <div class="unit"><b id="cdSecs">00</b><span>sec</span></div>
-      </div>
-
-      <p class="countdown__note" id="cdNote">Counting down to a very special day.</p>
-      <p class="visually-hidden" id="cdA11y" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       3 · THE GALLERY — MEET THE BIRTHDAY BOY
+       2 · THE GALLERY — MEET THE BIRTHDAY BOY
        ===================================================== -->
   <section class="gallery section" id="gallery" aria-label="Photos">
     <header class="section__head reveal">
@@ -158,7 +136,7 @@ try{
   </section>
 
   <!-- =====================================================
-       3b · THE FIRST YEAR — photoshoot album + month journey
+       3 · THE FIRST YEAR — month journey, then the photoshoot reel
        ===================================================== -->
   <section class="firstyear section" id="firstyear" aria-label="The first year">
     <img src="assets/deco-rabbit.webp" alt="" class="deco deco--fy-rabbit" aria-hidden="true" loading="lazy" decoding="async">
@@ -168,17 +146,24 @@ try{
       <p class="section__lede">Twelve little months, one enormous adventure — and the studio session that crowned it all.</p>
     </header>
 
+    <div class="journey" id="journey" aria-label="Month by month, zero to eleven">
+      <span class="journey__spine" aria-hidden="true"></span>
+    </div>
+
     <div class="album reveal">
       <div class="album__head">
         <h3 class="album__title">The one-year photoshoot</h3>
         <span class="album__count" id="albumCount"></span>
       </div>
-      <div class="album__grid" id="albumGrid"></div>
-      <p class="album__hint">Tap any frame to view it full-size</p>
-    </div>
-
-    <div class="journey" id="journey" aria-label="Month by month, zero to eleven">
-      <span class="journey__spine" aria-hidden="true"></span>
+      <div class="album__carousel">
+        <button class="album__nav album__nav--prev" id="albumPrev" type="button" aria-label="Previous photos">&#8249;</button>
+        <div class="album__viewport">
+          <div class="album__track" id="albumTrack"></div>
+        </div>
+        <button class="album__nav album__nav--next" id="albumNext" type="button" aria-label="Next photos">&#8250;</button>
+      </div>
+      <div class="album__dots" id="albumDots" aria-label="Choose a photo"></div>
+      <p class="album__hint">Swipe the reel · tap any frame to view it full-size</p>
     </div>
   </section>
 
@@ -290,6 +275,28 @@ try{
     </div>
   </section>
 
+  <!-- =====================================================
+       6 · COUNTDOWN — the last word before the signature
+       ===================================================== -->
+  <section class="countdown section" id="countdown" aria-label="Countdown to the party">
+    <div class="countdown__inner reveal">
+      <p class="eyebrow eyebrow--light">the hours are turning</p>
+
+      <div class="clock" id="clock" role="timer" aria-live="off">
+        <div class="unit"><b id="cdDays">0</b><span>days</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdHours">00</b><span>hrs</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdMins">00</b><span>min</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdSecs">00</b><span>sec</span></div>
+      </div>
+
+      <p class="countdown__note" id="cdNote">Counting down to a very special day.</p>
+      <p class="visually-hidden" id="cdA11y" aria-live="polite"></p>
+    </div>
+  </section>
+
   <footer class="footer">
     <img src="assets/deco-bouquet.webp" alt="" class="deco deco--bouquet" aria-hidden="true" loading="lazy" decoding="async">
     <div class="footer__bow" aria-hidden="true"><img src="assets/bow.webp" alt="" loading="lazy" decoding="async"></div>
@@ -315,6 +322,6 @@ try{
   </figure>
 </div>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

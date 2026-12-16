@@ -623,9 +623,26 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   font-family:var(--sans); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase;
   color:var(--gold); background:var(--paper); border:1px solid var(--gold-soft); border-radius:999px; padding:.5em 1.1em; white-space:nowrap;
 }
-.album__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2.4vw,28px); }
+.album__carousel{ position:relative; }
+.album__nav{
+  position:absolute; top:50%; translate:0 -50%; z-index:2; width:44px; height:44px; border-radius:50%;
+  background:#fffefa; border:1px solid var(--blue-pale); color:var(--blue);
+  font-family:var(--serif); font-size:1.35rem; line-height:1; cursor:pointer;
+  box-shadow:0 12px 26px -14px rgba(34,52,80,.5); transition:scale .3s var(--ease);
+}
+.album__nav:hover{ scale:1.08; }
+.album__nav:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.album__nav--prev{ left:-10px; }
+.album__nav--next{ right:-10px; }
+.album__track{
+  position:relative; display:flex; gap:clamp(14px,2.4vw,28px);
+  overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch; padding:18px 2px 26px;
+}
+.album__track::-webkit-scrollbar{ display:none; }
 .album__item{
   position:relative; display:block; text-decoration:none; text-align:left;
+  flex:0 0 calc((100% - 2 * clamp(14px,2.4vw,28px)) / 3); scroll-snap-align:start;
   background:#fffdf8; border:1px solid var(--blue-pale); padding:10px 10px 12px;
   box-shadow:0 22px 44px -30px rgba(34,52,80,.45);
   transition:transform .45s var(--ease), box-shadow .45s var(--ease);
@@ -642,7 +659,14 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 .album__cap{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:10px; }
 .album__name{ font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--blue); }
 .album__tag{ font-family:var(--sans); font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
-.album__hint{ margin-top:16px; text-align:center; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-mid); }
+.album__dots{ display:flex; justify-content:center; gap:9px; margin-top:2px; }
+.album__dot{
+  width:9px; height:9px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid var(--blue-mid); background:transparent; transition:background .3s;
+}
+.album__dot.is-active{ background:var(--blue-mid); }
+.album__dot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.album__hint{ margin-top:14px; text-align:center; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-mid); }
 
 /* the journey: a toile spine with alternating month cards */
 .journey{ position:relative; max-width:920px; margin:clamp(48px,7vw,84px) auto 0; }
@@ -659,58 +683,51 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 .journey__item:nth-of-type(even) .journey__dot{ right:auto; left:-9px; }
 .journey__card{
   position:relative; background:linear-gradient(180deg,#fffdf8,#f6f1e6);
-  border:1px solid var(--blue-pale); border-radius:8px; padding:20px 22px;
+  border:1px solid var(--blue-pale); border-radius:8px; padding:12px 12px 16px;
   box-shadow:0 24px 50px -36px rgba(34,52,80,.5);
-  display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center;
   transition:transform .45s var(--ease), box-shadow .45s var(--ease);
 }
 .journey__card:hover{ transform:translateY(-4px); box-shadow:0 32px 60px -36px rgba(34,52,80,.6); }
-.journey__medal{
-  width:84px; height:84px; border-radius:50%; background:#fffefa;
-  border:2px solid var(--blue-mid); box-shadow:inset 0 0 0 4px #fffefa, inset 0 0 0 5px var(--blue-pale);
-  display:grid; place-content:center; text-align:center; gap:2px;
+.journey__photo{
+  display:block; width:100%; aspect-ratio:4/5; padding:0; border:0; border-radius:5px;
+  overflow:hidden; background:var(--blue-pale); cursor:pointer;
 }
-.journey__medal b{ font-family:var(--serif); font-weight:600; font-size:1.9rem; line-height:1; color:var(--blue); }
-.journey__medal span{ font-family:var(--sans); font-size:.56rem; letter-spacing:.24em; text-transform:uppercase; color:var(--blue-mid); }
-.journey__title{ font-family:var(--serif); font-weight:600; font-size:1.3rem; color:var(--blue); padding-right:58px; }
-.journey__note{ margin-top:6px; font-size:.9rem; color:#4a5a75; padding-right:58px; }
-.journey__artbtn{ position:absolute; top:12px; right:14px; width:52px; padding:0; border-radius:6px; }
-.journey__artbtn img{ width:100%; mix-blend-mode:multiply; opacity:.92; }
-.journey__artbtn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.journey__photo img{ width:100%; height:100%; object-fit:cover; }
+.journey__photo:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+/* frames wait blank until the family's month photos arrive */
+.journey__photo--blank{ background:#fffdf8; border:1px dashed var(--blue-soft); cursor:default; }
+.journey__cap{ margin:12px 2px 0; }
+.journey__month{ display:block; font-family:var(--sans); font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
+.journey__note{ display:block; margin-top:5px; font-size:.9rem; color:#4a5a75; }
 
 /* ============================================================
    4d · GODPARENTS — two oval portraits under one bow
    ============================================================ */
 .deco--gp-bouquet{ left:2%; top:84px; width:clamp(60px,8.5vw,112px); }
+/* one paper frame, one side per godparent — the list wraps two per row */
 .gp-grid{
-  display:grid; grid-template-columns:1fr auto 1fr; gap:clamp(20px,4vw,54px);
-  align-items:stretch; max-width:980px; margin:0 auto;
-}
-.gp-card{
-  position:relative; text-align:center; padding:44px 28px 32px;
+  position:relative; max-width:880px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; row-gap:30px;
+  padding:clamp(30px,4.5vw,46px) clamp(18px,4vw,40px);
   background:linear-gradient(180deg,#fffdf8,#f6f1e6);
-  border:1px solid var(--blue-pale); border-radius:8px;
-  box-shadow:0 26px 60px -44px rgba(34,52,80,.45);
-  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+  border:1px solid var(--blue-pale); border-radius:10px;
+  box-shadow:0 30px 70px -50px rgba(34,52,80,.5);
 }
-.gp-card:hover{ transform:translateY(-6px); box-shadow:0 36px 70px -44px rgba(34,52,80,.55); }
-.gp-card__bow{ position:absolute; top:-24px; left:50%; translate:-50% 0; width:132px; pointer-events:none; }
-.gp-card__frame{
-  width:min(230px,70%); aspect-ratio:4/5; margin:4px auto 20px; padding:9px;
+.gp-frame__bow{ position:absolute; top:-26px; left:50%; translate:-50% 0; width:120px; pointer-events:none; }
+.gp-side{ text-align:center; padding:6px clamp(12px,3vw,30px); }
+.gp-side:nth-of-type(even){ border-left:1px dashed var(--blue-soft); }
+.gp-side:nth-of-type(n+3){ border-top:1px dashed var(--blue-soft); padding-top:30px; }
+.gp-side__frame{
+  width:min(148px,52%); aspect-ratio:4/5; margin:0 auto 14px; padding:7px;
   border-radius:50%; background:#fffefa; border:2px solid var(--blue-mid);
-  box-shadow:inset 0 0 0 4px #fffefa, inset 0 0 0 5px var(--blue-pale), 0 18px 34px -22px rgba(34,52,80,.4);
+  box-shadow:inset 0 0 0 3px #fffefa, inset 0 0 0 4px var(--blue-pale), 0 14px 28px -20px rgba(34,52,80,.4);
   overflow:hidden;
 }
-.gp-card__frame img{ width:100%; height:100%; object-fit:cover; border-radius:50%; mix-blend-mode:multiply; }
-.gp-card__role{ font-family:var(--sans); font-size:.68rem; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); }
-.gp-card__name{ font-family:var(--serif); font-weight:600; font-size:2.1rem; line-height:1.1; color:var(--blue); margin-top:8px; }
-.gp-card__relation{ margin-top:6px; font-size:.82rem; letter-spacing:.06em; color:var(--blue-mid); }
-.gp-card__note{ margin-top:14px; font-family:var(--script); font-size:1.35rem; line-height:1.4; color:var(--blue-mid); }
-.gp-amp{
-  align-self:center; width:74px; height:74px; border-radius:50%;
-  border:1px dashed var(--gold-soft); display:grid; place-items:center;
-  font-family:var(--script); font-size:2.4rem; color:var(--gold); background:rgba(255,253,248,.7);
-}
+.gp-side__frame img{ width:100%; height:100%; object-fit:cover; border-radius:50%; mix-blend-mode:multiply; }
+.gp-side__role{ font-family:var(--sans); font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+.gp-side__name{ font-family:var(--serif); font-weight:600; font-size:1.55rem; line-height:1.15; color:var(--blue); margin-top:6px; }
+.gp-side__relation{ margin-top:4px; font-size:.78rem; letter-spacing:.06em; color:var(--blue-mid); }
+.gp-side__note{ margin-top:10px; font-family:var(--script); font-size:1.12rem; line-height:1.4; color:var(--blue-mid); }
 
 /* ============================================================
    4e · LIGHTBOX — the album's full-size viewer
@@ -769,8 +786,13 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .dcard__art{ width:92px; height:92px; max-width:none; max-height:none; object-fit:contain; margin-bottom:14px; }
   .deco--fy-rabbit{ right:0; top:44px; width:clamp(44px,12vw,62px); }
   .deco--gp-bouquet{ left:0; top:48px; width:clamp(46px,13vw,66px); }
-  .gp-grid{ grid-template-columns:1fr; gap:36px; max-width:460px; }
-  .gp-amp{ margin:-14px auto; width:60px; height:60px; font-size:2rem; }
+  .gp-grid{ padding:26px 12px; row-gap:24px; }
+  .gp-frame__bow{ width:96px; top:-22px; }
+  .gp-side{ padding:4px 10px; }
+  .gp-side__frame{ width:min(112px,58%); }
+  .gp-side__name{ font-size:1.25rem; }
+  .gp-side__note{ font-size:1rem; }
+  .album__item{ flex:0 0 calc((100% - clamp(14px,2.4vw,28px)) / 2); }
   .journey__spine{ left:19px; translate:0 0; }
   .journey__item, .journey__item:nth-of-type(even){ width:100%; margin-left:0; padding:0 0 34px 50px; }
   .journey__dot, .journey__item:nth-of-type(even) .journey__dot{ left:11px; right:auto; }
@@ -800,17 +822,18 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .section{ padding:64px var(--gut); }
   .footer{ padding:56px var(--gut) 72px; }
   .swatches{ gap:10px; }
-  .album__grid{ grid-template-columns:1fr 1fr; gap:12px; }
-  .album__item{ padding:8px 8px 10px; }
+  .album__item{ flex:0 0 74%; padding:8px 8px 10px; }
   .album__item::after{ width:40px; height:26px; top:-12px; right:-8px; }
   .album__name{ font-size:.92rem; }
   .album__tag{ display:none; }
-  .journey__card{ gap:14px; padding:16px; }
-  .journey__medal{ width:64px; height:64px; }
-  .journey__medal b{ font-size:1.5rem; }
-  .journey__title{ font-size:1.12rem; padding-right:46px; }
-  .journey__artbtn{ width:40px; top:10px; right:10px; }
-  .journey__note{ font-size:.84rem; padding-right:46px; }
+  .album__nav{ width:38px; height:38px; font-size:1.1rem; }
+  .album__nav--prev{ left:4px; }
+  .album__nav--next{ right:4px; }
+  .journey__card{ padding:10px 10px 14px; }
+  .journey__note{ font-size:.86rem; }
+  .gp-side__name{ font-size:1.12rem; }
+  .gp-side__relation{ font-size:.72rem; }
+  .gp-side__note{ font-size:.92rem; }
   .lightbox{ padding:14px; }
   .lightbox__figure{ padding:10px 10px 12px; }
   .lightbox__img{ max-height:60vh; }
