@@ -103,7 +103,7 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
 .script{ font-family:var(--script); font-weight:400; letter-spacing:.5px; }
 .eyebrow{
   font-family:var(--sans); font-weight:500; letter-spacing:.42em;
-  text-transform:uppercase; font-size:.72rem; color:var(--gold);
+  text-transform:uppercase; font-size:.78rem; color:var(--gold);
 }
 .eyebrow--light{ color:var(--gold-soft); }
 .section{ position:relative; padding:clamp(70px,10vw,140px) var(--gut); }
@@ -365,7 +365,7 @@ html.from-cover .inv-card__oval{ animation:ovalIn .8s var(--ease) .45s both; }
   border-radius:50%; background:#fffefa;
   border:2px solid #788aac;
   box-shadow:inset 0 0 0 1px rgba(120,138,172,.18);
-  padding:9% 9% 7%; z-index:3;
+  padding:9% 9% 10%; z-index:3;
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
   color:#3a5783;
 }
@@ -376,7 +376,7 @@ html.from-cover .inv-card__oval{ animation:ovalIn .8s var(--ease) .45s both; }
 .inv-card__theme{
   font-size:9.5cqw; line-height:1.05; color:#3a5783; margin:0;
 }
-.inv-card__bear{ width:26%; margin:2.4cqw auto 2cqw; }
+.inv-card__bear{ width:24%; margin:2.4cqw auto 2cqw; }
 .inv-card__intro{
   margin:0 0 1cqw; font-family:var(--sans);
   font-size:2.8cqw; letter-spacing:.08em; text-transform:uppercase; color:#788aac;
@@ -404,8 +404,21 @@ html.from-cover .inv-card__oval{ animation:ovalIn .8s var(--ease) .45s both; }
 }
 .inv-card__venue{
   margin:0; font-family:var(--sans); font-weight:400;
-  font-size:2.7cqw; letter-spacing:.04em; line-height:1.4; text-transform:uppercase; color:#3a5783;
+  font-size:2.4cqw; letter-spacing:.03em; line-height:1.4; text-transform:uppercase; color:#3a5783;
   max-width:86%; overflow-wrap:break-word; text-align:center;
+}
+/* the date saves a calendar file, the address opens maps — one tap each */
+button.inv-card__date{ background:none; border:0; padding:0; font:inherit; cursor:pointer; border-radius:6px; }
+button.inv-card__date:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
+button.inv-card__date:hover{ opacity:.82; }
+a.inv-card__venue{ color:#3a5783; text-decoration:none; border-bottom:1px dashed #788aac; display:inline-block; }
+a.inv-card__venue:hover{ border-bottom-color:#3a5783; }
+a.inv-card__venue:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+.inv-card__tap{
+  margin:1.8cqw auto 0; font-family:var(--sans); font-size:2cqw;
+  letter-spacing:.14em; line-height:1.6; text-transform:uppercase; color:#7889aa;
+  /* sits mid-oval: the base of the ellipse is too narrow for any text line */
+  max-width:70%; text-wrap:balance;
 }
 @media (max-width:560px){
   /* bigger invitation card — more display area on phones */
@@ -432,6 +445,7 @@ html.from-cover .inv-card__oval{ animation:ovalIn .8s var(--ease) .45s both; }
     font-size:3.1cqw; letter-spacing:.02em; max-width:90%;
     margin:0 0 4cqw; line-height:1.5; text-wrap:balance;
   }
+  .inv-card__tap{ font-size:2.2cqw; max-width:72%; }
 }
 
 /* ============================================================
@@ -581,7 +595,7 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   font-size:.9rem; transition:all .3s var(--ease);
 }
 .choice input:checked + span{ background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:0 10px 24px -12px rgba(58,87,131,.7); }
-.rsvp__privacy{ text-align:center; font-size:.78rem; color:#8a97ac; }
+.rsvp__privacy{ text-align:center; font-size:.84rem; color:#6f7d94; }
 .rsvp__thanks{ text-align:center; padding:20px 0; }
 .rsvp__thanks-art{ width:120px; margin:0 auto 14px; }
 .rsvp__thanks .script{ font-size:2.4rem; color:var(--blue); }
@@ -759,6 +773,37 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 .lightbox__btn--next{ right:-23px; top:50%; translate:0 -50%; }
 .lightbox__btn--close{ top:-23px; right:-23px; }
 
+/* ============================================================
+   4f · RETURN-VISIT COMFORT — quick-jump, inline errors, folds
+   ============================================================ */
+.quickjump{
+  position:fixed; left:14px; bottom:16px; z-index:40;
+  display:flex; flex-direction:column; gap:8px;
+  opacity:0; translate:0 12px; pointer-events:none;
+  transition:opacity .4s var(--ease), translate .4s var(--ease);
+}
+.quickjump.is-shown{ opacity:1; translate:0 0; pointer-events:auto; }
+.quickjump__pill{
+  font-family:var(--sans); font-size:.62rem; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--blue); text-decoration:none; text-align:center;
+  background:rgba(255,253,248,.94); border:1px solid var(--blue-pale); border-radius:999px;
+  padding:10px 16px; box-shadow:0 10px 24px -14px rgba(34,52,80,.5);
+}
+.quickjump__pill:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.field__err{ font-size:.78rem; color:#b0524a; }
+.field--fold{ transition:opacity .3s var(--ease), translate .3s var(--ease); }
+.field--fold.is-fading{ opacity:0; translate:0 -8px; }
+.btn:disabled{ opacity:.65; cursor:default; }
+.btn__ext{ margin-left:7px; font-size:.9em; }
+.album__nav.is-dim{ opacity:.35; pointer-events:none; }
+.rsvp__edit{ margin-top:16px; }
+.rsvp__editbtn{
+  background:none; border:0; padding:0; cursor:pointer;
+  font-family:var(--sans); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--blue-mid); text-decoration:underline; text-underline-offset:3px;
+}
+.rsvp__editbtn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .gallery__stage{ grid-template-columns:1fr; justify-items:center; gap:30px; }
@@ -826,7 +871,7 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .album__item::after{ width:40px; height:26px; top:-12px; right:-8px; }
   .album__name{ font-size:.92rem; }
   .album__tag{ display:none; }
-  .album__nav{ width:38px; height:38px; font-size:1.1rem; }
+  .album__nav{ width:44px; height:44px; font-size:1.1rem; }
   .album__nav--prev{ left:4px; }
   .album__nav--next{ right:4px; }
   .journey__card{ padding:10px 10px 14px; }

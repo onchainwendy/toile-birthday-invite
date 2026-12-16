@@ -75,7 +75,10 @@
     if (elDayN) elDayN.textContent = PARTY.dayNum;
     if (elMoS)  elMoS.textContent  = PARTY.monthShort;
     if (elTime) elTime.textContent = PARTY.timeLabel;
-    if (elVenue) elVenue.textContent = PARTY.venue;
+    if (elVenue) {
+      elVenue.textContent = PARTY.venue;
+      elVenue.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PARTY.venue);
+    }
     var rd = $("#rsvpDeadline");   if (rd) rd.textContent = "Kindly reply by " + PARTY.rsvpBy;
     var rb = $("#registryBtn");    if (rb) {
       if (PARTY.registry) { rb.href = PARTY.registry; }
@@ -93,6 +96,47 @@
         ul.appendChild(li);
       });
     });
+
+    /* ---------- one-tap date (calendar file) + quick-jump pills ---------- */
+    var saveDate = $("#saveDate");
+    if (saveDate) {
+      saveDate.addEventListener("click", function () {
+        var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+        var stamp = function (d) {
+          return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
+            "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+        };
+        var end = new Date(PARTY.dateISO); end.setHours(end.getHours() + 3);
+        var ics = [
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toile-birthday//EN", "BEGIN:VEVENT",
+          "UID:" + Date.now() + "@toile-birthday",
+          "DTSTAMP:" + stamp(new Date()),
+          "DTSTART:" + stamp(new Date(PARTY.dateISO)),
+          "DTEND:" + stamp(end),
+          "SUMMARY:Kien Mattheu's 1st Birthday",
+          "LOCATION:" + PARTY.venue,
+          "END:VEVENT", "END:VCALENDAR"
+        ].join("\r\n");
+        var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        var a = document.createElement("a");
+        a.href = url; a.download = "kien-mattheu-1st-birthday.ics";
+        document.body.appendChild(a); a.click();
+        window.setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+        toast("Calendar file saved — open it to add the party");
+      });
+    }
+    var qj = $("#quickjump");
+    if (qj) {
+      var qjQueued = false;
+      var qjPaint = function () {
+        qjQueued = false;
+        qj.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.7);
+      };
+      window.addEventListener("scroll", function () {
+        if (!qjQueued) { qjQueued = true; window.requestAnimationFrame(qjPaint); }
+      }, { passive: true });
+      qjPaint();
+    }
 
     /* ---------- godparents: one frame, one side per name ---------- */
     var gpGrid = $("#gpGrid");
@@ -174,8 +218,16 @@
       var prev = $("#albumPrev"), next = $("#albumNext");
       if (prev) prev.addEventListener("click", function () { glide(albumTrack.scrollLeft - step()); });
       if (next) next.addEventListener("click", function () { glide(albumTrack.scrollLeft + step()); });
-      albumTrack.addEventListener("scroll", paintDots);
-      paintDots();
+      var paintNav = function () {
+        var max = albumTrack.scrollWidth - albumTrack.clientWidth;
+        var atStart = albumTrack.scrollLeft <= 2, atEnd = albumTrack.scrollLeft >= max - 2;
+        if (prev) { prev.classList.toggle("is-dim", atStart); prev.setAttribute("aria-disabled", atStart ? "true" : "false"); }
+        if (next) { next.classList.toggle("is-dim", atEnd); next.setAttribute("aria-disabled", atEnd ? "true" : "false"); }
+      };
+      var paintReel = function () { paintDots(); paintNav(); };
+      albumTrack.addEventListener("scroll", paintReel);
+      window.addEventListener("resize", paintNav);
+      paintReel();
     }
 
     /* ---------- month 0 → 11 journey: a frame + one line each ---------- */
@@ -435,14 +487,50 @@
     var form = $("#rsvpForm"), thanks = $("#thanks"), thanksLine = $("#thanksLine");
     var RSVP_ENDPOINT = "https://formspree.io/f/xeakjkez";
     if (form) {
+      var errName = $("#errName"), errAttend = $("#errAttend");
+      var setErr = function (el, msg) { if (el) { el.textContent = msg; el.hidden = !msg; } };
+      var guestField = $("#guestField"), guestNamesField = $("#guestNamesField");
+      var setFold = function (el, off) {
+        if (!el) return;
+        if (off) {
+          if (el.hidden) return;
+          el.classList.add("is-fading");
+          window.setTimeout(function () {
+            if (el.classList.contains("is-fading")) el.hidden = true;
+          }, reduceMotion ? 0 : 320);
+        } else {
+          el.hidden = false;
+          window.requestAnimationFrame(function () { el.classList.remove("is-fading"); });
+        }
+      };
+      var foldSync = function () {
+        var attend = form.querySelector('[name="attend"]:checked');
+        var guest = form.querySelector('[name="guest"]:checked');
+        var away = !!attend && attend.value === "no";
+        setFold(guestField, away);
+        setFold(guestNamesField, away || !guest || guest.value !== "yes");
+      };
+      form.addEventListener("change", function (e) {
+        if (e.target.name === "attend" || e.target.name === "guest") foldSync();
+        if (e.target.name === "attend") setErr(errAttend, "");
+      });
+      form.addEventListener("input", function (e) {
+        if (e.target.name === "name") setErr(errName, "");
+      });
+      foldSync();
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var name = form.querySelector('[name="name"]');
         var attend = form.querySelector('[name="attend"]:checked');
         var ok = true;
-        if (!name.value.trim()) { name.focus(); toast("Please add your name"); ok = false; }
-        if (!attend) { toast("Please tell us if you can come"); ok = false; }
-        if (!ok) return;
+        if (!name.value.trim()) { setErr(errName, "Please tell us your name"); ok = false; }
+        if (!attend) { setErr(errAttend, "Please pick one so we know"); ok = false; }
+        if (!ok) {
+          if (!name.value.trim()) name.focus();
+          else form.querySelector('[name="attend"]').focus();
+          return;
+        }
 
         /* send to Formspree (AJAX) */
         var btn = $("#submitBtn"), label = btn ? btn.querySelector(".btn__label") : null;
@@ -459,7 +547,11 @@
           form.hidden = true;
           if (thanks) {
             thanks.hidden = false;
-            if (thanksLine) thanksLine.textContent = name.value.trim() + " — we can’t wait to celebrate with you.";
+            if (thanksLine) {
+              thanksLine.textContent = attend.value === "no"
+                ? name.value.trim() + " — we feel your love from afar, thank you."
+                : name.value.trim() + " — we can’t wait to celebrate with you.";
+            }
           }
           if (!reduceMotion) burstConfetti();
         })["catch"](function () {
@@ -468,6 +560,16 @@
           if (btn) btn.disabled = false;
         });
       });
+
+      var editReply = $("#editReply");
+      if (editReply) {
+        editReply.addEventListener("click", function () {
+          if (thanks) thanks.hidden = true;
+          form.hidden = false;
+          var nameField = form.querySelector('[name="name"]');
+          if (nameField) nameField.focus();
+        });
+      }
     }
 
     /* ---------- tiny toast ---------- */
@@ -562,6 +664,19 @@
       $("#lbPrev").addEventListener("click", function () { lbStep(-1); });
       $("#lbNext").addEventListener("click", function () { lbStep(1); });
       $("#lbClose").addEventListener("click", closeViewer);
+      /* swipe down on touch to dismiss */
+      var lbFig = $(".lightbox__figure"), lbTouchX = null, lbTouchY = null;
+      if (lbFig) {
+        lbFig.addEventListener("touchstart", function (e) {
+          lbTouchX = e.touches[0].clientX; lbTouchY = e.touches[0].clientY;
+        }, { passive: true });
+        lbFig.addEventListener("touchmove", function (e) {
+          if (lbTouchY === null) return;
+          var dy = e.touches[0].clientY - lbTouchY, dx = e.touches[0].clientX - lbTouchX;
+          if (dy > 70 && Math.abs(dx) < 60) { lbTouchY = null; closeViewer(); }
+        }, { passive: true });
+        lbFig.addEventListener("touchend", function () { lbTouchX = lbTouchY = null; }, { passive: true });
+      }
       lb.querySelector("[data-lb-close]").addEventListener("click", closeViewer);
       document.addEventListener("keydown", function (e) {
         if (!lbOpen) return;

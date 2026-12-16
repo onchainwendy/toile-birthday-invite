@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=42">
 
 <!-- arriving from the cover: start under the paper veil, card still swollen -->
 <script>
@@ -58,6 +58,12 @@ try{
   <span class="vinyl__ring" aria-hidden="true"></span>
 </button>
 
+<!-- quick-jump pills for return visitors -->
+<nav class="quickjump" id="quickjump" aria-label="Quick navigation">
+  <a class="quickjump__pill" href="#details">details</a>
+  <a class="quickjump__pill" href="#rsvp">rsvp</a>
+</nav>
+
 <audio id="music" loop preload="metadata" src="assets/music-box.mp3"></audio>
 
 <!-- paper veil used for the page-to-page match cut -->
@@ -88,14 +94,16 @@ try{
           <p class="inv-card__intro">JOIN US TO CELEBRATE</p>
           <p class="inv-card__name script"><span data-name>Kien Mattheu</span>’s <span class="inv-card__ord">1<sup>st</sup></span> Birthday</p>
 
-          <div class="inv-card__date">
+          <p class="inv-card__tap">tap the date to save it · tap the address for the map</p>
+
+          <button class="inv-card__date" id="saveDate" type="button" title="Add the party to your calendar" aria-label="Add the party to your calendar">
             <span class="inv-card__dtag" id="cdDayShort">Thu</span>
             <span class="inv-card__dnum" id="cdDayNum">7</span>
             <span class="inv-card__dtag" id="cdMonthShort">Jan</span>
-          </div>
+          </button>
 
           <p class="inv-card__time" id="cdTime">at 3:00 pm</p>
-          <p class="inv-card__venue" id="cdVenue">143 Villa · Anywhere St.</p>
+          <a class="inv-card__venue" id="cdVenue" href="#" target="_blank" rel="noopener" title="Open the address in maps">143 Villa · Anywhere St.</a>
         </div>
       </article>
     </div>
@@ -199,7 +207,7 @@ try{
         <span class="dcard__num">03</span>
         <h3 class="dcard__title">A gift registry</h3>
         <p class="dcard__body" data-registry>Your presence is the only gift we ask for. If you’d still like to mark the day, the registry is just a click away.</p>
-        <p class="dcard__cta"><a class="btn btn--ghost" id="registryBtn" href="#" target="_blank" rel="noopener">Visit the registry</a></p>
+        <p class="dcard__cta"><a class="btn btn--ghost" id="registryBtn" href="#" target="_blank" rel="noopener">Visit the registry<span class="btn__ext" aria-hidden="true">&#8599;</span></a></p>
       </article>
     </div>
   </section>
@@ -218,7 +226,29 @@ try{
   </section>
 
   <!-- =====================================================
-       5 · RSVP
+       5 · COUNTDOWN — the drumroll right before the reply
+       ===================================================== -->
+  <section class="countdown section" id="countdown" aria-label="Countdown to the party">
+    <div class="countdown__inner reveal">
+      <p class="eyebrow eyebrow--light">the hours are turning</p>
+
+      <div class="clock" id="clock" role="timer" aria-live="off">
+        <div class="unit"><b id="cdDays">0</b><span>days</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdHours">00</b><span>hrs</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdMins">00</b><span>min</span></div>
+        <i class="sep" aria-hidden="true">·</i>
+        <div class="unit"><b id="cdSecs">00</b><span>sec</span></div>
+      </div>
+
+      <p class="countdown__note" id="cdNote">Counting down to a very special day.</p>
+      <p class="visually-hidden" id="cdA11y" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       6 · RSVP
        ===================================================== -->
   <section class="rsvp section" id="rsvp" aria-label="Kindly reply">
     <img src="assets/deco-cake.webp" alt="" class="deco deco--cake" aria-hidden="true" loading="lazy" decoding="async">
@@ -233,6 +263,7 @@ try{
         <label class="field">
           <span class="field__label">Your name</span>
           <input class="field__input" type="text" name="name" autocomplete="name" required>
+          <p class="field__err" id="errName" aria-live="polite" hidden></p>
         </label>
 
         <div class="field field--choice">
@@ -241,9 +272,10 @@ try{
             <label class="choice"><input type="radio" name="attend" value="yes" required><span>Absolutely, wouldn’t miss it</span></label>
             <label class="choice"><input type="radio" name="attend" value="no"><span>Sending love from afar</span></label>
           </div>
+          <p class="field__err" id="errAttend" aria-live="polite" hidden></p>
         </div>
 
-        <div class="field field--choice">
+        <div class="field field--choice field--fold" id="guestField">
           <span class="field__label">Bringing a guest?</span>
           <div class="choices" role="radiogroup" aria-label="Bringing a guest">
             <label class="choice"><input type="radio" name="guest" value="yes"><span>Yes</span></label>
@@ -251,7 +283,7 @@ try{
           </div>
         </div>
 
-        <label class="field">
+        <label class="field field--fold" id="guestNamesField">
           <span class="field__label">Guest name(s)</span>
           <input class="field__input" type="text" name="guestNames" autocomplete="off">
         </label>
@@ -271,29 +303,8 @@ try{
         <img src="assets/giraffe-sitting.webp" alt="" class="rsvp__thanks-art" aria-hidden="true" loading="lazy" decoding="async">
         <h3 class="script">Thank you!</h3>
         <p id="thanksLine">We can’t wait to celebrate with you.</p>
+        <p class="rsvp__edit"><button type="button" class="rsvp__editbtn" id="editReply">Need to change your reply?</button></p>
       </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       6 · COUNTDOWN — the last word before the signature
-       ===================================================== -->
-  <section class="countdown section" id="countdown" aria-label="Countdown to the party">
-    <div class="countdown__inner reveal">
-      <p class="eyebrow eyebrow--light">the hours are turning</p>
-
-      <div class="clock" id="clock" role="timer" aria-live="off">
-        <div class="unit"><b id="cdDays">0</b><span>days</span></div>
-        <i class="sep" aria-hidden="true">·</i>
-        <div class="unit"><b id="cdHours">00</b><span>hrs</span></div>
-        <i class="sep" aria-hidden="true">·</i>
-        <div class="unit"><b id="cdMins">00</b><span>min</span></div>
-        <i class="sep" aria-hidden="true">·</i>
-        <div class="unit"><b id="cdSecs">00</b><span>sec</span></div>
-      </div>
-
-      <p class="countdown__note" id="cdNote">Counting down to a very special day.</p>
-      <p class="visually-hidden" id="cdA11y" aria-live="polite"></p>
     </div>
   </section>
 
@@ -322,6 +333,6 @@ try{
   </figure>
 </div>
 
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
