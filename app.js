@@ -76,7 +76,8 @@
     if (elMoS)  elMoS.textContent  = PARTY.monthShort;
     if (elTime) elTime.textContent = PARTY.timeLabel;
     if (elVenue) {
-      elVenue.textContent = PARTY.venue;
+      var elVenueLabel = elVenue.querySelector(".inv-card__vlabel");
+      if (elVenueLabel) elVenueLabel.textContent = PARTY.venue;
       elVenue.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PARTY.venue);
     }
     var rd = $("#rsvpDeadline");   if (rd) rd.textContent = "Kindly reply by " + PARTY.rsvpBy;
@@ -97,7 +98,7 @@
       });
     });
 
-    /* ---------- one-tap date (calendar file) + quick-jump pills ---------- */
+    /* ---------- one-tap date (calendar file) + floating glass nav ---------- */
     var saveDate = $("#saveDate");
     if (saveDate) {
       saveDate.addEventListener("click", function () {
@@ -125,17 +126,13 @@
         toast("Calendar file saved — open it to add the party");
       });
     }
-    var qj = $("#quickjump");
-    if (qj) {
-      var qjQueued = false;
-      var qjPaint = function () {
-        qjQueued = false;
-        qj.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.7);
-      };
-      window.addEventListener("scroll", function () {
-        if (!qjQueued) { qjQueued = true; window.requestAnimationFrame(qjPaint); }
-      }, { passive: true });
-      qjPaint();
+    var qj = $(".toile-nav");
+    var heroSec = $("#letter");
+    if (qj && heroSec && "IntersectionObserver" in window) {
+      var qjObserver = new IntersectionObserver(function (entries) {
+        qj.classList.toggle("is-visible", !entries[0].isIntersecting);
+      }, { threshold: 0.15 });
+      qjObserver.observe(heroSec);
     }
 
     /* ---------- godparents: one frame, one side per name ---------- */
