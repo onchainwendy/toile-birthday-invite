@@ -746,8 +746,6 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 .gp-side__frame img{ width:100%; height:100%; object-fit:cover; border-radius:50%; mix-blend-mode:multiply; }
 .gp-side__role{ font-family:var(--sans); font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
 .gp-side__name{ font-family:var(--serif); font-weight:600; font-size:1.55rem; line-height:1.15; color:var(--blue); margin-top:6px; }
-.gp-side__relation{ margin-top:4px; font-size:.78rem; letter-spacing:.06em; color:var(--blue-mid); }
-.gp-side__note{ margin-top:10px; font-family:var(--script); font-size:1.12rem; line-height:1.4; color:var(--blue-mid); }
 
 /* ============================================================
    4e · LIGHTBOX — the album's full-size viewer
@@ -853,7 +851,6 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .gp-side{ padding:4px 10px; }
   .gp-side__frame{ width:min(112px,58%); }
   .gp-side__name{ font-size:1.25rem; }
-  .gp-side__note{ font-size:1rem; }
   .album__item{ flex:0 0 calc((100% - clamp(14px,2.4vw,28px)) / 2); }
   .journey__spine{ left:19px; translate:0 0; }
   .journey__item, .journey__item:nth-of-type(even){ width:100%; margin-left:0; padding:0 0 34px 50px; }
@@ -894,8 +891,6 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .journey__card{ padding:10px 10px 14px; }
   .journey__note{ font-size:.86rem; }
   .gp-side__name{ font-size:1.12rem; }
-  .gp-side__relation{ font-size:.72rem; }
-  .gp-side__note{ font-size:.92rem; }
   .lightbox{ padding:14px; }
   .lightbox__figure{ padding:10px 10px 12px; }
   .lightbox__img{ max-height:60vh; }
