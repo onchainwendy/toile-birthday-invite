@@ -268,12 +268,12 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
 .envelope__seal{ transform:translateZ(26px); }
 .envelope__glow{ transform:translateZ(-10px); }
 
-/* motion enable button (iOS needs a gesture) */
+/* motion enable button (iOS needs a gesture) — compact, sits at the hero's foot */
 .motion-btn{
-  display:none; align-items:center; gap:.5em;
-  font-family:var(--sans); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--gold); border:1px solid rgba(176,141,60,.5); border-radius:999px;
-  padding:.7em 1.5em; background:rgba(255,253,248,.6); backdrop-filter:blur(4px);
+  display:none; align-items:center; gap:.4em;
+  font-family:var(--sans); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--gold); border:1px solid rgba(176,141,60,.45); border-radius:999px;
+  padding:.45em 1.05em; background:rgba(255,253,248,.55); backdrop-filter:blur(4px);
   transition:opacity .45s var(--ease), visibility 0s .45s;
 }
 /* the tilt preview only applies to the sealed cover — once it is open the
@@ -283,7 +283,7 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
 .motion-btn:active{ transform:scale(.97); }
 .motion-btn.is-note{
   color:#8a97ac; border-color:rgba(138,151,172,.5); cursor:default;
-  font-size:.68rem; letter-spacing:.08em; text-transform:none;
+  font-size:.58rem; letter-spacing:.06em; text-transform:none;
 }
 
 .hero__title{ line-height:1; }
@@ -687,7 +687,6 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 }
 .album__dot.is-active{ background:var(--blue-mid); }
 .album__dot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-.album__hint{ margin-top:14px; text-align:center; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-mid); }
 
 /* the journey: a toile spine with alternating month cards */
 .journey{ position:relative; max-width:920px; margin:clamp(48px,7vw,84px) auto 0; }

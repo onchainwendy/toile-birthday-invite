@@ -39,7 +39,43 @@
     { role: "Godfather", name: "Leo", relation: "Papa’s eldest brother",
       note: "I’ll teach him to roar — gently.", photo: "assets/godfather-lion.webp" },
     { role: "Godmother", name: "Hannah", relation: "Mama’s dearest friend",
-      note: "And I’ll teach him to glide.", photo: "assets/godmother-swan.webp" }
+      note: "And I’ll teach him to glide.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Arthur", relation: "Papa’s college roommate",
+      note: "First rule: always share the last cookie.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Clara", relation: "Mama’s sister",
+      note: "I’ll bake the birthday cake he remembers forever.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Felix", relation: "Papa’s cousin",
+      note: "We’ll build castles from the sofa cushions.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Amelia", relation: "Mama’s college roommate",
+      note: "We’ll plant a garden and grow patience, too.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Oliver", relation: "Papa’s best man",
+      note: "Lessons in kite-flying and muddy shoes.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Sophie", relation: "Papa’s cousin",
+      note: "I’ll keep every drawing he makes for me.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Julian", relation: "Mama’s childhood friend",
+      note: "I’ll show him where the stars keep their names.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Nora", relation: "Mama’s childhood friend",
+      note: "Lullabies in three languages, on request.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Victor", relation: "Papa’s work brother",
+      note: "Every great adventure starts with a scraped knee.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Elena", relation: "Mama’s cousin",
+      note: "Every tale of brave little heroes, read aloud.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Vincent", relation: "Mama’s cousin",
+      note: "Bedtime stories, all the voices included.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Grace", relation: "Papa’s sister",
+      note: "Dancing in the kitchen, rain or shine.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Simon", relation: "Papa’s neighbor & chess rival",
+      note: "He’ll know every bird by its song.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Lily", relation: "Mama’s friend from choir",
+      note: "I’ll keep his secrets safe and his heart brave.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Adrian", relation: "Mama’s friend from university",
+      note: "Skateboards, slowly — very slowly.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Vivian", relation: "Mama’s neighbor & confidante",
+      note: "Piano lessons disguised as play.", photo: "assets/godmother-swan.webp" },
+    { role: "Godfather", name: "Marcus", relation: "Papa’s godson, all grown up",
+      note: "A toolbox and a patient heart, ready when he is.", photo: "assets/godfather-lion.webp" },
+    { role: "Godmother", name: "Iris", relation: "Papa’s friend from university",
+      note: "I’ll teach him the colors of the sky.", photo: "assets/godmother-swan.webp" }
   ];
   var FIRST_YEAR = {
     shoot: [
@@ -464,20 +500,53 @@
       });
     }
 
-    /* ---------- music vinyl ---------- */
+    /* ---------- music vinyl — plays by default, tap to pause ---------- */
     var music = $("#music"), vinyl = $("#vinylBtn");
     if (music && vinyl) {
+      var userStopped = false;
+      var unlockedAt = 0;
+      var unlockEvents = ["pointerdown", "touchend", "click", "keydown"];
+      var paintVinyl = function (on) {
+        vinyl.classList.toggle("is-playing", on);
+        vinyl.setAttribute("aria-pressed", on ? "true" : "false");
+      };
+      var disarmUnlock = function () {
+        unlockEvents.forEach(function (ev) { window.removeEventListener(ev, onUnlock); });
+      };
+      var playMusic = function () {
+        music.volume = 0.4;
+        var p = music.play();
+        if (p && p.then) {
+          p.then(function () { disarmUnlock(); paintVinyl(true); })["catch"](function () {});
+        } else {
+          disarmUnlock(); paintVinyl(true);
+        }
+      };
+      /* browsers block autoplay with sound until the first gesture:
+         wait for a tap or key press, then start the music box */
+      var onUnlock = function () {
+        if (userStopped) { disarmUnlock(); return; }
+        unlockedAt = Date.now();
+        playMusic();
+      };
+      var armUnlock = function () {
+        unlockEvents.forEach(function (ev) { window.addEventListener(ev, onUnlock, { passive: true }); });
+      };
       vinyl.addEventListener("click", function () {
         if (music.paused) {
-          music.volume = 0.4;
-          var p = music.play();
-          if (p && p.then) p.then(function () { vinyl.classList.add("is-playing"); vinyl.setAttribute("aria-pressed", "true"); });
+          userStopped = false;
+          playMusic();
+        } else if (Date.now() - unlockedAt < 800) {
+          /* this very click was the gesture that unlocked autoplay — keep it on */
         } else {
+          userStopped = true;
+          disarmUnlock();
           music.pause();
-          vinyl.classList.remove("is-playing");
-          vinyl.setAttribute("aria-pressed", "false");
+          paintVinyl(false);
         }
       });
+      armUnlock();
+      playMusic();
     }
 
     /* ---------- RSVP ---------- */
