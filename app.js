@@ -36,26 +36,26 @@
      the frame fills itself and opens in the lightbox.
      ------------------------------------------------------------ */
   var GODPARENTS = [
-    { role: "Godfather", name: "Leo", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Hannah", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Arthur", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Clara", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Felix", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Amelia", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Oliver", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Sophie", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Julian", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Nora", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Victor", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Elena", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Vincent", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Grace", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Simon", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Lily", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Adrian", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Vivian", photo: "assets/godmother-swan.webp" },
-    { role: "Godfather", name: "Marcus", photo: "assets/godfather-lion.webp" },
-    { role: "Godmother", name: "Iris", photo: "assets/godmother-swan.webp" }
+    { role: "Godfather", name: "Leo" },
+    { role: "Godmother", name: "Hannah" },
+    { role: "Godfather", name: "Arthur" },
+    { role: "Godmother", name: "Clara" },
+    { role: "Godfather", name: "Felix" },
+    { role: "Godmother", name: "Amelia" },
+    { role: "Godfather", name: "Oliver" },
+    { role: "Godmother", name: "Sophie" },
+    { role: "Godfather", name: "Julian" },
+    { role: "Godmother", name: "Nora" },
+    { role: "Godfather", name: "Victor" },
+    { role: "Godmother", name: "Elena" },
+    { role: "Godfather", name: "Vincent" },
+    { role: "Godmother", name: "Grace" },
+    { role: "Godfather", name: "Simon" },
+    { role: "Godmother", name: "Lily" },
+    { role: "Godfather", name: "Adrian" },
+    { role: "Godmother", name: "Vivian" },
+    { role: "Godfather", name: "Marcus" },
+    { role: "Godmother", name: "Iris" }
   ];
   var FIRST_YEAR = {
     shoot: [
@@ -151,24 +151,36 @@
       qjObserver.observe(heroSec);
     }
 
-    /* ---------- godparents: one frame, one side per name ---------- */
+    /* ---------- godparents: two portraits once, then the names ---------- */
     var gpGrid = $("#gpGrid");
     if (gpGrid && GODPARENTS.length) {
       var gpBow = document.createElement("img");
       gpBow.className = "gp-frame__bow"; gpBow.src = "assets/bow.webp"; gpBow.alt = "";
       gpBow.setAttribute("aria-hidden", "true"); gpBow.loading = "lazy"; gpBow.decoding = "async";
       gpGrid.appendChild(gpBow);
+      var gpPortraits = [
+        { role: "Godfather", src: "assets/godfather-lion.webp", alt: "Toile lion portrait for the godfathers" },
+        { role: "Godmother", src: "assets/godmother-swan.webp", alt: "Toile swan portrait for the godmothers" }
+      ];
+      var gpNames = {};
       GODPARENTS.forEach(function (g) {
+        (gpNames[g.role] = gpNames[g.role] || []).push(g.name);
+      });
+      gpPortraits.forEach(function (p) {
+        var names = gpNames[p.role];
+        if (!names || !names.length) return;
         var side = document.createElement("article");
         side.className = "gp-side";
         var frame = document.createElement("div"); frame.className = "gp-side__frame";
         var ph = document.createElement("img");
-        ph.src = g.photo; ph.alt = "Portrait of " + g.name + ", the " + g.role.toLowerCase();
-        ph.loading = "lazy"; ph.decoding = "async";
+        ph.src = p.src; ph.alt = p.alt; ph.loading = "lazy"; ph.decoding = "async";
         frame.appendChild(ph);
-        var role = document.createElement("p"); role.className = "gp-side__role"; role.textContent = g.role;
-        var name = document.createElement("h3"); name.className = "gp-side__name"; name.textContent = g.name;
-        side.appendChild(frame); side.appendChild(role); side.appendChild(name);
+        var role = document.createElement("p"); role.className = "gp-side__role"; role.textContent = p.role;
+        var ul = document.createElement("ul"); ul.className = "gp-side__names";
+        names.forEach(function (n) {
+          var li = document.createElement("li"); li.textContent = n; ul.appendChild(li);
+        });
+        side.appendChild(frame); side.appendChild(role); side.appendChild(ul);
         gpGrid.appendChild(side);
       });
     }

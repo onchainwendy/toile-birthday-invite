@@ -270,6 +270,8 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
 
 /* motion enable button (iOS needs a gesture) — compact, sits at the hero's foot */
 .motion-btn{
+  position:absolute; left:50%; bottom:calc(26px + env(safe-area-inset-bottom, 0px));
+  transform:translateX(-50%);
   display:none; align-items:center; gap:.4em;
   font-family:var(--sans); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
   color:var(--gold); border:1px solid rgba(176,141,60,.45); border-radius:999px;
@@ -280,7 +282,7 @@ html.from-cover .page-veil{ opacity:1; animation:veilAway .85s var(--ease) .1s f
    button would float on top of the opened envelope, so fade it away */
 .hero.is-opened .motion-btn{ opacity:0; visibility:hidden; }
 .motion-btn.is-shown{ display:inline-flex; }
-.motion-btn:active{ transform:scale(.97); }
+.motion-btn:active{ transform:translateX(-50%) scale(.97); }
 .motion-btn.is-note{
   color:#8a97ac; border-color:rgba(138,151,172,.5); cursor:default;
   font-size:.58rem; letter-spacing:.06em; text-transform:none;
@@ -745,7 +747,8 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 }
 .gp-side__frame img{ width:100%; height:100%; object-fit:cover; border-radius:50%; mix-blend-mode:multiply; }
 .gp-side__role{ font-family:var(--sans); font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
-.gp-side__name{ font-family:var(--serif); font-weight:600; font-size:1.55rem; line-height:1.15; color:var(--blue); margin-top:6px; }
+.gp-side__names{ list-style:none; margin:12px auto 0; display:grid; gap:5px; }
+.gp-side__names li{ font-family:var(--serif); font-weight:600; font-size:1.3rem; line-height:1.2; color:var(--blue); }
 
 /* ============================================================
    4e · LIGHTBOX — the album's full-size viewer
@@ -850,7 +853,7 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .gp-frame__bow{ width:96px; top:-22px; }
   .gp-side{ padding:4px 10px; }
   .gp-side__frame{ width:min(112px,58%); }
-  .gp-side__name{ font-size:1.25rem; }
+  .gp-side__names li{ font-size:1.12rem; }
   .album__item{ flex:0 0 calc((100% - clamp(14px,2.4vw,28px)) / 2); }
   .journey__spine{ left:19px; translate:0 0; }
   .journey__item, .journey__item:nth-of-type(even){ width:100%; margin-left:0; padding:0 0 34px 50px; }
@@ -890,7 +893,7 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .album__nav--next{ right:4px; }
   .journey__card{ padding:10px 10px 14px; }
   .journey__note{ font-size:.86rem; }
-  .gp-side__name{ font-size:1.12rem; }
+  .gp-side__names li{ font-size:1.02rem; }
   .lightbox{ padding:14px; }
   .lightbox__figure{ padding:10px 10px 12px; }
   .lightbox__img{ max-height:60vh; }
