@@ -59,12 +59,19 @@
   ];
   var FIRST_YEAR = {
     shoot: [
-      { src: "assets/photo-kien-1.webp", alt: "Kien Mattheu looking to the side", cap: "The birthday boy", tag: "studio · look 01" },
-      { src: "assets/photo-kien-2.webp", alt: "Kien Mattheu laughing with both hands up", cap: "Hands up for cake", tag: "studio · look 02" },
-      { src: "assets/album-bear-balloon.webp", alt: "Toile bear cub beside a number one balloon", cap: "One whole year", tag: "toile · plate i" },
-      { src: "assets/album-elephant-cake.webp", alt: "Toile elephant calf beside a birthday cake", cap: "The cake smash", tag: "toile · plate ii" },
-      { src: "assets/album-giraffe-bunting.webp", alt: "Toile giraffe calf under bunting flags", cap: "Under the bunting", tag: "toile · plate iii" },
-      { src: "assets/album-bunny-basket.webp", alt: "Toile rabbit in a basket of blooms", cap: "Basket of blooms", tag: "toile · plate iv" }
+      { src: "assets/1-year/TUAN8233.JPG", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "Seated on his little throne", tag: "studio · look 01" },
+      { src: "assets/1-year/TUAN8239.JPG", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", tag: "studio · look 02" },
+      { src: "assets/1-year/TUAN8242.JPG", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", tag: "studio · look 03" },
+      { src: "assets/1-year/TUAN8251.JPG", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", tag: "studio · look 04" },
+      { src: "assets/1-year/TUAN8254.JPG", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", tag: "studio · look 05" },
+      { src: "assets/1-year/TUAN8272.JPG", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", tag: "studio · look 06" },
+      { src: "assets/1-year/TUAN8409.JPG", alt: "Kien Mattheu with Mama and Papa in front of the velvet bow frame", cap: "With Mama & Papa", tag: "studio · look 07" },
+      { src: "assets/1-year/TUAN8427.JPG", alt: "Wide family portrait of Kien Mattheu with Mama and Papa beside the festive tree", cap: "The whole family", tag: "studio · look 08" },
+      { src: "assets/1-year/TUAN8434.JPG", alt: "Kien Mattheu smiling on Papa’s lap in front of the velvet bow", cap: "On Papa’s lap", tag: "studio · look 09" },
+      { src: "assets/1-year/TUAN8459.JPG", alt: "Family portrait with Mama holding Kien Mattheu and Papa standing behind", cap: "Held close", tag: "studio · look 10" },
+      { src: "assets/1-year/TUAN8465.JPG", alt: "Family portrait with Kien Mattheu beaming and waving his hand", cap: "Big birthday smile", tag: "studio · look 11" },
+      { src: "assets/1-year/TUAN8478.JPG", alt: "Kien Mattheu sitting on Mama’s lap in her burgundy gown", cap: "In Mama’s arms", tag: "studio · look 12" },
+      { src: "assets/1-year/TUAN8518.JPG", alt: "Mama and Papa smiling at Kien Mattheu while Papa holds him", cap: "All eyes on Kien", tag: "studio · look 13" }
     ],
     journey: [
       { m: 0,  note: "Seven pounds of sleepy perfection.", photo: "" },
