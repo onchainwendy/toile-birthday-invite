@@ -59,19 +59,19 @@
   ];
   var FIRST_YEAR = {
     shoot: [
-      { src: "assets/1-year/TUAN8233.JPG", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "Seated on his little throne", tag: "studio · look 01" },
-      { src: "assets/1-year/TUAN8239.JPG", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", tag: "studio · look 02" },
-      { src: "assets/1-year/TUAN8242.JPG", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", tag: "studio · look 03" },
-      { src: "assets/1-year/TUAN8251.JPG", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", tag: "studio · look 04" },
-      { src: "assets/1-year/TUAN8254.JPG", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", tag: "studio · look 05" },
-      { src: "assets/1-year/TUAN8272.JPG", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", tag: "studio · look 06" },
-      { src: "assets/1-year/TUAN8409.JPG", alt: "Kien Mattheu with Mama and Papa in front of the velvet bow frame", cap: "With Mama & Papa", tag: "studio · look 07" },
-      { src: "assets/1-year/TUAN8427.JPG", alt: "Wide family portrait of Kien Mattheu with Mama and Papa beside the festive tree", cap: "The whole family", tag: "studio · look 08" },
-      { src: "assets/1-year/TUAN8434.JPG", alt: "Kien Mattheu smiling on Papa’s lap in front of the velvet bow", cap: "On Papa’s lap", tag: "studio · look 09" },
-      { src: "assets/1-year/TUAN8459.JPG", alt: "Family portrait with Mama holding Kien Mattheu and Papa standing behind", cap: "Held close", tag: "studio · look 10" },
-      { src: "assets/1-year/TUAN8465.JPG", alt: "Family portrait with Kien Mattheu beaming and waving his hand", cap: "Big birthday smile", tag: "studio · look 11" },
-      { src: "assets/1-year/TUAN8478.JPG", alt: "Kien Mattheu sitting on Mama’s lap in her burgundy gown", cap: "In Mama’s arms", tag: "studio · look 12" },
-      { src: "assets/1-year/TUAN8518.JPG", alt: "Mama and Papa smiling at Kien Mattheu while Papa holds him", cap: "All eyes on Kien", tag: "studio · look 13" }
+      { src: "assets/1-year/TUAN8242.JPG", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", tag: "no. 01", orient: "landscape", feature: "bow" },
+      { src: "assets/1-year/TUAN8409.JPG", alt: "Kien Mattheu with Mama and Papa in front of the velvet bow frame", cap: "With Mama & Papa", tag: "no. 02", orient: "portrait", pos: "50% 48%" },
+      { src: "assets/1-year/TUAN8465.JPG", alt: "Family portrait with Kien Mattheu beaming and waving his hand", cap: "Big birthday smile", tag: "no. 03", orient: "landscape", pos: "50% 52%" },
+      { src: "assets/1-year/TUAN8272.JPG", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", tag: "no. 04", orient: "landscape" },
+      { src: "assets/1-year/TUAN8459.JPG", alt: "Family portrait with Mama holding Kien Mattheu and Papa standing behind", cap: "Held close", tag: "no. 05", orient: "landscape", pos: "50% 56%" },
+      { src: "assets/1-year/TUAN8251.JPG", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", tag: "no. 06", orient: "portrait", feature: "bow", pos: "50% 62%" },
+      { src: "assets/1-year/TUAN8427.JPG", alt: "Wide family portrait of Kien Mattheu with Mama and Papa beside the festive tree", cap: "The whole family", tag: "no. 07", orient: "landscape" },
+      { src: "assets/1-year/TUAN8239.JPG", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", tag: "no. 08", orient: "landscape", feature: "corners" },
+      { src: "assets/1-year/TUAN8434.JPG", alt: "Kien Mattheu smiling on Papa’s lap in front of the velvet bow", cap: "On Papa’s lap", tag: "no. 09", orient: "portrait" },
+      { src: "assets/1-year/TUAN8233.JPG", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "His little throne", tag: "no. 10", orient: "landscape", feature: "corners", pos: "50% 55%" },
+      { src: "assets/1-year/TUAN8478.JPG", alt: "Kien Mattheu sitting on Mama’s lap in her burgundy gown", cap: "In Mama’s arms", tag: "no. 11", orient: "portrait" },
+      { src: "assets/1-year/TUAN8254.JPG", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", tag: "no. 12", orient: "landscape", pos: "50% 55%" },
+      { src: "assets/1-year/TUAN8518.JPG", alt: "Mama and Papa smiling at Kien Mattheu while Papa holds him", cap: "All eyes on Kien", tag: "no. 13", orient: "landscape", feature: "corners", pos: "50% 45%" }
     ],
     journey: [
       { m: 0,  note: "Seven pounds of sleepy perfection.", photo: "" },
@@ -192,16 +192,22 @@
       });
     }
 
-    /* ---------- the one-year photoshoot: a swipeable reel ---------- */
+    /* ---------- the one-year photoshoot: editorial keepsake album ---------- */
     var shootList = FIRST_YEAR.shoot.map(function (p) { return { src: p.src, alt: p.alt, cap: p.cap }; });
     var albumTrack = $("#albumTrack"), albumCount = $("#albumCount");
     if (albumTrack) {
       FIRST_YEAR.shoot.forEach(function (p, i) {
         var a = document.createElement("a");
-        a.className = "album__item"; a.href = p.src;
+        var cls = "album__item reveal album__item--s" + (i + 1) + " album__item--" + (p.orient || "landscape");
+        if (p.feature === "bow") cls += " album__item--bow album__item--corners";
+        else if (p.feature === "corners") cls += " album__item--corners";
+        a.className = cls;
+        a.href = p.src;
+        a.setAttribute("role", "listitem");
         var photo = document.createElement("span"); photo.className = "album__photo";
         var im = document.createElement("img");
         im.src = p.src; im.alt = p.alt; im.loading = "lazy"; im.decoding = "async";
+        if (p.pos) im.style.objectPosition = p.pos;
         photo.appendChild(im);
         var cap = document.createElement("span"); cap.className = "album__cap";
         var nm = document.createElement("span"); nm.className = "album__name"; nm.textContent = p.cap;
@@ -211,52 +217,7 @@
         a.addEventListener("click", function (e) { e.preventDefault(); openViewer(shootList, i); });
         albumTrack.appendChild(a);
       });
-      if (albumCount) albumCount.textContent = FIRST_YEAR.shoot.length + " frames";
-
-      var step = function () {
-        var kids = albumTrack.children;
-        return kids.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : albumTrack.clientWidth;
-      };
-      var clampX = function (x) {
-        return Math.max(0, Math.min(albumTrack.scrollWidth - albumTrack.clientWidth, x));
-      };
-      var glide = function (x) {
-        albumTrack.scrollTo({ left: clampX(x), behavior: reduceMotion ? "auto" : "smooth" });
-      };
-      var dotBtns = [], activeDot = -1;
-      var paintDots = function () {
-        var i = Math.round(albumTrack.scrollLeft / step());
-        i = Math.max(0, Math.min(dotBtns.length - 1, i));
-        if (i === activeDot) return;
-        activeDot = i;
-        dotBtns.forEach(function (d, k) {
-          d.classList.toggle("is-active", k === i);
-          d.setAttribute("aria-current", k === i ? "true" : "false");
-        });
-      };
-      var dots = $("#albumDots");
-      if (dots) {
-        FIRST_YEAR.shoot.forEach(function (p, i) {
-          var d = document.createElement("button");
-          d.type = "button"; d.className = "album__dot";
-          d.setAttribute("aria-label", "Go to photo " + (i + 1) + ": " + p.cap);
-          d.addEventListener("click", function () { glide(i * step()); });
-          dots.appendChild(d); dotBtns.push(d);
-        });
-      }
-      var prev = $("#albumPrev"), next = $("#albumNext");
-      if (prev) prev.addEventListener("click", function () { glide(albumTrack.scrollLeft - step()); });
-      if (next) next.addEventListener("click", function () { glide(albumTrack.scrollLeft + step()); });
-      var paintNav = function () {
-        var max = albumTrack.scrollWidth - albumTrack.clientWidth;
-        var atStart = albumTrack.scrollLeft <= 2, atEnd = albumTrack.scrollLeft >= max - 2;
-        if (prev) { prev.classList.toggle("is-dim", atStart); prev.setAttribute("aria-disabled", atStart ? "true" : "false"); }
-        if (next) { next.classList.toggle("is-dim", atEnd); next.setAttribute("aria-disabled", atEnd ? "true" : "false"); }
-      };
-      var paintReel = function () { paintDots(); paintNav(); };
-      albumTrack.addEventListener("scroll", paintReel);
-      window.addEventListener("resize", paintNav);
-      paintReel();
+      if (albumCount) albumCount.textContent = FIRST_YEAR.shoot.length + " prints";
     }
 
     /* ---------- month 0 → 11 journey: a frame + one line each ---------- */

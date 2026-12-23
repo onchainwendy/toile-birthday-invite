@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=47">
+<link rel="stylesheet" href="styles.css?v=49">
 
 <!-- arriving from the cover: start under the paper veil, card still swollen -->
 <script>
@@ -131,7 +131,7 @@ try{
     <div class="gallery__stage">
       <figure class="polaroid polaroid--a reveal" data-tilt>
         <div class="polaroid__photo">
-          <img src="assets/photo-kien-1.webp" alt="Kien Mattheu looking to the side" loading="lazy" decoding="async">
+          <img src="assets/sticker-kien-1.webp" alt="Kien Mattheu looking to the side" width="920" height="876" loading="lazy" decoding="async">
         </div>
         <figcaption>one year of joy</figcaption>
         <img src="assets/bow.webp" alt="" class="polaroid__bow" aria-hidden="true" loading="lazy" decoding="async">
@@ -139,7 +139,7 @@ try{
 
       <figure class="polaroid polaroid--b reveal" data-tilt>
         <div class="polaroid__photo">
-          <img src="assets/photo-kien-2.webp" alt="Kien Mattheu laughing with both hands up" loading="lazy" decoding="async">
+          <img src="assets/sticker-kien-2.webp" alt="Kien Mattheu laughing with both hands up" width="911" height="920" loading="lazy" decoding="async">
         </div>
         <figcaption>hands up for cake</figcaption>
       </figure>
@@ -166,19 +166,16 @@ try{
       <span class="journey__spine" aria-hidden="true"></span>
     </div>
 
-    <div class="album reveal">
-      <div class="album__head">
-        <h3 class="album__title">The one-year photoshoot</h3>
+    <div class="album">
+      <div class="album__head reveal">
+        <div class="album__heading">
+          <p class="album__kicker">keepsake folio · studio session</p>
+          <h3 class="album__title">The one-year photoshoot</h3>
+        </div>
         <span class="album__count" id="albumCount"></span>
       </div>
-      <div class="album__carousel">
-        <button class="album__nav album__nav--prev" id="albumPrev" type="button" aria-label="Previous photos">&#8249;</button>
-        <div class="album__viewport">
-          <div class="album__track" id="albumTrack"></div>
-        </div>
-        <button class="album__nav album__nav--next" id="albumNext" type="button" aria-label="Next photos">&#8250;</button>
-      </div>
-      <div class="album__dots" id="albumDots" aria-label="Choose a photo"></div>
+      <div class="album__spread" id="albumTrack" role="list" aria-label="One-year photoshoot album"></div>
+      <p class="album__foot">Tap any print to open the full photograph</p>
     </div>
   </section>
 
@@ -329,7 +326,7 @@ try{
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lightbox__scrim" data-lb-close></div>
   <figure class="lightbox__figure">
-    <img class="lightbox__img" id="lbImg" src="assets/photo-kien-1.webp" alt="">
+    <img class="lightbox__img" id="lbImg" src="assets/1-year/TUAN8242.JPG" alt="">
     <figcaption class="lightbox__cap">
       <span class="lightbox__name" id="lbCap"></span>
       <span class="lightbox__count" id="lbCount"></span>
@@ -340,6 +337,6 @@ try{
   </figure>
 </div>
 
-<script src="app.js?v=25"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
