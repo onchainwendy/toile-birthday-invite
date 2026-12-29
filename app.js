@@ -194,7 +194,7 @@
 
     /* ---------- the one-year photoshoot: editorial keepsake album ---------- */
     var shootList = FIRST_YEAR.shoot.map(function (p) { return { src: p.src, alt: p.alt, cap: p.cap }; });
-    var albumTrack = $("#albumTrack"), albumCount = $("#albumCount");
+    var albumTrack = $("#albumTrack");
     if (albumTrack) {
       FIRST_YEAR.shoot.forEach(function (p, i) {
         var a = document.createElement("a");
@@ -204,20 +204,16 @@
         a.className = cls;
         a.href = p.src;
         a.setAttribute("role", "listitem");
+        a.setAttribute("aria-label", p.cap);
         var photo = document.createElement("span"); photo.className = "album__photo";
         var im = document.createElement("img");
         im.src = p.src; im.alt = p.alt; im.loading = "lazy"; im.decoding = "async";
         if (p.pos) im.style.objectPosition = p.pos;
         photo.appendChild(im);
-        var cap = document.createElement("span"); cap.className = "album__cap";
-        var nm = document.createElement("span"); nm.className = "album__name"; nm.textContent = p.cap;
-        var tg = document.createElement("span"); tg.className = "album__tag"; tg.textContent = p.tag;
-        cap.appendChild(nm); cap.appendChild(tg);
-        a.appendChild(photo); a.appendChild(cap);
+        a.appendChild(photo);
         a.addEventListener("click", function (e) { e.preventDefault(); openViewer(shootList, i); });
         albumTrack.appendChild(a);
       });
-      if (albumCount) albumCount.textContent = FIRST_YEAR.shoot.length + " prints";
     }
 
     /* ---------- month 0 → 11 journey: a frame + one line each ---------- */
