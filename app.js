@@ -154,7 +154,7 @@
       });
     }
     var qj = $(".toile-nav");
-    var heroSec = $("#letter");
+    var heroSec = $("#gallery") || $("#letter");
     if (qj && heroSec && "IntersectionObserver" in window) {
       var qjObserver = new IntersectionObserver(function (entries) {
         qj.classList.toggle("is-visible", !entries[0].isIntersecting);
@@ -457,7 +457,7 @@
           card.style.transform = "perspective(900px) rotateY(" + (x * 8) + "deg) rotateX(" + (-y * 8) + "deg) rotate(" + base + "deg) translateY(-4px)";
         });
         card.addEventListener("mouseleave", function () {
-          card.style.transform = "rotate(" + base + "deg)" + (card.classList.contains("polaroid--b") ? " translateY(24px)" : "");
+          card.style.transform = "";
         });
       });
     }
