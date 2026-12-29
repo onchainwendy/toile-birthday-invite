@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body class="cover">
 
@@ -56,45 +56,59 @@
        1 · HERO — THE SEALED INVITATION (cover page)
        ===================================================== -->
   <section class="hero" id="hero" aria-label="Sealed invitation">
-    <p class="hero__eyebrow">you are cordially invited</p>
+    <div class="cover-card">
+      <span class="cover-card__frame" aria-hidden="true">
+        <i class="cover-card__corner cover-card__corner--tl"></i>
+        <i class="cover-card__corner cover-card__corner--tr"></i>
+        <i class="cover-card__corner cover-card__corner--bl"></i>
+        <i class="cover-card__corner cover-card__corner--br"></i>
+      </span>
 
-    <div class="envelope-wrap">
-      <button class="envelope" id="envelopeBtn" type="button" aria-label="Open the invitation">
-        <span class="envelope__glow" aria-hidden="true"></span>
-        <img src="assets/cover-envelope-crop.webp" alt="" class="envelope__img" aria-hidden="true" fetchpriority="high" decoding="async">
-        <img src="assets/cover-seal.webp" alt="" class="envelope__seal" aria-hidden="true" fetchpriority="high" decoding="async">
-      </button>
+      <header class="cover-card__head">
+        <img src="assets/bow.webp" alt="" class="cover-card__bow" aria-hidden="true" decoding="async">
+        <p class="cover-card__eyebrow">You are cordially invited</p>
+        <p class="cover-card__sub script">A First Birthday</p>
+        <span class="cover-card__rule" aria-hidden="true"><i></i></span>
+      </header>
 
-      <div class="envelope-open" id="envelopeOpen" aria-hidden="true">
-        <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__shell" decoding="async">
-        <div class="envelope-open__window">
-          <div class="envelope-open__liner">
-            <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelopeBtn" type="button" aria-label="Open the invitation">
+          <span class="envelope__glow" aria-hidden="true"></span>
+          <img src="assets/cover-envelope-crop.webp" alt="" class="envelope__img" aria-hidden="true" fetchpriority="high" decoding="async">
+          <img src="assets/cover-seal.webp" alt="" class="envelope__seal" aria-hidden="true" fetchpriority="high" decoding="async">
+        </button>
+
+        <div class="envelope-open" id="envelopeOpen" aria-hidden="true">
+          <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__shell" decoding="async">
+          <div class="envelope-open__window">
+            <div class="envelope-open__liner">
+              <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
+            </div>
           </div>
+          <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__front" aria-hidden="true" decoding="async">
         </div>
-        <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__front" aria-hidden="true" decoding="async">
+      </div>
+
+      <div class="cover-card__foot">
+        <h1 class="cover-card__title">
+          <span class="visually-hidden">A First Birthday — </span>
+          <span class="cover-card__name" data-name>Kien Mattheu</span>
+        </h1>
+        <p class="cover-card__meta">
+          <span data-date>Thu · 7 Jan 2027 · 3:00 pm</span>
+        </p>
+        <button class="cover-cue" id="coverCueBtn" type="button">
+          <span class="cover-cue__dot" aria-hidden="true"></span>
+          <span>Tap the seal to open</span>
+        </button>
       </div>
     </div>
-
-    <h1 class="hero__title">
-      <span class="script">A First Birthday</span>
-      <span class="hero__name" data-name>Kien Mattheu</span>
-    </h1>
-
-    <p class="hero__meta">
-      <span class="dot" data-date>Thu · 7 Jan · 3:00 pm</span>
-    </p>
-
-    <a class="hero__scrollcue" href="home.html" aria-label="Scroll to the invitation">
-      <span>read the letter</span>
-      <i class="chev" aria-hidden="true"></i>
-    </a>
 
     <button class="motion-btn" id="motionBtn" type="button" hidden>Enable motion ✨</button>
   </section>
 
 </main>
 
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

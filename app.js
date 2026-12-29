@@ -98,6 +98,10 @@
     if (elDayN) elDayN.textContent = PARTY.dayNum;
     if (elMoS)  elMoS.textContent  = PARTY.monthShort;
     if (elTime) elTime.textContent = PARTY.timeLabel;
+    var coverTime = PARTY.timeLabel.replace(/^at\s+/i, "");
+    $$("[data-date]").forEach(function (el) {
+      el.textContent = PARTY.dayShort + " · " + PARTY.dayNum + " " + PARTY.monthShort + " " + _d.getFullYear() + " · " + coverTime;
+    });
     if (elVenue) {
       var elVenueLabel = elVenue.querySelector(".inv-card__vlabel");
       if (elVenueLabel) elVenueLabel.textContent = PARTY.venue;
@@ -391,6 +395,11 @@
           setTimeout(leaveForHome, 250);
         }
       });
+    }
+
+    var cueBtn = $("#coverCueBtn");
+    if (cueBtn && env) {
+      cueBtn.addEventListener("click", function () { env.click(); });
     }
 
     /* coming back with the Back button: the cover may be restored from the
