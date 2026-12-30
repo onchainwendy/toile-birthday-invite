@@ -59,19 +59,17 @@
   ];
   var FIRST_YEAR = {
     shoot: [
-      { src: "assets/1-year/TUAN8242.JPG", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", tag: "no. 01", orient: "landscape", feature: "bow" },
-      { src: "assets/1-year/TUAN8409.JPG", alt: "Kien Mattheu with Mama and Papa in front of the velvet bow frame", cap: "With Mama & Papa", tag: "no. 02", orient: "portrait", pos: "50% 48%" },
-      { src: "assets/1-year/TUAN8465.JPG", alt: "Family portrait with Kien Mattheu beaming and waving his hand", cap: "Big birthday smile", tag: "no. 03", orient: "landscape", pos: "50% 52%" },
-      { src: "assets/1-year/TUAN8272.JPG", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", tag: "no. 04", orient: "landscape" },
-      { src: "assets/1-year/TUAN8459.JPG", alt: "Family portrait with Mama holding Kien Mattheu and Papa standing behind", cap: "Held close", tag: "no. 05", orient: "landscape", pos: "50% 56%" },
-      { src: "assets/1-year/TUAN8251.JPG", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", tag: "no. 06", orient: "portrait", feature: "bow", pos: "50% 62%" },
-      { src: "assets/1-year/TUAN8427.JPG", alt: "Wide family portrait of Kien Mattheu with Mama and Papa beside the festive tree", cap: "The whole family", tag: "no. 07", orient: "landscape" },
-      { src: "assets/1-year/TUAN8239.JPG", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", tag: "no. 08", orient: "landscape", feature: "corners" },
-      { src: "assets/1-year/TUAN8434.JPG", alt: "Kien Mattheu smiling on Papa’s lap in front of the velvet bow", cap: "On Papa’s lap", tag: "no. 09", orient: "portrait" },
-      { src: "assets/1-year/TUAN8233.JPG", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "His little throne", tag: "no. 10", orient: "landscape", feature: "corners", pos: "50% 55%" },
-      { src: "assets/1-year/TUAN8478.JPG", alt: "Kien Mattheu sitting on Mama’s lap in her burgundy gown", cap: "In Mama’s arms", tag: "no. 11", orient: "portrait" },
-      { src: "assets/1-year/TUAN8254.JPG", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", tag: "no. 12", orient: "landscape", pos: "50% 55%" },
-      { src: "assets/1-year/TUAN8518.JPG", alt: "Mama and Papa smiling at Kien Mattheu while Papa holds him", cap: "All eyes on Kien", tag: "no. 13", orient: "landscape", feature: "corners", pos: "50% 45%" }
+      { src: "assets/1-year/IMG_1798658039030_1798658139966.jpg", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", orient: "landscape", feature: "bow" },
+      { src: "assets/1-year/IMG_1798658043755_1798658144567.jpg", alt: "Kien Mattheu with Mama and Papa in front of the velvet bow frame", cap: "With Mama & Papa", orient: "portrait", pos: "50% 48%" },
+      { src: "assets/1-year/IMG_1798658039039_1798658140945.jpg", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", orient: "landscape" },
+      { src: "assets/1-year/IMG_1798658043770_1798658145683.jpg", alt: "Family portrait with Mama holding Kien Mattheu and Papa standing behind", cap: "Held close", orient: "landscape", pos: "50% 54%" },
+      { src: "assets/1-year/IMG_1798658039035_1798658140330.jpg", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", orient: "landscape" },
+      { src: "assets/1-year/IMG_1798658050030_1798658149950.jpg", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", orient: "portrait", feature: "bow", pos: "50% 62%" },
+      { src: "assets/1-year/IMG_1798658043778_1798658146662.jpg", alt: "Mama and Papa smiling at Kien Mattheu while Papa holds him", cap: "All eyes on Kien", orient: "landscape", pos: "50% 45%" },
+      { src: "assets/1-year/IMG_1798658039046_1798658141582.jpg", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", orient: "landscape", feature: "corners" },
+      { src: "assets/1-year/IMG_1798658043767_1798658145362.jpg", alt: "Kien Mattheu smiling on Papa’s lap in front of the velvet bow", cap: "On Papa’s lap", orient: "portrait" },
+      { src: "assets/1-year/IMG_1798658039043_1798658141210.jpg", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "His little throne", orient: "landscape", feature: "corners", pos: "50% 55%" },
+      { src: "assets/1-year/IMG_1798658043775_1798658146346.jpg", alt: "Kien Mattheu sitting on Mama’s lap in her burgundy gown", cap: "In Mama’s arms", orient: "portrait" }
     ],
     journey: [
       { m: 0,  note: "Seven pounds of sleepy perfection.", photo: "" },
