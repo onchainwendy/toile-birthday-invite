@@ -14,10 +14,11 @@
      Party data (edit here)
      ------------------------------------------------------------ */
   var PARTY = {
-    dateISO: "2027-01-07T15:00:00",
+    dateISO: "2027-01-16T15:00:00",
     timeLabel: "at 3:00 pm",
-    venue: "143 Villa · Anywhere St.",
-    rsvpBy: "December 28",
+    venue: "Shakey\u2019s Pizza Parlor - Caloocan",
+    venueUrl: "https://maps.app.goo.gl/2t3dnvmhwpeaKH4q7?g_st=ic",
+    rsvpBy: "January 10",
     registry: "",
     palette: ["#d4d9e9", "#94a5c7", "#6479a2", "#3a5783"]
   };
@@ -36,26 +37,29 @@
      the frame fills itself and opens in the lightbox.
      ------------------------------------------------------------ */
   var GODPARENTS = [
-    { role: "Godfather", name: "Leo" },
-    { role: "Godmother", name: "Hannah" },
-    { role: "Godfather", name: "Arthur" },
-    { role: "Godmother", name: "Clara" },
-    { role: "Godfather", name: "Felix" },
-    { role: "Godmother", name: "Amelia" },
-    { role: "Godfather", name: "Oliver" },
-    { role: "Godmother", name: "Sophie" },
-    { role: "Godfather", name: "Julian" },
-    { role: "Godmother", name: "Nora" },
-    { role: "Godfather", name: "Victor" },
-    { role: "Godmother", name: "Elena" },
-    { role: "Godfather", name: "Vincent" },
-    { role: "Godmother", name: "Grace" },
-    { role: "Godfather", name: "Simon" },
-    { role: "Godmother", name: "Lily" },
-    { role: "Godfather", name: "Adrian" },
-    { role: "Godmother", name: "Vivian" },
-    { role: "Godfather", name: "Marcus" },
-    { role: "Godmother", name: "Iris" }
+    { role: "Ninong", name: "Kenneth John Sierra" },
+    { role: "Ninong", name: "Kahlil Fernandez" },
+    { role: "Ninong", name: "Efren Tan Juan" },
+    { role: "Ninong", name: "Melvin Villaralbo" },
+    { role: "Ninong", name: "Christian Gumarac" },
+    { role: "Ninong", name: "Erwin John Gaa" },
+    { role: "Ninong", name: "Josan Navela" },
+    { role: "Ninang", name: "Mary Jane Billones" },
+    { role: "Ninang", name: "Merrie San Lazarte" },
+    { role: "Ninang", name: "Jan Ericka Galang" },
+    { role: "Ninang", name: "Jerson Tena" },
+    { role: "Ninang", name: "Anj Garong" },
+    { role: "Ninang", name: "Mikee Jazmines" },
+    { role: "Ninang", name: "Mary Roseth Yumul" },
+    { role: "Ninang", name: "Angela Flores" },
+    { role: "Ninang", name: "Winnie Quinones" },
+    { role: "Ninang", name: "Doc Joy Cuare" },
+    { role: "Ninang", name: "Enn Chang" },
+    { role: "Ninong", name: "Edmar Calbayar" },
+    { role: "Ninang", name: "Michelle Mendiola" },
+    { role: "Ninong", name: "Leah Guevarra" },
+    { role: "Ninong", name: "Lyka Negosa" },
+    { role: "Ninong", name: "Khate Nolasco" }
   ];
   var FIRST_YEAR = {
     shoot: [
@@ -103,7 +107,7 @@
     if (elVenue) {
       var elVenueLabel = elVenue.querySelector(".inv-card__vlabel");
       if (elVenueLabel) elVenueLabel.textContent = PARTY.venue;
-      elVenue.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PARTY.venue);
+      elVenue.href = PARTY.venueUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PARTY.venue));
     }
     var rd = $("#rsvpDeadline");   if (rd) rd.textContent = "Kindly reply by " + PARTY.rsvpBy;
     var rb = $("#registryBtn");    if (rb) {
@@ -126,6 +130,7 @@
     /* ---------- one-tap date (calendar file) + floating glass nav ---------- */
     var saveDate = $("#saveDate");
     if (saveDate) {
+      saveDate.setAttribute("aria-label", "Save " + PARTY.monthShort + " " + PARTY.dayNum + " " + PARTY.timeLabel + " to calendar");
       saveDate.addEventListener("click", function () {
         var pad = function (n) { return (n < 10 ? "0" : "") + n; };
         var stamp = function (d) {
@@ -168,8 +173,8 @@
       gpBow.setAttribute("aria-hidden", "true"); gpBow.loading = "lazy"; gpBow.decoding = "async";
       gpGrid.appendChild(gpBow);
       var gpPortraits = [
-        { role: "Godfather", src: "assets/godfather-lion.webp", alt: "Toile lion portrait for the godfathers" },
-        { role: "Godmother", src: "assets/godmother-swan.webp", alt: "Toile swan portrait for the godmothers" }
+        { role: "Ninong", src: "assets/godfather-lion.webp", alt: "Toile lion portrait for the Ninongs" },
+        { role: "Ninang", src: "assets/godmother-swan.webp", alt: "Toile swan portrait for the Ninangs" }
       ];
       var gpNames = {};
       GODPARENTS.forEach(function (g) {

@@ -481,7 +481,7 @@ button.inv-card__date{
 }
 button.inv-card__date:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
 a.inv-card__venue:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-.inv-card__vlabel{ border-bottom:1px dotted rgba(58,87,131,.45); padding-bottom:1px; }
+.inv-card__vlabel{ text-decoration:underline dotted rgba(58,87,131,.5); text-underline-offset:3px; }
 .inv-card__arrow{ font-size:.8em; opacity:.6; transition:transform .2s ease; }
 .toile-icon{
   width:2.6cqw; height:2.6cqw; fill:none; stroke:currentColor; stroke-width:1.35;
@@ -512,8 +512,8 @@ a.inv-card__venue:hover .inv-card__arrow{ transform:translate(2px,-2px); }
   .inv-card__sub{ font-size:3.5cqw; }
   /* venue: tighter tracking, lifted clear of the oval's bottom curve */
   .inv-card__venue{
-    font-size:3.1cqw; letter-spacing:.02em; max-width:90%;
-    margin:0 0 4cqw; line-height:1.5;
+    font-size:2.8cqw; letter-spacing:.02em; max-width:88%;
+    margin:0 0 4cqw; line-height:1.45;
   }
   .toile-icon{ width:3.4cqw; height:3.4cqw; }
 }
@@ -998,11 +998,12 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .dcard__art{ width:92px; height:92px; max-width:none; max-height:none; object-fit:contain; margin-bottom:14px; }
   .deco--fy-rabbit{ right:0; top:44px; width:clamp(44px,12vw,62px); }
   .deco--gp-bouquet{ left:0; top:48px; width:clamp(46px,13vw,66px); }
-  .gp-grid{ padding:26px 12px; row-gap:24px; }
+  .gp-grid{ padding:24px 8px; row-gap:24px; }
   .gp-frame__bow{ width:96px; top:-22px; }
-  .gp-side{ padding:4px 10px; }
+  .gp-side{ padding:4px 6px; }
   .gp-side__frame{ width:min(112px,58%); }
-  .gp-side__names li{ font-size:1.12rem; }
+  .gp-side__names{ gap:7px; }
+  .gp-side__names li{ font-size:1.1rem; }
   /* 6-column mobile/tablet album spread: preserves mixed sizes & orientations */
   .album::before{ display:none; }
   .album__spread{ grid-template-columns:repeat(6, minmax(0, 1fr)); gap:12px; }
@@ -1071,7 +1072,7 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .album__tag{ display:none; }
   .journey__card{ padding:10px 10px 14px; }
   .journey__note{ font-size:.86rem; }
-  .gp-side__names li{ font-size:1.02rem; }
+  .gp-side__names li{ font-size:clamp(.86rem,3.6vw,1.02rem); line-height:1.25; }
   .lightbox{ padding:14px; }
   .lightbox__figure{ padding:10px 10px 12px; }
   .lightbox__img{ max-height:60vh; }
