@@ -140,12 +140,13 @@
         var end = new Date(PARTY.dateISO); end.setHours(end.getHours() + 3);
         var ics = [
           "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toile-birthday//EN", "BEGIN:VEVENT",
-          "UID:" + Date.now() + "@toile-birthday",
+          "UID:" + Date.now() + "@kienmattheu.cv",
           "DTSTAMP:" + stamp(new Date()),
           "DTSTART:" + stamp(new Date(PARTY.dateISO)),
           "DTEND:" + stamp(end),
           "SUMMARY:Kien Mattheu's 1st Birthday",
           "LOCATION:" + PARTY.venue,
+          "URL:https://kienmattheu.cv",
           "END:VEVENT", "END:VCALENDAR"
         ].join("\r\n");
         var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
