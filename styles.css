@@ -743,12 +743,14 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   font-family:var(--serif); font-style:italic; font-size:.95rem; color:var(--blue-mid);
 }
 
-/* 12-column editorial keepsake spread: mixed horizontal (3:2) & vertical (2:3) prints in 4 distinct scales */
+/* 12-column editorial keepsake spread on desktop (min-width:861px) */
 .album__spread{
   position:relative; z-index:1;
   display:grid; grid-template-columns:repeat(12, minmax(0, 1fr));
   gap:clamp(14px,2vw,24px); align-items:stretch;
 }
+.album__page{ display:contents; }
+.album__pager{ display:none; }
 .album__item{
   position:relative; display:flex; flex-direction:column; text-decoration:none; text-align:left;
   background:#fffefa; border:1px solid #e5decb; padding:10px;
@@ -805,20 +807,20 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
    Row 5: [3-col Portrait] + [6-col Centerpiece Landscape] + [3-col Portrait] Triptych */
 .album__item--landscape{ grid-column:span 6; }
 .album__item--portrait{ grid-column:span 4; }
-.album__item--s1{ grid-column:1 / span 8; }
-.album__item--s2{ grid-column:9 / span 4; }
+.album__item--s1{ grid-column:1 / span 8; grid-row:1; }
+.album__item--s2{ grid-column:9 / span 4; grid-row:1; }
 .album__item--s2 .album__photo{ aspect-ratio:auto; }
-.album__item--s3{ grid-column:1 / span 4; }
-.album__item--s4{ grid-column:5 / span 4; }
-.album__item--s5{ grid-column:9 / span 4; }
+.album__item--s3{ grid-column:1 / span 4; grid-row:2; }
+.album__item--s4{ grid-column:5 / span 4; grid-row:2; }
+.album__item--s5{ grid-column:9 / span 4; grid-row:2; }
 .album__item--s6{ grid-column:1 / span 6; grid-row:3 / span 2; }
 .album__item--s6 .album__photo{ aspect-ratio:auto; }
 .album__item--s7{ grid-column:7 / span 6; grid-row:3; }
 .album__item--s8{ grid-column:7 / span 6; grid-row:4; }
-.album__item--s9{ grid-column:1 / span 3; }
-.album__item--s10{ grid-column:4 / span 6; }
+.album__item--s9{ grid-column:1 / span 3; grid-row:5; }
+.album__item--s10{ grid-column:4 / span 6; grid-row:5; }
 .album__item--s10 .album__photo{ aspect-ratio:auto; }
-.album__item--s11{ grid-column:10 / span 3; }
+.album__item--s11{ grid-column:10 / span 3; grid-row:5; }
 
 .album__cap{
   display:flex; align-items:baseline; justify-content:space-between; gap:8px;
@@ -996,24 +998,75 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .gp-side__frame{ width:min(112px,58%); }
   .gp-side__names{ gap:7px; }
   .gp-side__names li{ font-size:1.1rem; }
-  /* 6-column mobile/tablet album spread: preserves mixed sizes & orientations */
+  /* Mobile & tablet swipeable photo-book: 6 large uniform-height album pages */
+  .album{
+    background:none; border:0; box-shadow:none;
+    padding:0; margin-left:calc(var(--gut) * -1); margin-right:calc(var(--gut) * -1);
+  }
   .album::before{ display:none; }
-  .album__spread{ grid-template-columns:repeat(6, minmax(0, 1fr)); gap:12px; }
-  .album__item--landscape, .album__item--portrait{ grid-column:span 3; grid-row:auto; }
-  .album__item--s1{ grid-column:1 / span 6; grid-row:1; }
-  .album__item--s2{ grid-column:1 / span 3; grid-row:2 / span 2; }
-  .album__item--s2 .album__photo{ aspect-ratio:auto; }
-  .album__item--s3{ grid-column:4 / span 3; grid-row:2; }
-  .album__item--s4{ grid-column:4 / span 3; grid-row:3; }
-  .album__item--s5{ grid-column:1 / span 3; grid-row:4; }
-  .album__item--s7{ grid-column:1 / span 3; grid-row:5; }
-  .album__item--s6{ grid-column:4 / span 3; grid-row:4 / span 2; }
-  .album__item--s6 .album__photo{ aspect-ratio:auto; }
-  .album__item--s8{ grid-column:1 / span 6; grid-row:6; }
-  .album__item--s9{ grid-column:1 / span 3; grid-row:7; }
-  .album__item--s11{ grid-column:4 / span 3; grid-row:7; }
-  .album__item--s10{ grid-column:1 / span 6; grid-row:8; }
-  .album__item--s10 .album__photo{ aspect-ratio:3/2; }
+  .album__head{
+    margin:0 var(--gut) 16px; padding-bottom:14px;
+    justify-content:center; text-align:center;
+  }
+  .album__spread{
+    display:flex; gap:14px; align-items:stretch;
+    overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    padding:12px var(--gut) 22px;
+    scroll-padding-inline:var(--gut);
+  }
+  .album__spread::-webkit-scrollbar{ display:none; }
+  /* all prints inside the horizontal book stay pre-revealed so swiping never flashes blank */
+  .album__spread .album__item{ opacity:1; transform:none; rotate:0deg; }
+  .album__page{
+    display:grid; gap:8px;
+    flex:0 0 min(74vw, 440px); aspect-ratio:3 / 4.15;
+    scroll-snap-align:center;
+    padding:10px;
+    background:linear-gradient(180deg,#fffefb 0%,#f5efe2 100%);
+    border:1px solid var(--blue-pale); border-radius:8px;
+    box-shadow:
+      inset 0 0 0 4px #fffdf8,
+      inset 0 0 0 5px rgba(176,141,60,.24),
+      0 24px 48px -30px rgba(34,52,80,.52);
+  }
+  .album__page--solo{ grid-template-columns:1fr; grid-template-rows:1fr; }
+  .album__page--duo{ grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
+  .album__page--trio{ grid-template-columns:1fr 1fr; grid-template-rows:48fr 52fr; }
+  .album__page .album__item{
+    grid-column:auto; grid-row:auto;
+    padding:5px; box-shadow:0 8px 18px -12px rgba(34,52,80,.35);
+  }
+  .album__page--trio .album__item:first-child{ grid-column:1 / -1; }
+  .album__page .album__photo{ aspect-ratio:auto; }
+  .album__item--bow::after{ width:48px; height:31px; top:-13px; right:-8px; }
+
+  .album__pager{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    margin-top:2px; padding:0 var(--gut);
+  }
+  .album__nav{
+    width:38px; height:38px; border-radius:50%;
+    display:grid; place-items:center;
+    background:#fffefa; border:1px solid var(--blue-pale); color:var(--blue);
+    font-family:var(--serif); font-size:1.3rem; line-height:1;
+    box-shadow:0 10px 22px -14px rgba(34,52,80,.5);
+    transition:transform .25s var(--ease), opacity .25s var(--ease), background .25s var(--ease);
+  }
+  .album__nav:active{ transform:scale(.95); }
+  .album__nav:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .album__nav.is-dim{ opacity:.32; pointer-events:none; }
+  .album__dots{ display:flex; align-items:center; gap:8px; }
+  .album__dot{
+    width:8px; height:8px; padding:0; border-radius:50%;
+    border:1px solid var(--blue-mid); background:transparent;
+    transition:background .25s var(--ease), transform .25s var(--ease), width .25s var(--ease);
+  }
+  .album__dot.is-active{
+    width:20px; border-radius:999px;
+    background:var(--blue); border-color:var(--blue);
+  }
+  .album__dot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .journey__spine{ left:19px; translate:0 0; }
   .journey__item, .journey__item:nth-of-type(even){ width:100%; margin-left:0; padding:0 0 34px 50px; }
   .journey__dot, .journey__item:nth-of-type(even) .journey__dot{ left:11px; right:auto; }
@@ -1048,22 +1101,10 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .section.home-hero{ padding-top:96px; padding-bottom:76px; }
   .footer{ padding:56px var(--gut) 72px; }
   .swatches{ gap:10px; }
-  .album{ padding:16px 12px 18px; box-shadow:inset 0 0 0 4px #fffdf8, inset 0 0 0 5px rgba(176,141,60,.22), 0 26px 60px -44px rgba(34,52,80,.5); }
-  .album__head{ flex-wrap:wrap; align-items:center; padding-bottom:14px; margin-bottom:16px; }
-  .album__spread{ gap:10px; }
-  .album__item{ padding:6px; }
-  .album__item--s1, .album__item--s8, .album__item--s10{ padding:9px; }
-  .album__item--s6{ padding:6px; }
-  .album__item--s3, .album__item--s5, .album__item--s7{ rotate:0deg; }
-  .album__item--bow::after{ width:44px; height:28px; top:-12px; right:-8px; }
-  .album__cap{ margin-top:7px; gap:6px; }
-  .album__name{ font-size:.86rem; }
-  .album__item--s1 .album__name,
-  .album__item--s8 .album__name,
-  .album__item--s13 .album__name{ font-size:1.04rem; }
-  .album__item--s6 .album__name,
-  .album__item--s10 .album__name{ font-size:.86rem; }
-  .album__tag{ display:none; }
+  .album__spread{ gap:12px; padding:10px var(--gut) 20px; }
+  .album__page{ flex:0 0 88vw; max-width:380px; padding:9px; gap:7px; }
+  .album__page .album__item{ padding:4px; }
+  .album__item--bow::after{ width:44px; height:28px; top:-11px; right:-7px; }
   .journey__card{ padding:10px 10px 14px; }
   .journey__note{ font-size:.86rem; }
   .gp-side__names li{ font-size:clamp(.86rem,3.6vw,1.02rem); line-height:1.25; }

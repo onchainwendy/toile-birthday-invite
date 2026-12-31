@@ -200,13 +200,14 @@
       });
     }
 
-    /* ---------- the one-year photoshoot: editorial keepsake album ---------- */
+    /* ---------- the one-year photoshoot: desktop 4-spread bento / mobile swipeable book ---------- */
     var shootList = FIRST_YEAR.shoot.map(function (p) { return { src: p.src, alt: p.alt, cap: p.cap }; });
     var albumTrack = $("#albumTrack");
     if (albumTrack) {
-      FIRST_YEAR.shoot.forEach(function (p, i) {
+      var buildPrint = function (idx) {
+        var p = FIRST_YEAR.shoot[idx];
         var a = document.createElement("a");
-        var cls = "album__item reveal album__item--s" + (i + 1) + " album__item--" + (p.orient || "landscape");
+        var cls = "album__item reveal album__item--s" + (idx + 1) + " album__item--" + (p.orient || "landscape");
         if (p.feature === "bow") cls += " album__item--bow album__item--corners";
         else if (p.feature === "corners") cls += " album__item--corners";
         a.className = cls;
@@ -219,9 +220,105 @@
         if (p.pos) im.style.objectPosition = p.pos;
         photo.appendChild(im);
         a.appendChild(photo);
-        a.addEventListener("click", function (e) { e.preventDefault(); openViewer(shootList, i); });
-        albumTrack.appendChild(a);
+        a.addEventListener("click", function (e) { e.preventDefault(); openViewer(shootList, idx); });
+        return a;
+      };
+
+      /* Group prints into 6 balanced album pages for mobile swipe book
+         (on desktop, .album__page uses display:contents so s1..s11 sit directly in the 12-col grid) */
+      var pagesPlan;
+      if (FIRST_YEAR.shoot.length === 11) {
+        pagesPlan = [
+          { type: "duo",  slots: [0, 3] },
+          { type: "solo", slots: [1] },
+          { type: "duo",  slots: [2, 6] },
+          { type: "solo", slots: [5] },
+          { type: "trio", slots: [9, 8, 10] },
+          { type: "duo",  slots: [7, 4] }
+        ];
+      } else {
+        pagesPlan = [];
+        for (var k = 0; k < FIRST_YEAR.shoot.length; k++) {
+          var itemK = FIRST_YEAR.shoot[k];
+          if (itemK.orient === "portrait") {
+            pagesPlan.push({ type: "solo", slots: [k] });
+          } else if (k + 1 < FIRST_YEAR.shoot.length && FIRST_YEAR.shoot[k + 1].orient !== "portrait") {
+            pagesPlan.push({ type: "duo", slots: [k, k + 1] });
+            k++;
+          } else {
+            pagesPlan.push({ type: "solo", slots: [k] });
+          }
+        }
+      }
+
+      var pageEls = [];
+      pagesPlan.forEach(function (pg) {
+        var page = document.createElement("div");
+        page.className = "album__page album__page--" + pg.type;
+        pg.slots.forEach(function (sIdx) {
+          if (sIdx < FIRST_YEAR.shoot.length) page.appendChild(buildPrint(sIdx));
+        });
+        albumTrack.appendChild(page);
+        pageEls.push(page);
       });
+
+      /* Mobile flip-book pagination controls (dots + prev/next) */
+      var dotsWrap = $("#albumDots"), prevBtn = $("#albumPrev"), nextBtn = $("#albumNext");
+      var dotBtns = [], activePage = -1;
+      var scrollToPage = function (idx) {
+        idx = Math.max(0, Math.min(pageEls.length - 1, idx));
+        var targetEl = pageEls[idx];
+        if (!targetEl) return;
+        var left = targetEl.offsetLeft - (albumTrack.clientWidth - targetEl.offsetWidth) / 2;
+        var maxScroll = Math.max(0, albumTrack.scrollWidth - albumTrack.clientWidth);
+        albumTrack.scrollTo({
+          left: Math.max(0, Math.min(maxScroll, left)),
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      };
+      var findNearestPage = function () {
+        var center = albumTrack.scrollLeft + albumTrack.clientWidth / 2;
+        var best = 0, bestDist = Infinity;
+        for (var pIdx = 0; pIdx < pageEls.length; pIdx++) {
+          var el = pageEls[pIdx];
+          var elCenter = el.offsetLeft + el.offsetWidth / 2;
+          var dist = Math.abs(elCenter - center);
+          if (dist < bestDist) { bestDist = dist; best = pIdx; }
+        }
+        return best;
+      };
+      var syncPager = function () {
+        if (!pageEls.length) return;
+        var cur = findNearestPage();
+        if (cur !== activePage) {
+          activePage = cur;
+          dotBtns.forEach(function (d, idx) {
+            d.classList.toggle("is-active", idx === cur);
+            d.setAttribute("aria-current", idx === cur ? "true" : "false");
+          });
+        }
+        var maxS = albumTrack.scrollWidth - albumTrack.clientWidth;
+        var atStart = albumTrack.scrollLeft <= 4 || cur === 0;
+        var atEnd = albumTrack.scrollLeft >= maxS - 4 || cur === pageEls.length - 1;
+        if (prevBtn) { prevBtn.classList.toggle("is-dim", atStart); prevBtn.disabled = atStart; }
+        if (nextBtn) { nextBtn.classList.toggle("is-dim", atEnd); nextBtn.disabled = atEnd; }
+      };
+      if (dotsWrap) {
+        pageEls.forEach(function (_, idx) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.className = "album__dot";
+          d.setAttribute("aria-label", "Page " + (idx + 1) + " of " + pageEls.length);
+          d.addEventListener("click", function () { scrollToPage(idx); });
+          dotsWrap.appendChild(d);
+          dotBtns.push(d);
+        });
+      }
+      if (prevBtn) prevBtn.addEventListener("click", function () { scrollToPage(findNearestPage() - 1); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { scrollToPage(findNearestPage() + 1); });
+      albumTrack.addEventListener("scroll", syncPager, { passive: true });
+      window.addEventListener("resize", syncPager);
+      syncPager();
     }
 
     /* ---------- month 0 → 11 journey: a frame + one line each ---------- */
