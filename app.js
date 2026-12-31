@@ -63,9 +63,9 @@
   ];
   var FIRST_YEAR = {
     shoot: [
-      { src: "assets/1-year/IMG_1798658039030_1798658139966.jpg", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", orient: "landscape", feature: "bow" },
+      { src: "assets/1-year/IMG_1798658039030_1798658139966.jpg", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", orient: "landscape", feature: "bow", pos: "50% 55%" },
       { src: "assets/1-year/IMG_1798658050030_1798658149950.jpg", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", orient: "portrait", feature: "corners", pos: "50% 62%" },
-      { src: "assets/1-year/IMG_1798658039039_1798658140945.jpg", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", orient: "landscape" },
+      { src: "assets/1-year/IMG_1798658039039_1798658140945.jpg", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", orient: "landscape", pos: "48% 52%" },
       { src: "assets/1-year/IMG_1798658039043_1798658141210.jpg", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "His little throne", orient: "landscape", feature: "corners", pos: "50% 55%" },
       { src: "assets/1-year/IMG_1798658039046_1798658141582.jpg", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", orient: "landscape", feature: "bow" },
       { src: "assets/1-year/IMG_1798658039035_1798658140330.jpg", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", orient: "landscape" }
@@ -220,13 +220,13 @@
       };
 
       /* Group prints into 3 balanced album pages for mobile swipe book
-         (on desktop, .album__page uses display:contents so s1..s6 sit directly in the 12-col grid) */
+         (crops s1 and s3 vertically on mobile only; desktop keeps full 3:2 wide shots) */
       var pagesPlan;
       if (FIRST_YEAR.shoot.length === 6) {
         pagesPlan = [
-          { type: "duo",    slots: [0, 2] },
-          { type: "duo-pl", slots: [1, 5] },
-          { type: "duo",    slots: [3, 4] }
+          { type: "solo", slots: [0] },
+          { type: "duo",  slots: [3, 5] },
+          { type: "trio", slots: [4, 1, 2] }
         ];
       } else {
         pagesPlan = [];
