@@ -287,7 +287,7 @@
     /* ---------- phone motion 3D tilt on the cover ---------- */
     var envBtn = $("#envelopeBtn");
     var motionBtn = $("#motionBtn");
-    var gyroOn = false, baseBeta = null, baseGamma = null;
+    var gyroOn = false, gyroReceived = false, baseBeta = null, baseGamma = null;
 
     function applyTilt(beta, gamma) {
       if (baseBeta === null) { baseBeta = beta; baseGamma = gamma; }
@@ -298,6 +298,8 @@
     }
     function onGyro(e) {
       if (e.beta === null || e.gamma === null) return;
+      gyroReceived = true;
+      if (motionBtn) { motionBtn.classList.remove("is-shown"); motionBtn.hidden = true; }
       if (!gyroOn) return;
       applyTilt(e.beta, e.gamma);
     }
@@ -305,41 +307,37 @@
       gyroOn = true;
       baseBeta = baseGamma = null;
       window.addEventListener("deviceorientation", onGyro, true);
-      if (motionBtn) motionBtn.classList.remove("is-shown");
+      if (motionBtn) { motionBtn.classList.remove("is-shown"); motionBtn.hidden = true; }
     }
 
     if (envBtn && "DeviceOrientationEvent" in window && !reduceMotion) {
       var DOE = window.DeviceOrientationEvent;
       var needsPermission = typeof DOE.requestPermission === "function";
       var isTouch = matchMedia("(pointer:coarse)").matches;
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       var secure = (window.isSecureContext === true) || location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
-      if (needsPermission) {
-        /* iOS: show the button; only a user gesture may enable motion.
-           iOS silently denies sensors over plain http — say so plainly. */
-        if (motionBtn && isTouch) {
-          motionBtn.classList.add("is-shown");
-          if (!secure) {
-            motionBtn.textContent = "Motion needs https — open via secure link";
-            motionBtn.classList.add("is-note");
-          } else {
-            motionBtn.addEventListener("click", function () {
-              DOE.requestPermission().then(function (res) {
-                if (res === "granted") startGyro();
-                else if (motionBtn) { motionBtn.textContent = "Motion blocked — check Settings › Safari › Motion & Orientation Access"; motionBtn.classList.add("is-note"); }
-              })["catch"](function () { if (motionBtn) motionBtn.textContent = "Motion unavailable"; });
-            });
-          }
-        }
-      } else if (!secure) {
-        /* Android over plain http: sensors are blocked too — tell the user */
-        if (motionBtn && isTouch) {
-          motionBtn.textContent = "Motion needs https";
-          motionBtn.classList.add("is-note");
-          motionBtn.classList.add("is-shown");
-        }
-      } else {
-        /* secure context: enable straight away */
+
+      if (secure) {
+        /* Start listening immediately: Chrome on Android defines DOE.requestPermission
+           per W3C spec, yet already streams deviceorientation events without prompting. */
         startGyro();
+        if (needsPermission && isIOS && isTouch && motionBtn) {
+          setTimeout(function () {
+            if (!gyroReceived && !envBtn.classList.contains("is-open")) {
+              motionBtn.hidden = false;
+              motionBtn.classList.add("is-shown");
+            }
+          }, 300);
+          motionBtn.addEventListener("click", function () {
+            DOE.requestPermission().then(function (res) {
+              if (res === "granted") startGyro();
+              else { motionBtn.classList.remove("is-shown"); motionBtn.hidden = true; }
+            })["catch"](function () {
+              motionBtn.classList.remove("is-shown"); motionBtn.hidden = true;
+            });
+          });
+        }
       }
 
       /* preview: wiggle the cover once when tapped, so the 3D effect is visible
@@ -466,12 +464,13 @@
       });
     }
 
-    /* ---------- music vinyl — plays by default, tap to pause ---------- */
+    /* ---------- music vinyl — auto-plays on home only, tap to toggle ---------- */
+    var isCover = document.body.classList.contains("cover");
     var music = $("#music"), vinyl = $("#vinylBtn");
     if (music && vinyl) {
       var userStopped = false;
       var unlockedAt = 0;
-      var unlockEvents = ["pointerdown", "touchend", "click", "keydown"];
+      var unlockEvents = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
       var paintVinyl = function (on) {
         vinyl.classList.toggle("is-playing", on);
         vinyl.setAttribute("aria-pressed", on ? "true" : "false");
@@ -489,7 +488,7 @@
         }
       };
       /* browsers block autoplay with sound until the first gesture:
-         wait for a tap or key press, then start the music box */
+         wait for a tap or key press on home, then start the music box */
       var onUnlock = function () {
         if (userStopped) { disarmUnlock(); return; }
         unlockedAt = Date.now();
@@ -511,8 +510,10 @@
           paintVinyl(false);
         }
       });
-      armUnlock();
-      playMusic();
+      if (!isCover) {
+        armUnlock();
+        playMusic();
+      }
     }
 
     /* ---------- RSVP ---------- */
