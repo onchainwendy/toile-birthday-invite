@@ -758,13 +758,12 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   transition:opacity .8s var(--ease), transform .6s var(--ease), rotate .45s var(--ease), box-shadow .45s var(--ease), border-color .3s var(--ease);
 }
 /* larger mat border on hero spreads */
-.album__item--s1, .album__item--s6, .album__item--s8, .album__item--s10{
+.album__item--s1, .album__item--s4, .album__item--s5{
   padding:13px;
 }
 /* subtle hand-mounted tilts on smaller candid snapshots */
-.album__item--s3{ rotate:-.75deg; }
-.album__item--s5{ rotate:.7deg; }
-.album__item--s7{ rotate:.55deg; }
+.album__item--s3{ rotate:-.6deg; }
+.album__item--s6{ rotate:.6deg; }
 
 /* signature toile bow on the two chapter-opening anchor plates */
 .album__item--bow::after{
@@ -800,27 +799,21 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
 }
 .album__item:hover .album__photo img{ scale:1.045; }
 
-/* Curated 4-spread desktop placement (12 columns, 11 prints: 7L + 4P):
+/* Curated 3-spread desktop placement (12 columns, 6 prints: 5L + 1P):
    Row 1: [8-col Hero Landscape] + [4-col Tall Portrait]
-   Row 2: [4-col] + [4-col] + [4-col] Compact Candid Landscapes
-   Row 3-4: [6-col 2-row Giant Portrait] + [6-col Stacked Medium Landscapes]
-   Row 5: [3-col Portrait] + [6-col Centerpiece Landscape] + [3-col Portrait] Triptych */
+   Row 2: [5-col Medium Landscape] + [7-col Featured Landscape]
+   Row 3: [7-col Featured Landscape] + [5-col Medium Landscape] */
 .album__item--landscape{ grid-column:span 6; }
 .album__item--portrait{ grid-column:span 4; }
 .album__item--s1{ grid-column:1 / span 8; grid-row:1; }
 .album__item--s2{ grid-column:9 / span 4; grid-row:1; }
 .album__item--s2 .album__photo{ aspect-ratio:auto; }
-.album__item--s3{ grid-column:1 / span 4; grid-row:2; }
-.album__item--s4{ grid-column:5 / span 4; grid-row:2; }
-.album__item--s5{ grid-column:9 / span 4; grid-row:2; }
-.album__item--s6{ grid-column:1 / span 6; grid-row:3 / span 2; }
+.album__item--s3{ grid-column:1 / span 5; grid-row:2; }
+.album__item--s3 .album__photo{ aspect-ratio:auto; }
+.album__item--s4{ grid-column:6 / span 7; grid-row:2; }
+.album__item--s5{ grid-column:1 / span 7; grid-row:3; }
+.album__item--s6{ grid-column:8 / span 5; grid-row:3; }
 .album__item--s6 .album__photo{ aspect-ratio:auto; }
-.album__item--s7{ grid-column:7 / span 6; grid-row:3; }
-.album__item--s8{ grid-column:7 / span 6; grid-row:4; }
-.album__item--s9{ grid-column:1 / span 3; grid-row:5; }
-.album__item--s10{ grid-column:4 / span 6; grid-row:5; }
-.album__item--s10 .album__photo{ aspect-ratio:auto; }
-.album__item--s11{ grid-column:10 / span 3; grid-row:5; }
 
 .album__cap{
   display:flex; align-items:baseline; justify-content:space-between; gap:8px;
@@ -1032,6 +1025,7 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   }
   .album__page--solo{ grid-template-columns:1fr; grid-template-rows:1fr; }
   .album__page--duo{ grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
+  .album__page--duo-pl{ grid-template-columns:1fr; grid-template-rows:58fr 42fr; }
   .album__page--trio{ grid-template-columns:1fr 1fr; grid-template-rows:48fr 52fr; }
   .album__page .album__item{
     grid-column:auto; grid-row:auto;

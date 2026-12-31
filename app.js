@@ -64,16 +64,11 @@
   var FIRST_YEAR = {
     shoot: [
       { src: "assets/1-year/IMG_1798658039030_1798658139966.jpg", alt: "Kien Mattheu wearing a white crown in the wooden chair with hands raised", cap: "The birthday crown", orient: "landscape", feature: "bow" },
-      { src: "assets/1-year/IMG_1798658043755_1798658144567.jpg", alt: "Kien Mattheu with Mama and Papa in front of the velvet bow frame", cap: "With Mama & Papa", orient: "portrait", pos: "50% 48%" },
+      { src: "assets/1-year/IMG_1798658050030_1798658149950.jpg", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", orient: "portrait", feature: "corners", pos: "50% 62%" },
       { src: "assets/1-year/IMG_1798658039039_1798658140945.jpg", alt: "Kien Mattheu standing beside the Happy Birthday gift box in his crown", cap: "Standing tall", orient: "landscape" },
-      { src: "assets/1-year/IMG_1798658043770_1798658145683.jpg", alt: "Family portrait with Mama holding Kien Mattheu and Papa standing behind", cap: "Held close", orient: "landscape", pos: "50% 54%" },
-      { src: "assets/1-year/IMG_1798658039035_1798658140330.jpg", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", orient: "landscape" },
-      { src: "assets/1-year/IMG_1798658050030_1798658149950.jpg", alt: "Kien Mattheu in a white crown sitting beside the Happy Birthday box and teddy bear", cap: "Little prince", orient: "portrait", feature: "bow", pos: "50% 62%" },
-      { src: "assets/1-year/IMG_1798658043778_1798658146662.jpg", alt: "Mama and Papa smiling at Kien Mattheu while Papa holds him", cap: "All eyes on Kien", orient: "landscape", pos: "50% 45%" },
-      { src: "assets/1-year/IMG_1798658039046_1798658141582.jpg", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", orient: "landscape", feature: "corners" },
-      { src: "assets/1-year/IMG_1798658043767_1798658145362.jpg", alt: "Kien Mattheu smiling on Papa’s lap in front of the velvet bow", cap: "On Papa’s lap", orient: "portrait" },
       { src: "assets/1-year/IMG_1798658039043_1798658141210.jpg", alt: "Kien Mattheu sitting in a wooden chair beside teddy bears and a Happy Birthday box", cap: "His little throne", orient: "landscape", feature: "corners", pos: "50% 55%" },
-      { src: "assets/1-year/IMG_1798658043775_1798658146346.jpg", alt: "Kien Mattheu sitting on Mama’s lap in her burgundy gown", cap: "In Mama’s arms", orient: "portrait" }
+      { src: "assets/1-year/IMG_1798658039046_1798658141582.jpg", alt: "Kien Mattheu sitting in the wooden chair looking curiously to the side", cap: "Curious little glance", orient: "landscape", feature: "bow" },
+      { src: "assets/1-year/IMG_1798658039035_1798658140330.jpg", alt: "Kien Mattheu crying in the wooden chair while wearing his birthday crown", cap: "Too much excitement", orient: "landscape" }
     ],
     journey: [
       { m: 0,  note: "Seven pounds of sleepy perfection.", photo: "" },
@@ -224,17 +219,14 @@
         return a;
       };
 
-      /* Group prints into 6 balanced album pages for mobile swipe book
-         (on desktop, .album__page uses display:contents so s1..s11 sit directly in the 12-col grid) */
+      /* Group prints into 3 balanced album pages for mobile swipe book
+         (on desktop, .album__page uses display:contents so s1..s6 sit directly in the 12-col grid) */
       var pagesPlan;
-      if (FIRST_YEAR.shoot.length === 11) {
+      if (FIRST_YEAR.shoot.length === 6) {
         pagesPlan = [
-          { type: "duo",  slots: [0, 3] },
-          { type: "solo", slots: [1] },
-          { type: "duo",  slots: [2, 6] },
-          { type: "solo", slots: [5] },
-          { type: "trio", slots: [9, 8, 10] },
-          { type: "duo",  slots: [7, 4] }
+          { type: "duo",    slots: [0, 2] },
+          { type: "duo-pl", slots: [1, 5] },
+          { type: "duo",    slots: [3, 4] }
         ];
       } else {
         pagesPlan = [];
