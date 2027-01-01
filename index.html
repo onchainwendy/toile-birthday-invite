@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body class="cover">
 
@@ -77,31 +77,20 @@
 
       <div class="envelope-wrap">
         <button class="envelope" id="envelopeBtn" type="button" aria-label="Open the invitation">
-          <div class="env3d" aria-hidden="true">
-            <span class="envelope__glow"></span>
-            <span class="env3d__back"></span>
-
-            <span class="env3d__letter-wrap">
-              <span class="envelope-open__liner">
-                <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
-              </span>
-            </span>
-
-            <span class="env3d__pocket">
-              <img src="assets/cover-envelope-crop.webp" alt="" class="env3d__pocket-img" fetchpriority="high" decoding="async">
-              <span class="env3d__flap-shadow"></span>
-            </span>
-
-            <span class="env3d__flap">
-              <span class="env3d__flap-front"></span>
-              <span class="env3d__flap-back">
-                <span class="env3d__flap-liner"></span>
-              </span>
-            </span>
-
-            <img src="assets/cover-seal.webp" alt="" class="envelope__seal" fetchpriority="high" decoding="async">
-          </div>
+          <span class="envelope__glow" aria-hidden="true"></span>
+          <img src="assets/cover-envelope-crop.webp" alt="" class="envelope__img" aria-hidden="true" fetchpriority="high" decoding="async">
+          <img src="assets/cover-seal.webp" alt="" class="envelope__seal" aria-hidden="true" fetchpriority="high" decoding="async">
         </button>
+
+        <div class="envelope-open" id="envelopeOpen" aria-hidden="true">
+          <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__shell" decoding="async">
+          <div class="envelope-open__window">
+            <div class="envelope-open__liner">
+              <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
+            </div>
+          </div>
+          <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__front" aria-hidden="true" decoding="async">
+        </div>
       </div>
 
       <div class="cover-card__foot">
@@ -121,6 +110,6 @@
 
 </main>
 
-<script src="app.js?v=40"></script>
+<script src="app.js?v=38"></script>
 </body>
 </html>

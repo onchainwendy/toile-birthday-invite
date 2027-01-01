@@ -375,7 +375,6 @@
 
     /* ---------- phone motion 3D tilt on the cover ---------- */
     var envBtn = $("#envelopeBtn");
-    var env3d = $(".env3d");
     var motionBtn = $("#motionBtn");
     var gyroOn = false, gyroReceived = false, baseBeta = null, baseGamma = null;
 
@@ -383,9 +382,8 @@
       if (baseBeta === null) { baseBeta = beta; baseGamma = gamma; }
       var db = Math.max(-30, Math.min(30, beta - baseBeta));   /* forward/back */
       var dg = Math.max(-30, Math.min(30, gamma - baseGamma)); /* left/right  */
-      var target = env3d || envBtn;
-      target.style.setProperty("--mx", (-db * 0.7).toFixed(2) + "deg");
-      target.style.setProperty("--my", ( dg * 0.7).toFixed(2) + "deg");
+      envBtn.style.setProperty("--mx", (-db * 0.7).toFixed(2) + "deg");
+      envBtn.style.setProperty("--my", ( dg * 0.7).toFixed(2) + "deg");
     }
     function onGyro(e) {
       if (e.beta === null || e.gamma === null) return;
@@ -436,13 +434,12 @@
       if (envBtn) {
         envBtn.addEventListener("pointerdown", function () {
           if (gyroOn || envBtn.classList.contains("is-open")) return;
-          var t = env3d || envBtn;
-          t.style.setProperty("--mx", "-6deg");
-          t.style.setProperty("--my", "8deg");
+          envBtn.style.setProperty("--mx", "-6deg");
+          envBtn.style.setProperty("--my", "8deg");
           clearTimeout(envBtn._wiggle);
           envBtn._wiggle = setTimeout(function () {
-            t.style.setProperty("--mx", "0deg");
-            t.style.setProperty("--my", "0deg");
+            envBtn.style.setProperty("--mx", "0deg");
+            envBtn.style.setProperty("--my", "0deg");
           }, 650);
         });
       }
@@ -464,17 +461,27 @@
       env.addEventListener("click", function () {
         if (opened) return; opened = true;
         env.classList.add("is-open");
+        /* swap the sealed envelope for the opened one (shell + risen card) */
         var hero = env.closest(".hero");
         if (hero) hero.classList.add("is-opened");
+        /* the opened-envelope composite is a11y-hidden while it is sealed
+           (opacity 0 / visibility hidden). Once the swap starts it must be
+           exposed to the accessibility tree — and hidden again once the page
+           cuts — otherwise a hidden container keeps focus and the browser
+           drops it mid-animation, causing a visible glitch at the seal. */
+        var openEl = $("#envelopeOpen");
+        if (openEl) {
+          openEl.setAttribute("aria-hidden", "false");
+          openEl.addEventListener("transitionend", function () {
+            openEl.setAttribute("aria-hidden", "true");
+          }, { once: true });
+        }
         if (!reduceMotion) {
           burstConfetti();
-          /* 1) wax seal peels off in 3D, 2) two-sided flap swings open 178deg,
-             3) toile letter glides up out of the pocket, 4) flies full-screen
-             into the gatefold reveal on home.html */
-          setTimeout(function () { if (hero) hero.classList.add("is-flap-open"); }, 320);
-          setTimeout(function () { if (hero) hero.classList.add("is-rising"); }, 920);
-          setTimeout(function () { if (hero) flyLetter(hero); }, 2250);
-          setTimeout(leaveForHome, 3350);
+          /* the letter finishes rising at ~2.8s; once it is clear of the
+             envelope it swells and leaves the frame, then the page cuts */
+          setTimeout(function () { if (hero) flyLetter(hero); }, 2100);
+          setTimeout(leaveForHome, 3250);
         } else {
           setTimeout(leaveForHome, 250);
         }
@@ -510,8 +517,10 @@
       if (!e.persisted) return;
       opened = false;
       var h = $("#hero");
-      if (h) h.classList.remove("is-opened", "is-flap-open", "is-rising", "is-flying");
+      if (h) h.classList.remove("is-opened", "is-flying");
       if (env) env.classList.remove("is-open");
+      var openEl = $("#envelopeOpen");
+      if (openEl) openEl.setAttribute("aria-hidden", "true");
       document.documentElement.classList.remove("is-leaving", "is-flying");
       var ln = $(".envelope-open__liner");
       if (ln) { ln.style.removeProperty("--fly-x"); ln.style.removeProperty("--fly-y"); ln.style.removeProperty("--fly-s"); }
