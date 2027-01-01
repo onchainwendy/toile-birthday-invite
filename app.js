@@ -454,7 +454,7 @@
       var m = $("#music");
       if (m && !m.paused) m.pause();
       document.documentElement.classList.add("is-leaving");
-      setTimeout(function () { window.location.href = "home.html"; }, reduceMotion ? 120 : 600);
+      setTimeout(function () { window.location.href = "home.html"; }, reduceMotion ? 120 : 280);
     }
 
     if (env) {
@@ -480,12 +480,30 @@
           burstConfetti();
           /* the letter finishes rising at ~2.8s; once it is clear of the
              envelope it swells and leaves the frame, then the page cuts */
-          setTimeout(function () { if (hero) hero.classList.add("is-flying"); }, 2700);
-          setTimeout(leaveForHome, 4050);
+          setTimeout(function () { if (hero) flyLetter(hero); }, 2100);
+          setTimeout(leaveForHome, 3250);
         } else {
           setTimeout(leaveForHome, 250);
         }
       });
+    }
+
+    /* measure how far the risen letter must travel and grow so its toile
+       face covers the whole viewport — it then matches the gatefold veil */
+    function flyLetter(hero) {
+      var liner = $(".envelope-open__liner");
+      if (liner) {
+        var r = liner.getBoundingClientRect();
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var dx = vw / 2 - (r.left + r.width / 2);
+        var dy = vh / 2 - (r.top + r.height / 2);
+        var s = Math.max(vw / r.width, vh / r.height) * 1.04;
+        liner.style.setProperty("--fly-x", dx.toFixed(1) + "px");
+        liner.style.setProperty("--fly-y", dy.toFixed(1) + "px");
+        liner.style.setProperty("--fly-s", s.toFixed(3));
+      }
+      document.documentElement.classList.add("is-flying");
+      hero.classList.add("is-flying");
     }
 
     var cueBtn = $("#coverCueBtn");
@@ -503,7 +521,9 @@
       if (env) env.classList.remove("is-open");
       var openEl = $("#envelopeOpen");
       if (openEl) openEl.setAttribute("aria-hidden", "true");
-      document.documentElement.classList.remove("is-leaving");
+      document.documentElement.classList.remove("is-leaving", "is-flying");
+      var ln = $(".envelope-open__liner");
+      if (ln) { ln.style.removeProperty("--fly-x"); ln.style.removeProperty("--fly-y"); ln.style.removeProperty("--fly-s"); }
     });
 
     /* ---------- countdown ---------- */
