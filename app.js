@@ -375,6 +375,7 @@
 
     /* ---------- phone motion 3D tilt on the cover ---------- */
     var envBtn = $("#envelopeBtn");
+    var env3d = $(".env3d");
     var motionBtn = $("#motionBtn");
     var gyroOn = false, gyroReceived = false, baseBeta = null, baseGamma = null;
 
@@ -382,8 +383,9 @@
       if (baseBeta === null) { baseBeta = beta; baseGamma = gamma; }
       var db = Math.max(-30, Math.min(30, beta - baseBeta));   /* forward/back */
       var dg = Math.max(-30, Math.min(30, gamma - baseGamma)); /* left/right  */
-      envBtn.style.setProperty("--mx", (-db * 0.7).toFixed(2) + "deg");
-      envBtn.style.setProperty("--my", ( dg * 0.7).toFixed(2) + "deg");
+      var target = env3d || envBtn;
+      target.style.setProperty("--mx", (-db * 0.7).toFixed(2) + "deg");
+      target.style.setProperty("--my", ( dg * 0.7).toFixed(2) + "deg");
     }
     function onGyro(e) {
       if (e.beta === null || e.gamma === null) return;
@@ -434,12 +436,13 @@
       if (envBtn) {
         envBtn.addEventListener("pointerdown", function () {
           if (gyroOn || envBtn.classList.contains("is-open")) return;
-          envBtn.style.setProperty("--mx", "-6deg");
-          envBtn.style.setProperty("--my", "8deg");
+          var t = env3d || envBtn;
+          t.style.setProperty("--mx", "-6deg");
+          t.style.setProperty("--my", "8deg");
           clearTimeout(envBtn._wiggle);
           envBtn._wiggle = setTimeout(function () {
-            envBtn.style.setProperty("--mx", "0deg");
-            envBtn.style.setProperty("--my", "0deg");
+            t.style.setProperty("--mx", "0deg");
+            t.style.setProperty("--my", "0deg");
           }, 650);
         });
       }

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=61">
 </head>
 <body class="cover">
 
@@ -76,37 +76,31 @@
       </header>
 
       <div class="envelope-wrap">
-        <button class="envelope env3d" id="envelopeBtn" type="button" aria-label="Open the invitation">
-          <span class="envelope__glow" aria-hidden="true"></span>
+        <button class="envelope" id="envelopeBtn" type="button" aria-label="Open the invitation">
+          <div class="env3d" aria-hidden="true">
+            <span class="envelope__glow"></span>
+            <span class="env3d__back"></span>
 
-          <!-- z=0: interior back wall -->
-          <span class="env3d__back" aria-hidden="true"></span>
-
-          <!-- z=8: rising toile invitation letter (clipped inside the pocket until flight) -->
-          <span class="env3d__slot" aria-hidden="true">
-            <span class="envelope-open__liner">
-              <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
+            <span class="env3d__letter-wrap">
+              <span class="envelope-open__liner">
+                <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
+              </span>
             </span>
-          </span>
 
-          <!-- z=14: front pocket with V-cut mouth -->
-          <span class="env3d__pocket" aria-hidden="true">
-            <img src="assets/cover-envelope-crop.webp" alt="" class="env3d__pocket-img" fetchpriority="high" decoding="async">
-            <span class="env3d__flap-shadow"></span>
-          </span>
-
-          <!-- z=16→2: hinged 3D top flap (outer linen + inner toile liner) -->
-          <span class="env3d__flap" aria-hidden="true">
-            <span class="env3d__flap-front">
-              <img src="assets/cover-envelope-crop.webp" alt="" class="env3d__flap-img" fetchpriority="high" decoding="async">
+            <span class="env3d__pocket">
+              <img src="assets/cover-envelope-crop.webp" alt="" class="env3d__pocket-img" fetchpriority="high" decoding="async">
+              <span class="env3d__flap-shadow"></span>
             </span>
-            <span class="env3d__flap-back">
-              <img src="assets/open-envelope-liner.webp" alt="" class="env3d__flap-liner" decoding="async">
-            </span>
-          </span>
 
-          <!-- z=26: pearl wax seal riding above the flap tip -->
-          <img src="assets/cover-seal.webp" alt="" class="envelope__seal env3d__seal" aria-hidden="true" fetchpriority="high" decoding="async">
+            <span class="env3d__flap">
+              <span class="env3d__flap-front"></span>
+              <span class="env3d__flap-back">
+                <span class="env3d__flap-liner"></span>
+              </span>
+            </span>
+
+            <img src="assets/cover-seal.webp" alt="" class="envelope__seal" fetchpriority="high" decoding="async">
+          </div>
         </button>
       </div>
 
@@ -127,6 +121,6 @@
 
 </main>
 
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

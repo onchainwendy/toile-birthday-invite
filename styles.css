@@ -242,158 +242,163 @@ body.cover .toile-wash{
 
 /* ============================================================
    REAL CSS 3D ENVELOPE & WAX SEAL
+   (preserve-3d lives on the inner div .env3d, never on <button>)
    ============================================================ */
 .envelope-wrap{
   position:relative; z-index:3;
   width:min(74vw, 344px, 40svh);
   margin:clamp(4px,1svh,10px) auto;
-  perspective:1200px;
+  perspective:1100px;
 }
 
 .envelope{
-  position:relative; width:100%; aspect-ratio:771/555;
-  overflow:visible;
+  position:relative; display:block; width:100%; aspect-ratio:771/555;
+  overflow:visible; padding:0; background:none; border:0;
+}
+.envelope:focus-visible{ outline:2px solid var(--gold); outline-offset:8px; border-radius:4px; }
+.envelope.is-open{ pointer-events:none; }
+
+.env3d{
+  position:relative; width:100%; height:100%;
   transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
   transform:rotateX(var(--mx,0deg)) rotateY(var(--my,0deg));
   transition:transform .28s ease-out;
   will-change:transform;
 }
 @media (hover:hover){
-  .envelope:not(.is-open):hover{ transform:translateY(-5px) rotateX(6deg) rotateY(-4deg); }
+  .envelope:not(.is-open):hover .env3d{ transform:translateY(-5px) rotateX(6deg) rotateY(-4deg); }
 }
-.envelope:focus-visible{ outline:2px solid var(--gold); outline-offset:8px; border-radius:4px; }
-.envelope.is-open{ pointer-events:none; }
 
 .envelope__glow{
   position:absolute; inset:-14%; border-radius:50%;
   background:radial-gradient(closest-side, rgba(176,141,60,.25), transparent 70%);
   filter:blur(6px); opacity:.7; animation:pulseGlow 5s ease-in-out infinite;
-  pointer-events:none; transform:translateZ(-14px);
+  pointer-events:none; transform:translateZ(-12px);
 }
 @keyframes pulseGlow{
-  0%,100%{ transform:translateZ(-14px) scale(1); opacity:.5; }
-  50%{ transform:translateZ(-14px) scale(1.06); opacity:.82; }
+  0%,100%{ transform:translateZ(-12px) scale(1); opacity:.5; }
+  50%{ transform:translateZ(-12px) scale(1.06); opacity:.82; }
 }
 
 /* z=0: interior backing wall of the envelope pocket */
 .env3d__back{
   position:absolute; inset:0; border-radius:2px;
-  background:#5c749e url("assets/cover-envelope-crop.webp") center/cover no-repeat;
-  box-shadow:
-    inset 0 28px 46px -18px rgba(24,38,62,.52),
-    0 24px 40px -16px rgba(34,52,80,.32);
+  background:#5c749e;
+  background-image:linear-gradient(180deg, rgba(24,38,62,.36) 0%, rgba(24,38,62,.14) 55%, rgba(24,38,62,.28) 100%);
+  box-shadow:0 22px 38px -16px rgba(34,52,80,.36);
   transform:translateZ(0);
-  transition:opacity .6s var(--ease);
+  transition:opacity .55s var(--ease);
 }
 
-/* z=8: slot that holds the rising toile invitation letter inside the pocket */
-.env3d__slot{
-  position:absolute; left:0; right:0; bottom:0; height:240%;
-  z-index:2; overflow:hidden; pointer-events:none;
+/* z=6: rising toile invitation letter (clipped below the pocket bottom edge only) */
+.env3d__letter-wrap{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
   transform:translateZ(6px);
-  /* keep the card strictly inside the bottom edge of the envelope */
-  clip-path:inset(0 0 2% 0);
+  clip-path:inset(-180% 0 3% 0);
 }
 .envelope-open__liner{
-  position:absolute; left:50%; translate:-50% 0; bottom:4%;
-  width:78%; aspect-ratio:896/1200;
-  transform:translateY(62%);
+  position:absolute; left:50%; bottom:5%; translate:-50% 0;
+  width:72%; aspect-ratio:896/1200;
+  transform:translateY(42%) scale(.92);
   transform-origin:center bottom;
   opacity:0;
-  filter:drop-shadow(0 16px 26px rgba(34,52,80,.3));
+  box-shadow:0 14px 28px -10px rgba(34,52,80,.35), 0 0 0 1px rgba(255,255,255,.6);
+  border-radius:2px; overflow:hidden;
   transition:
-    transform 1.35s cubic-bezier(.22,1,.36,1),
-    opacity .28s ease;
+    transform 1.25s cubic-bezier(.22,1,.36,1),
+    opacity .25s ease;
   pointer-events:none;
 }
 .envelope-open__liner-img{
-  width:100%; height:100%; object-fit:cover; border-radius:2px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.55);
+  width:100%; height:100%; object-fit:cover; display:block;
 }
 .hero.is-rising .envelope-open__liner{
   opacity:1;
-  transform:translateY(-2%) rotate(-2deg);
+  transform:translateY(-8%) rotate(-2deg) scale(1);
 }
 
-/* z=14: front pocket with V-cut mouth matching the real paper folds */
+/* z=12: front pocket with exact V-cut mouth (no filter on 3D layer) */
 .env3d__pocket{
   position:absolute; inset:0; z-index:3; pointer-events:none;
-  transform:translateZ(14px);
-  clip-path:polygon(0 8%, 5% 13.5%, 15% 25.6%, 25% 37.8%, 35% 49.9%, 45% 60.9%, 50% 62.6%, 55% 60.9%, 65% 49.9%, 75% 37.8%, 85% 25.6%, 95% 13.5%, 100% 8%, 100% 100%, 0 100%);
-  filter:drop-shadow(0 -2px 6px rgba(24,38,62,.22));
-  transition:opacity .65s var(--ease);
+  transform:translateZ(12px);
+  clip-path:polygon(0 8%, 50% 62.6%, 100% 8%, 100% 100%, 0 100%);
+  transition:opacity .55s var(--ease);
 }
 .env3d__pocket-img{
   width:100%; height:100%; object-fit:fill; display:block;
 }
-/* cast shadow dropped by the closed flap onto the front pocket */
 .env3d__flap-shadow{
   position:absolute; inset:0; pointer-events:none;
   background:radial-gradient(ellipse 68% 42% at 50% 56%, rgba(20,34,58,.28), transparent 72%);
-  transition:opacity .6s var(--ease);
+  transition:opacity .55s var(--ease);
 }
 .hero.is-flap-open .env3d__flap-shadow{ opacity:0; }
 
-/* z=16 → z=2 once open: hinged two-sided 3D top flap */
+/* z=16 → z=1 when open: exact-height (62.6%) two-sided 3D top flap.
+   No filter on flap faces so backface-visibility works cleanly in Chrome & Safari. */
 .env3d__flap{
-  position:absolute; inset:0; z-index:4; pointer-events:none;
-  transform-origin:50% 2%;
+  position:absolute; top:0; left:0; right:0; height:62.6%;
+  z-index:4; pointer-events:none;
+  transform-origin:50% 0%;
   transform-style:preserve-3d;
-  transform:translateZ(16px) rotateX(0deg);
+  -webkit-transform-style:preserve-3d;
+  transform:translateZ(14px) rotateX(0deg);
   transition:
-    transform .95s cubic-bezier(.34,1.16,.44,1),
+    transform .95s cubic-bezier(.34,1.15,.44,1),
     z-index 0s .45s,
-    opacity .65s var(--ease);
+    opacity .55s var(--ease);
 }
 .env3d__flap-front,
 .env3d__flap-back{
   position:absolute; inset:0;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
-  clip-path:polygon(0 0, 100% 0, 100% 8%, 95% 13.5%, 85% 25.6%, 75% 37.8%, 65% 49.9%, 55% 60.9%, 50% 62.6%, 45% 60.9%, 35% 49.9%, 25% 37.8%, 15% 25.6%, 5% 13.5%, 0 8%);
 }
+/* Outer blue linen triangle — exact 1:1 crop of top 62.6% (100 / 0.626 = 159.74%) */
 .env3d__flap-front{
-  filter:drop-shadow(0 6px 10px rgba(24,38,62,.24));
+  background:url("assets/cover-envelope-crop.webp") top center / 100% 159.74% no-repeat;
+  clip-path:polygon(0 0, 100% 0, 100% 12.8%, 50% 100%, 0 12.8%);
 }
-.env3d__flap-img{
-  width:100%; height:100%; object-fit:fill; display:block;
-}
-/* inner face of the flap: toile pattern framed by blue linen paper border */
+/* Inner face of the flap — inverted polygon so after rotateX(180deg) around top hinge
+   its straight edge meets the hinge and its tip points straight up cleanly. */
 .env3d__flap-back{
   transform:rotateX(180deg);
   background:#7c92b7;
-  padding:8px;
+  clip-path:polygon(0 100%, 100% 100%, 100% 87.2%, 50% 0, 0 87.2%);
 }
 .env3d__flap-liner{
-  width:100%; height:100%; object-fit:cover; display:block;
-  clip-path:polygon(0 0, 100% 0, 100% 8%, 95% 13.5%, 85% 25.6%, 75% 37.8%, 65% 49.9%, 55% 60.9%, 50% 62.6%, 45% 60.9%, 35% 49.9%, 25% 37.8%, 15% 25.6%, 5% 13.5%, 0 8%);
-  filter:brightness(.97);
+  position:absolute; inset:0;
+  background:url("assets/open-envelope-liner.webp") center / cover no-repeat;
+  transform:scaleY(-1);
+  clip-path:polygon(3.5% 0, 96.5% 0, 96.5% 11.5%, 50% 94.5%, 3.5% 11.5%);
+  filter:brightness(.98);
 }
 .hero.is-flap-open .env3d__flap{
   z-index:1;
   transform:translateZ(2px) rotateX(178deg);
 }
 
-/* z=26: pearl wax seal floating cleanly in 3D above the flap tip */
+/* z=24: pearl wax seal floating cleanly in 3D above the flap tip */
 .envelope__seal{
-  position:absolute; z-index:5; left:50%; top:52%; translate:-50% -50%;
+  position:absolute; z-index:5; left:50%; top:53%; translate:-50% -50%;
   width:34%; aspect-ratio:1; object-fit:contain;
-  transform:translateZ(26px);
+  transform:translateZ(24px);
   filter:drop-shadow(0 10px 16px rgba(24,38,62,.34));
   animation:sealBreathe 4s ease-in-out infinite;
   pointer-events:none;
 }
 @keyframes sealBreathe{
-  0%,100%{ transform:translateZ(26px) scale(1); }
-  50%{ transform:translateZ(30px) scale(1.045); }
+  0%,100%{ transform:translateZ(24px) scale(1); }
+  50%{ transform:translateZ(28px) scale(1.045); }
 }
 .envelope.is-open .envelope__seal{
   animation:sealPeel .55s cubic-bezier(.34,1.2,.44,1) forwards;
 }
 @keyframes sealPeel{
-  0%{ transform:translateZ(26px) scale(1) rotateX(0deg) rotate(0deg); opacity:1; }
-  45%{ transform:translateZ(62px) scale(1.16) rotateX(22deg) rotate(-10deg); opacity:1; filter:drop-shadow(0 26px 28px rgba(24,38,62,.36)); }
-  100%{ transform:translateZ(88px) scale(1.32) rotateX(36deg) rotate(18deg) translateY(-18px); opacity:0; }
+  0%{ transform:translateZ(24px) scale(1) rotateX(0deg) rotate(0deg); opacity:1; }
+  45%{ transform:translateZ(58px) scale(1.15) rotateX(20deg) rotate(-10deg); opacity:1; }
+  100%{ transform:translateZ(84px) scale(1.3) rotateX(34deg) rotate(18deg) translateY(-16px); opacity:0; }
 }
 
 /* Bottom block: honoree name, interactive "Tap the seal to open" prompt */
@@ -444,13 +449,13 @@ body.cover .toile-wash{
 .hero.is-opened .cover-card__head{ opacity:0; transform:translateY(-14px); pointer-events:none; }
 .hero.is-opened .cover-card__foot{ opacity:0; transform:translateY(14px); pointer-events:none; }
 .hero.is-opened .cover-card__frame{ opacity:.22; }
-.hero.is-opened .envelope{ transform:rotateX(4deg) rotateY(0deg); }
-.hero.is-flying .envelope{ transform:none; }
+.hero.is-opened .envelope .env3d{ transform:rotateX(4deg) rotateY(0deg); }
+.hero.is-flying .envelope .env3d{ transform:none; }
 .hero.is-flying .cover-card{
   background:transparent; border-color:transparent; box-shadow:none;
 }
 .hero.is-flying .cover-card__frame{ opacity:0; }
-.hero.is-flying .env3d__slot{ overflow:visible; clip-path:none; z-index:10; transform:translateZ(30px); }
+.hero.is-flying .env3d__letter-wrap{ overflow:visible; clip-path:none; z-index:10; transform:translateZ(30px); }
 .hero.is-flying .env3d__back,
 .hero.is-flying .env3d__pocket,
 .hero.is-flying .env3d__flap,
