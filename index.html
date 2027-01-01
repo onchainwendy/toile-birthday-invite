@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=59">
+<link rel="stylesheet" href="styles.css?v=62">
 </head>
 <body class="cover">
 
@@ -77,20 +77,78 @@
 
       <div class="envelope-wrap">
         <button class="envelope" id="envelopeBtn" type="button" aria-label="Open the invitation">
-          <span class="envelope__glow" aria-hidden="true"></span>
-          <img src="assets/cover-envelope-crop.webp" alt="" class="envelope__img" aria-hidden="true" fetchpriority="high" decoding="async">
-          <img src="assets/cover-seal.webp" alt="" class="envelope__seal" aria-hidden="true" fetchpriority="high" decoding="async">
-        </button>
+          <div class="env" aria-hidden="true">
+            <span class="env__glow"></span>
+            <span class="env__back"></span>
 
-        <div class="envelope-open" id="envelopeOpen" aria-hidden="true">
-          <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__shell" decoding="async">
-          <div class="envelope-open__window">
-            <div class="envelope-open__liner">
-              <img src="assets/open-envelope-liner.webp" alt="" class="envelope-open__liner-img" decoding="async">
-            </div>
+            <!-- Letter tucked cleanly inside the pocket until the flap opens -->
+            <span class="env__letter-clip">
+              <span class="env__letter">
+                <img src="assets/open-envelope-liner.webp" alt="" class="env__letter-img" decoding="async">
+              </span>
+            </span>
+
+            <!-- Vector linen-blue pocket (exact 771×555 geometry, zero bitmap mismatch) -->
+            <span class="env__pocket">
+              <svg class="env__svg" viewBox="0 0 771 555" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="envLeft" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#849bc0"/>
+                    <stop offset="100%" stop-color="#6b82aa"/>
+                  </linearGradient>
+                  <linearGradient id="envRight" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8da4c9"/>
+                    <stop offset="100%" stop-color="#6f87b0"/>
+                  </linearGradient>
+                  <linearGradient id="envBottom" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#96add1"/>
+                    <stop offset="100%" stop-color="#768db6"/>
+                  </linearGradient>
+                  <filter id="envPaperGrain" x="0" y="0" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+                    <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+                    <feBlend in="SourceGraphic" in2="gray" mode="multiply"/>
+                  </filter>
+                </defs>
+                <path d="M0,0 L392,292 L0,555 Z" fill="url(#envLeft)"/>
+                <path d="M771,0 L379,292 L771,555 Z" fill="url(#envRight)"/>
+                <path d="M0,555 L344,264 Q385.5,230 427,264 L771,555 Z" fill="url(#envBottom)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <rect width="771" height="555" fill="rgba(255,255,255,0.03)" filter="url(#envPaperGrain)" opacity="0.22"/>
+              </svg>
+              <span class="env__flap-shadow"></span>
+            </span>
+
+            <!-- Two-sided 3D hinged top flap (rounded vector geometry, shared hinge at y=0) -->
+            <span class="env__flap">
+              <span class="env__flap-outer">
+                <svg class="env__svg" viewBox="0 0 771 360" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="envFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#9ab0d4"/>
+                      <stop offset="55%" stop-color="#859bc2"/>
+                      <stop offset="100%" stop-color="#768db6"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,0 L771,0 L771,14 L424,332 Q385.5,360 347,332 L0,14 Z" fill="url(#envFlapGrad)" stroke="rgba(34,52,80,0.12)" stroke-width="1.5"/>
+                </svg>
+              </span>
+              <span class="env__flap-inner">
+                <svg class="env__svg" viewBox="0 0 771 360" preserveAspectRatio="none">
+                  <defs>
+                    <clipPath id="envInnerClip">
+                      <path d="M24,360 L747,360 L747,344 L414,40 Q385.5,18 357,40 L24,344 Z"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M0,360 L771,360 L771,346 L424,28 Q385.5,0 347,28 L0,346 Z" fill="#8298bf"/>
+                  <image href="assets/open-envelope-liner.webp" x="0" y="0" width="771" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#envInnerClip)"/>
+                </svg>
+              </span>
+            </span>
+
+            <!-- Real pearl wax seal resting on the flap tip -->
+            <img src="assets/cover-seal.webp" alt="" class="env__seal" fetchpriority="high" decoding="async">
           </div>
-          <img src="assets/open-envelope-shell.webp" alt="" class="envelope-open__front" aria-hidden="true" decoding="async">
-        </div>
+        </button>
       </div>
 
       <div class="cover-card__foot">
@@ -110,6 +168,6 @@
 
 </main>
 
-<script src="app.js?v=38"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
