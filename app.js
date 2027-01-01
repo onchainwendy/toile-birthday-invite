@@ -461,27 +461,17 @@
       env.addEventListener("click", function () {
         if (opened) return; opened = true;
         env.classList.add("is-open");
-        /* swap the sealed envelope for the opened one (shell + risen card) */
         var hero = env.closest(".hero");
         if (hero) hero.classList.add("is-opened");
-        /* the opened-envelope composite is a11y-hidden while it is sealed
-           (opacity 0 / visibility hidden). Once the swap starts it must be
-           exposed to the accessibility tree — and hidden again once the page
-           cuts — otherwise a hidden container keeps focus and the browser
-           drops it mid-animation, causing a visible glitch at the seal. */
-        var openEl = $("#envelopeOpen");
-        if (openEl) {
-          openEl.setAttribute("aria-hidden", "false");
-          openEl.addEventListener("transitionend", function () {
-            openEl.setAttribute("aria-hidden", "true");
-          }, { once: true });
-        }
         if (!reduceMotion) {
           burstConfetti();
-          /* the letter finishes rising at ~2.8s; once it is clear of the
-             envelope it swells and leaves the frame, then the page cuts */
-          setTimeout(function () { if (hero) flyLetter(hero); }, 2100);
-          setTimeout(leaveForHome, 3250);
+          /* 1) wax seal peels off in 3D, 2) two-sided flap swings open 178deg,
+             3) toile letter glides up out of the pocket, 4) flies full-screen
+             into the gatefold reveal on home.html */
+          setTimeout(function () { if (hero) hero.classList.add("is-flap-open"); }, 320);
+          setTimeout(function () { if (hero) hero.classList.add("is-rising"); }, 920);
+          setTimeout(function () { if (hero) flyLetter(hero); }, 2250);
+          setTimeout(leaveForHome, 3350);
         } else {
           setTimeout(leaveForHome, 250);
         }
@@ -517,10 +507,8 @@
       if (!e.persisted) return;
       opened = false;
       var h = $("#hero");
-      if (h) h.classList.remove("is-opened", "is-flying");
+      if (h) h.classList.remove("is-opened", "is-flap-open", "is-rising", "is-flying");
       if (env) env.classList.remove("is-open");
-      var openEl = $("#envelopeOpen");
-      if (openEl) openEl.setAttribute("aria-hidden", "true");
       document.documentElement.classList.remove("is-leaving", "is-flying");
       var ln = $(".envelope-open__liner");
       if (ln) { ln.style.removeProperty("--fly-x"); ln.style.removeProperty("--fly-y"); ln.style.removeProperty("--fly-s"); }
