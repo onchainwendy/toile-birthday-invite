@@ -373,19 +373,19 @@
       $$(".reveal").forEach(function (el) { el.classList.add("in"); });
     }
 
-    /* ---------- phone motion 3D tilt on the cover ---------- */
+    /* ---------- phone motion 2.5D tilt on the cover ---------- */
     var envBtn = $("#envelopeBtn");
-    var envStage = $(".env");
+    var tiltBox = $("#parcelTilt");
     var motionBtn = $("#motionBtn");
     var gyroOn = false, gyroReceived = false, baseBeta = null, baseGamma = null;
 
     function applyTilt(beta, gamma) {
+      if (!tiltBox || (envBtn && envBtn.classList.contains("is-open"))) return;
       if (baseBeta === null) { baseBeta = beta; baseGamma = gamma; }
-      var db = Math.max(-30, Math.min(30, beta - baseBeta));   /* forward/back */
-      var dg = Math.max(-30, Math.min(30, gamma - baseGamma)); /* left/right  */
-      var target = envStage || envBtn;
-      target.style.setProperty("--mx", (-db * 0.7).toFixed(2) + "deg");
-      target.style.setProperty("--my", ( dg * 0.7).toFixed(2) + "deg");
+      var db = Math.max(-26, Math.min(26, beta - baseBeta));
+      var dg = Math.max(-26, Math.min(26, gamma - baseGamma));
+      tiltBox.style.setProperty("--mx", (-db * 0.55).toFixed(2) + "deg");
+      tiltBox.style.setProperty("--my", ( dg * 0.55).toFixed(2) + "deg");
     }
     function onGyro(e) {
       if (e.beta === null || e.gamma === null) return;
@@ -410,8 +410,6 @@
       var secure = (window.isSecureContext === true) || location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
       if (secure) {
-        /* Start listening immediately: Chrome on Android defines DOE.requestPermission
-           per W3C spec, yet already streams deviceorientation events without prompting. */
         startGyro();
         if (needsPermission && isIOS && isTouch && motionBtn) {
           setTimeout(function () {
@@ -430,91 +428,69 @@
           });
         }
       }
-
-      /* preview: wiggle the cover once when tapped, so the 3D effect is visible
-         even before (or without) sensor access */
-      if (envBtn) {
-        envBtn.addEventListener("pointerdown", function () {
-          if (gyroOn || envBtn.classList.contains("is-open")) return;
-          var t = envStage || envBtn;
-          t.style.setProperty("--mx", "-6deg");
-          t.style.setProperty("--my", "8deg");
-          clearTimeout(envBtn._wiggle);
-          envBtn._wiggle = setTimeout(function () {
-            t.style.setProperty("--mx", "0deg");
-            t.style.setProperty("--my", "0deg");
-          }, 650);
-        });
-      }
     }
 
-    /* ---------- envelope open → the letter flies out → home ---------- */
-    var env = $("#envelopeBtn");
+    /* ---------- envelope open -> invitation rises -> seamless dissolve to home ---------- */
     var opened = false;
+    var openTimers = [];
 
-    function leaveForHome() {
+    function clearOpenTimers() {
+      while (openTimers.length) { clearTimeout(openTimers.pop()); }
+    }
+
+    function goHome() {
       try { sessionStorage.setItem("envelope", "1"); } catch (e) {}
       var m = $("#music");
       if (m && !m.paused) m.pause();
-      document.documentElement.classList.add("is-leaving");
-      setTimeout(function () { window.location.href = "home.html"; }, reduceMotion ? 120 : 280);
+      window.location.href = "home.html";
     }
 
-    if (env) {
-      env.addEventListener("click", function () {
-        if (opened) return; opened = true;
-        env.classList.add("is-open");
-        var hero = env.closest(".hero");
+    if (envBtn) {
+      envBtn.addEventListener("click", function () {
+        if (opened) return;
+        opened = true;
+        clearOpenTimers();
+        envBtn.classList.add("is-open");
+        if (tiltBox) {
+          tiltBox.style.setProperty("--mx", "0deg");
+          tiltBox.style.setProperty("--my", "0deg");
+        }
+        var hero = envBtn.closest(".hero");
         if (hero) hero.classList.add("is-opened");
+
         if (!reduceMotion) {
           burstConfetti();
-          /* 1) wax seal lifts & fades, 2) two-sided SVG flap rotates open 176deg,
-             3) toile letter rises out of the pocket, 4) flies full-screen into
-             the gatefold reveal on home.html */
-          setTimeout(function () { if (hero) hero.classList.add("is-flap-open"); }, 260);
-          setTimeout(function () { if (hero) hero.classList.add("is-rising"); }, 680);
-          setTimeout(function () { if (hero) flyLetter(hero); }, 1850);
-          setTimeout(leaveForHome, 2850);
+          openTimers.push(setTimeout(function () {
+            if (hero) hero.classList.add("is-flap-open");
+          }, 180));
+          openTimers.push(setTimeout(function () {
+            if (hero) hero.classList.add("is-rising");
+          }, 620));
+          openTimers.push(setTimeout(function () {
+            document.documentElement.classList.add("is-leaving");
+          }, 1520));
+          openTimers.push(setTimeout(goHome, 2060));
         } else {
-          setTimeout(leaveForHome, 250);
+          document.documentElement.classList.add("is-leaving");
+          openTimers.push(setTimeout(goHome, 220));
         }
       });
     }
 
-    /* measure how far the risen letter must travel and grow so its toile
-       face covers the whole viewport — it then matches the gatefold veil */
-    function flyLetter(hero) {
-      var letter = $(".env__letter");
-      if (letter) {
-        var r = letter.getBoundingClientRect();
-        var vw = window.innerWidth, vh = window.innerHeight;
-        var dx = vw / 2 - (r.left + r.width / 2);
-        var dy = vh / 2 - (r.top + r.height / 2);
-        var s = Math.max(vw / r.width, vh / r.height) * 1.04;
-        letter.style.setProperty("--fly-x", dx.toFixed(1) + "px");
-        letter.style.setProperty("--fly-y", dy.toFixed(1) + "px");
-        letter.style.setProperty("--fly-s", s.toFixed(3));
-      }
-      document.documentElement.classList.add("is-flying");
-      hero.classList.add("is-flying");
-    }
-
     var cueBtn = $("#coverCueBtn");
-    if (cueBtn && env) {
-      cueBtn.addEventListener("click", function () { env.click(); });
+    if (cueBtn && envBtn) {
+      cueBtn.addEventListener("click", function () { envBtn.click(); });
     }
 
-    /* coming back with the Back button: the cover may be restored from the
-       back/forward cache mid-flight, veil still up — re-seal it */
+    /* restore clean sealed state if user returns via Back/Forward cache */
     window.addEventListener("pageshow", function (e) {
       if (!e.persisted) return;
+      clearOpenTimers();
       opened = false;
       var h = $("#hero");
-      if (h) h.classList.remove("is-opened", "is-flap-open", "is-rising", "is-flying");
-      if (env) env.classList.remove("is-open");
-      document.documentElement.classList.remove("is-leaving", "is-flying");
-      var ln = $(".env__letter");
-      if (ln) { ln.style.removeProperty("--fly-x"); ln.style.removeProperty("--fly-y"); ln.style.removeProperty("--fly-s"); }
+      if (h) h.classList.remove("is-opened", "is-flap-open", "is-rising");
+      if (envBtn) envBtn.classList.remove("is-open");
+      document.documentElement.classList.remove("is-leaving");
     });
 
     /* ---------- countdown ---------- */

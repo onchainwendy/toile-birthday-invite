@@ -21,7 +21,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=62">
+<link rel="preload" as="image" href="assets/cover-seal.webp">
+<link rel="preload" as="image" href="assets/open-envelope-liner.webp">
+<link rel="stylesheet" href="styles.css?v=63">
 </head>
 <body class="cover">
 
@@ -57,110 +59,104 @@
 <main id="top">
 
   <!-- =====================================================
-       1 · HERO — THE SEALED INVITATION (cover page)
+       1 · HERO — SEALED BLUE TOILE INVITATION (rebuilt clean)
        ===================================================== -->
   <section class="hero" id="hero" aria-label="Sealed invitation">
-    <div class="cover-card">
-      <span class="cover-card__frame" aria-hidden="true">
-        <i class="cover-card__corner cover-card__corner--tl"></i>
-        <i class="cover-card__corner cover-card__corner--tr"></i>
-        <i class="cover-card__corner cover-card__corner--bl"></i>
-        <i class="cover-card__corner cover-card__corner--br"></i>
-      </span>
+    <div class="cover-stage">
 
-      <header class="cover-card__head">
-        <img src="assets/bow.webp" alt="" class="cover-card__bow" aria-hidden="true" decoding="async">
-        <p class="cover-card__eyebrow">You are cordially invited</p>
-        <p class="cover-card__sub script">A First Birthday</p>
-        <span class="cover-card__rule" aria-hidden="true"><i></i></span>
+      <header class="cover-head">
+        <img src="assets/bow.webp" alt="" class="cover-head__bow" aria-hidden="true" decoding="async">
+        <p class="cover-head__eyebrow">You are cordially invited</p>
+        <p class="cover-head__sub script">A First Birthday</p>
       </header>
 
-      <div class="envelope-wrap">
-        <button class="envelope" id="envelopeBtn" type="button" aria-label="Open the invitation">
-          <div class="env" aria-hidden="true">
-            <span class="env__glow"></span>
-            <span class="env__back"></span>
+      <div class="parcel-wrap">
+        <button class="parcel-btn" id="envelopeBtn" type="button" aria-label="Open the invitation">
+          <div class="parcel-tilt" id="parcelTilt" aria-hidden="true">
+            <div class="parcel">
+              <span class="parcel__shadow"></span>
 
-            <!-- Letter tucked cleanly inside the pocket until the flap opens -->
-            <span class="env__letter-clip">
-              <span class="env__letter">
-                <img src="assets/open-envelope-liner.webp" alt="" class="env__letter-img" decoding="async">
+              <!-- z=1: interior back board lined with French blue toile -->
+              <span class="parcel__back">
+                <span class="parcel__back-liner"></span>
               </span>
-            </span>
 
-            <!-- Vector linen-blue pocket (exact 771×555 geometry, zero bitmap mismatch) -->
-            <span class="env__pocket">
-              <svg class="env__svg" viewBox="0 0 771 555" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="envLeft" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#849bc0"/>
-                    <stop offset="100%" stop-color="#6b82aa"/>
-                  </linearGradient>
-                  <linearGradient id="envRight" x1="1" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#8da4c9"/>
-                    <stop offset="100%" stop-color="#6f87b0"/>
-                  </linearGradient>
-                  <linearGradient id="envBottom" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#96add1"/>
-                    <stop offset="100%" stop-color="#768db6"/>
-                  </linearGradient>
-                  <filter id="envPaperGrain" x="0" y="0" width="100%" height="100%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
-                    <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
-                    <feBlend in="SourceGraphic" in2="gray" mode="multiply"/>
-                  </filter>
-                </defs>
-                <path d="M0,0 L392,292 L0,555 Z" fill="url(#envLeft)"/>
-                <path d="M771,0 L379,292 L771,555 Z" fill="url(#envRight)"/>
-                <path d="M0,555 L344,264 Q385.5,230 427,264 L771,555 Z" fill="url(#envBottom)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-                <rect width="771" height="555" fill="rgba(255,255,255,0.03)" filter="url(#envPaperGrain)" opacity="0.22"/>
-              </svg>
-              <span class="env__flap-shadow"></span>
-            </span>
+              <!-- z=3: pocket-clipped slot holding the ivory letterpress card -->
+              <span class="parcel__slot">
+                <span class="parcel__letter">
+                  <span class="parcel__letter-border">
+                    <span class="parcel__letter-kicker">The Invitation</span>
+                    <span class="parcel__letter-name script">Kien Mattheu</span>
+                    <span class="parcel__letter-rule"><i></i></span>
+                    <span class="parcel__letter-note">First Birthday Celebration</span>
+                  </span>
+                </span>
+              </span>
 
-            <!-- Two-sided 3D hinged top flap (rounded vector geometry, shared hinge at y=0) -->
-            <span class="env__flap">
-              <span class="env__flap-outer">
-                <svg class="env__svg" viewBox="0 0 771 360" preserveAspectRatio="none">
+              <!-- z=4: folded linen-blue front pocket -->
+              <span class="parcel__pocket">
+                <svg class="parcel__svg" viewBox="0 0 420 286" preserveAspectRatio="none">
                   <defs>
-                    <linearGradient id="envFlapGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#9ab0d4"/>
-                      <stop offset="55%" stop-color="#859bc2"/>
-                      <stop offset="100%" stop-color="#768db6"/>
+                    <linearGradient id="pLeft" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#879ec3"/>
+                      <stop offset="100%" stop-color="#6c84ac"/>
+                    </linearGradient>
+                    <linearGradient id="pRight" x1="1" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#8fa6cb"/>
+                      <stop offset="100%" stop-color="#7088b0"/>
+                    </linearGradient>
+                    <linearGradient id="pBottom" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#98afd3"/>
+                      <stop offset="100%" stop-color="#7890b8"/>
                     </linearGradient>
                   </defs>
-                  <path d="M0,0 L771,0 L771,14 L424,332 Q385.5,360 347,332 L0,14 Z" fill="url(#envFlapGrad)" stroke="rgba(34,52,80,0.12)" stroke-width="1.5"/>
+                  <path d="M0,0 L214,154 L0,286 Z" fill="url(#pLeft)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                  <path d="M420,0 L206,154 L420,286 Z" fill="url(#pRight)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                  <path d="M0,286 L186,136 Q210,118 234,136 L420,286 Z" fill="url(#pBottom)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
                 </svg>
+                <span class="parcel__flap-shade"></span>
               </span>
-              <span class="env__flap-inner">
-                <svg class="env__svg" viewBox="0 0 771 360" preserveAspectRatio="none">
-                  <defs>
-                    <clipPath id="envInnerClip">
-                      <path d="M24,360 L747,360 L747,344 L414,40 Q385.5,18 357,40 L24,344 Z"/>
-                    </clipPath>
-                  </defs>
-                  <path d="M0,360 L771,360 L771,346 L424,28 Q385.5,0 347,28 L0,346 Z" fill="#8298bf"/>
-                  <image href="assets/open-envelope-liner.webp" x="0" y="0" width="771" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#envInnerClip)"/>
-                </svg>
-              </span>
-            </span>
 
-            <!-- Real pearl wax seal resting on the flap tip -->
-            <img src="assets/cover-seal.webp" alt="" class="env__seal" fetchpriority="high" decoding="async">
+              <!-- z=5 closed -> z=2 open: isolated 3D hinged top flap -->
+              <span class="parcel__flap">
+                <span class="parcel__flap-front">
+                  <svg class="parcel__svg" viewBox="0 0 420 172" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="pFlapOut" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#9eb4d7"/>
+                        <stop offset="58%" stop-color="#879ec4"/>
+                        <stop offset="100%" stop-color="#778fb8"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,0 L420,0 L420,8 L234,158 Q210,175 186,158 L0,8 Z" fill="url(#pFlapOut)" stroke="rgba(34,52,80,0.14)" stroke-width="1.1"/>
+                  </svg>
+                </span>
+                <span class="parcel__flap-back">
+                  <svg class="parcel__svg" viewBox="0 0 420 172" preserveAspectRatio="none">
+                    <path d="M0,172 L420,172 L420,164 L234,14 Q210,-3 186,14 L0,164 Z" fill="#7d94bc" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                  </svg>
+                  <span class="parcel__flap-liner"></span>
+                </span>
+              </span>
+
+              <!-- z=6: pearl wax seal centered on the flap tip -->
+              <img src="assets/cover-seal.webp" alt="" class="parcel__seal" fetchpriority="high" decoding="async">
+            </div>
           </div>
         </button>
       </div>
 
-      <div class="cover-card__foot">
-        <h1 class="cover-card__title">
+      <footer class="cover-foot">
+        <h1 class="cover-foot__title">
           <span class="visually-hidden">A First Birthday — </span>
-          <span class="cover-card__name" data-name>Kien Mattheu</span>
+          <span class="cover-foot__name" data-name>Kien Mattheu</span>
         </h1>
         <button class="cover-cue" id="coverCueBtn" type="button">
           <span class="cover-cue__dot" aria-hidden="true"></span>
           <span>Tap the seal to open</span>
         </button>
-      </div>
+      </footer>
+
     </div>
 
     <button class="motion-btn" id="motionBtn" type="button" hidden>Enable motion ✨</button>
@@ -168,6 +164,6 @@
 
 </main>
 
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>

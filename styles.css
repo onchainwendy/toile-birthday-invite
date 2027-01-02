@@ -92,38 +92,34 @@ html, body{ max-width:100%; overflow-x:hidden; }
 /* confetti canvas */
 .confetti{ position:fixed; inset:0; z-index:50; pointer-events:none; width:100%; height:100%; overflow:hidden; }
 
-/* ---------- toile gatefold veil: the match cut between cover and home ----------
-   Cover: the letter grows until its toile face fills the screen, the veil (same
-   toile, cover-fit) locks it in place, then the page navigates.
-   Home: the same toile face splits down the middle and swings open like a
-   folded invitation card, revealing the page behind it. */
+/* ---------- seamless porcelain-ivory page veil (cover -> home) ---------- */
 .page-veil{
   position:fixed; inset:0; z-index:90; pointer-events:none;
-  opacity:0; visibility:hidden; perspective:1600px;
+  opacity:0; visibility:hidden;
+  background:
+    radial-gradient(900px 680px at 50% 45%, rgba(255,254,251,.96), rgba(247,243,234,.98) 70%),
+    var(--paper);
 }
-.page-veil::before, .page-veil::after{
+.page-veil::before{
   content:""; position:absolute; inset:0;
-  background:var(--paper) url("assets/open-envelope-liner.webp") center/cover no-repeat;
-  backface-visibility:hidden; will-change:transform;
+  background:url("assets/pattern-cover-s.webp") repeat;
+  background-size:560px auto;
+  opacity:.08; mix-blend-mode:multiply;
 }
-.page-veil::before{ clip-path:inset(0 50% 0 0); transform-origin:left center; }
-.page-veil::after{ clip-path:inset(0 0 0 50%); transform-origin:right center; }
-html.is-leaving .page-veil{ opacity:1; visibility:visible; transition:opacity .25s var(--ease); }
-html.from-cover .page-veil{ opacity:1; visibility:visible; animation:veilDone 0s linear 1.55s forwards; }
-html.from-cover .page-veil::before{ animation:gateLeft 1.2s cubic-bezier(.65,0,.2,1) .25s both; }
-html.from-cover .page-veil::after{ animation:gateRight 1.2s cubic-bezier(.65,0,.2,1) .25s both; }
-@keyframes gateLeft{
-  0%{ transform:rotateY(0deg); filter:brightness(1); opacity:1; }
-  70%{ opacity:1; }
-  100%{ transform:rotateY(-100deg); filter:brightness(.72); opacity:0; }
+html.is-leaving .page-veil{
+  opacity:1; visibility:visible;
+  transition:opacity .52s cubic-bezier(.4,0,.2,1);
 }
-@keyframes gateRight{
-  0%{ transform:rotateY(0deg); filter:brightness(1); opacity:1; }
-  70%{ opacity:1; }
-  100%{ transform:rotateY(100deg); filter:brightness(.72); opacity:0; }
+html.from-cover .page-veil{
+  opacity:1; visibility:visible;
+  animation:veilLift .78s cubic-bezier(.22,.61,.36,1) .08s forwards;
 }
-@keyframes veilDone{ to{ opacity:0; visibility:hidden; } }
-html.is-flying .vinyl, html.is-leaving .vinyl{ opacity:0; pointer-events:none; transition:opacity .4s var(--ease); }
+@keyframes veilLift{
+  0%{ opacity:1; visibility:visible; }
+  99%{ opacity:0; visibility:visible; }
+  100%{ opacity:0; visibility:hidden; }
+}
+html.is-leaving .vinyl{ opacity:0; pointer-events:none; transition:opacity .35s var(--ease); }
 
 /* ---------- shared type ---------- */
 .script{ font-family:var(--script); font-weight:400; letter-spacing:.5px; }
@@ -155,266 +151,250 @@ html.is-flying .vinyl, html.is-leaving .vinyl{ opacity:0; pointer-events:none; t
 .btn--ghost:hover{ background:var(--blue-pale); transform:translateY(-2px); }
 
 /* ============================================================
-   1 · HERO — LUXURY STATIONERY COVER
+   1 · HERO — SEALED BLUE TOILE ENVELOPE (CLEAN 2D STACK + ISOLATED FLAP 3D)
    ============================================================ */
-/* outer blue-toile wallpaper framing the centered ivory stationery card */
-body.cover .toile-bg{ opacity:.23; background-size:460px auto; }
+body.cover .toile-bg{ opacity:.20; background-size:480px auto; }
 body.cover .toile-wash{
   background:
-    radial-gradient(680px 640px at 50% 50%, rgba(247,243,234,.78), transparent 72%),
-    radial-gradient(1100px 800px at 85% -10%, rgba(148,165,199,.32), transparent 60%),
-    radial-gradient(900px 700px at -10% 100%, rgba(100,121,162,.22), transparent 58%);
+    radial-gradient(640px 580px at 50% 50%, rgba(247,243,234,.88), transparent 74%),
+    radial-gradient(1100px 800px at 85% -10%, rgba(148,165,199,.30), transparent 60%),
+    radial-gradient(900px 700px at -10% 100%, rgba(100,121,162,.20), transparent 58%);
 }
 
 .hero{
   position:relative; z-index:2; min-height:100svh;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:clamp(18px,3.2svh,38px) var(--gut);
-  perspective:900px; overflow:hidden;
+  text-align:center; padding:clamp(20px,3.5svh,44px) var(--gut);
+  overflow:hidden;
 }
 
-/* Ivory cotton stationery folio */
-.cover-card{
-  position:relative; width:min(92vw, 496px);
+.cover-stage{
+  position:relative; width:min(92vw, 460px);
   display:flex; flex-direction:column; align-items:center;
-  gap:clamp(12px,2svh,20px);
-  padding:clamp(26px,4.2svh,44px) clamp(22px,5vw,46px) clamp(24px,3.8svh,38px);
-  background:linear-gradient(180deg, #fffefb 0%, #f8f3e7 100%);
-  border:1px solid rgba(58,87,131,.22); border-radius:6px;
-  box-shadow:
-    inset 0 0 0 4px #fffefb,
-    0 34px 76px -32px rgba(34,52,80,.42),
-    0 8px 22px -10px rgba(34,52,80,.15);
-  animation:coverCardIn .85s var(--ease) both;
-  transition:background .65s var(--ease), border-color .65s var(--ease), box-shadow .65s var(--ease);
+  gap:clamp(16px,2.6svh,28px);
+  animation:coverIn .8s var(--ease) both;
 }
-@keyframes coverCardIn{ from{ opacity:0; transform:translateY(16px) scale(.985); } to{ opacity:1; transform:none; } }
+@keyframes coverIn{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:none; }
+}
 
-/* Engraved gold-foil & toile-blue double rule with letterpress corner brackets */
-.cover-card__frame{
-  position:absolute; inset:12px; pointer-events:none;
-  border:1px solid rgba(176,141,60,.45);
-  transition:opacity .65s var(--ease);
-}
-.cover-card__frame::before{
-  content:""; position:absolute; inset:4px;
-  border:1px solid rgba(58,87,131,.15);
-}
-.cover-card__corner{
-  position:absolute; width:13px; height:13px;
-  border-color:var(--gold); border-style:solid;
-}
-.cover-card__corner--tl{ top:-1px; left:-1px; border-width:1.5px 0 0 1.5px; }
-.cover-card__corner--tr{ top:-1px; right:-1px; border-width:1.5px 1.5px 0 0; }
-.cover-card__corner--bl{ bottom:-1px; left:-1px; border-width:0 0 1.5px 1.5px; }
-.cover-card__corner--br{ bottom:-1px; right:-1px; border-width:0 1.5px 1.5px 0; }
-
-/* Top crest: ribbon bow, small tracked gold eyebrow, script subtitle, diamond rule */
-.cover-card__head{
-  position:relative; z-index:2; width:100%;
+/* Top editorial masthead */
+.cover-head{
   display:flex; flex-direction:column; align-items:center;
-  transition:opacity .85s var(--ease) .25s, transform .85s var(--ease) .25s;
+  transition:opacity .38s var(--ease), transform .38s var(--ease);
 }
-.cover-card__bow{
-  width:clamp(66px,13vw,86px); margin:0 auto clamp(6px,1svh,10px);
-  filter:drop-shadow(0 5px 10px rgba(34,52,80,.14));
+.cover-head__bow{
+  width:clamp(68px,14vw,90px); margin:0 auto clamp(6px,1svh,10px);
+  filter:drop-shadow(0 5px 10px rgba(34,52,80,.13));
 }
-.cover-card__eyebrow{
-  font-family:var(--sans); font-weight:500; font-size:.66rem;
+.cover-head__eyebrow{
+  font-family:var(--sans); font-weight:500; font-size:.68rem;
   letter-spacing:.36em; text-transform:uppercase; color:var(--gold);
 }
-.cover-card__sub{
-  font-size:clamp(1.75rem,4.6vw,2.25rem); line-height:1.15;
-  color:var(--blue); margin-top:3px;
-}
-.cover-card__rule{
-  position:relative; display:flex; align-items:center; justify-content:center;
-  width:min(180px,54%); height:10px; margin-top:clamp(6px,1svh,10px);
-}
-.cover-card__rule::before{
-  content:""; position:absolute; left:0; right:0; top:50%; height:1px;
-  background:linear-gradient(90deg, transparent, var(--gold-soft), transparent);
-}
-.cover-card__rule i{
-  position:relative; width:5px; height:5px; background:#fffefb;
-  border:1px solid var(--gold); transform:rotate(45deg);
+.cover-head__sub{
+  font-size:clamp(1.85rem,4.8vw,2.35rem); line-height:1.15;
+  color:var(--blue); margin-top:2px;
 }
 
-/* ============================================================
-   CLEAN SVG/CSS 3D ENVELOPE & WAX SEAL
-   - preserve-3d lives on .env (div), never on <button>
-   - zero CSS clip-path / filter inside rotating 3D flap faces
-   ============================================================ */
-.envelope-wrap{
+/* Envelope hit target & gentle 2.5D tilt wrapper */
+.parcel-wrap{
   position:relative; z-index:3;
-  width:min(74vw, 344px, 40svh);
-  margin:clamp(6px,1.2svh,12px) auto;
-  perspective:1150px;
+  width:min(86vw, 390px, 44svh);
+  margin:0 auto;
 }
-
-.envelope{
-  position:relative; display:block; width:100%; aspect-ratio:771/555;
-  overflow:visible; padding:0; background:none; border:0;
+.parcel-btn{
+  position:relative; display:block; width:100%;
+  padding:0; background:none; border:0; overflow:visible;
 }
-.envelope:focus-visible{ outline:2px solid var(--gold); outline-offset:8px; border-radius:6px; }
-.envelope.is-open{ pointer-events:none; }
+.parcel-btn:focus-visible{
+  outline:2px solid var(--gold); outline-offset:10px; border-radius:8px;
+}
+.parcel-btn.is-open{ pointer-events:none; }
 
-.env{
-  position:relative; width:100%; height:100%;
-  transform-style:preserve-3d;
-  -webkit-transform-style:preserve-3d;
-  transform:rotateX(var(--mx,0deg)) rotateY(var(--my,0deg));
-  transition:transform .28s ease-out;
+.parcel-tilt{
+  width:100%;
+  transform:perspective(1100px) rotateX(var(--mx,0deg)) rotateY(var(--my,0deg));
+  transition:transform .3s ease-out;
   will-change:transform;
 }
 @media (hover:hover){
-  .envelope:not(.is-open):hover .env{ transform:translateY(-5px) rotateX(6deg) rotateY(-4deg); }
+  .parcel-btn:not(.is-open):hover .parcel-tilt{
+    transform:perspective(1100px) translateY(-4px) rotateX(5deg) rotateY(-4deg);
+  }
 }
 
-.env__svg{ display:block; width:100%; height:100%; }
-
-.env__glow{
-  position:absolute; inset:-14%; border-radius:50%;
-  background:radial-gradient(closest-side, rgba(176,141,60,.26), transparent 70%);
-  filter:blur(6px); opacity:.72; animation:pulseGlow 5s ease-in-out infinite;
-  pointer-events:none; transform:translateZ(-12px);
+/* Deterministic 2D z-index stack inside .parcel (never preserve-3d here) */
+.parcel{
+  position:relative; width:100%; aspect-ratio:420/286;
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
 }
-@keyframes pulseGlow{
-  0%,100%{ transform:translateZ(-12px) scale(1); opacity:.52; }
-  50%{ transform:translateZ(-12px) scale(1.06); opacity:.85; }
+.parcel__svg{ display:block; width:100%; height:100%; }
+
+/* z=0: warm ambient & contact shadow */
+.parcel__shadow{
+  position:absolute; inset:6% 3% -6%; z-index:0; border-radius:10px;
+  background:rgba(34,52,80,.26);
+  filter:blur(18px);
+  transition:transform .65s var(--ease), opacity .65s var(--ease);
 }
 
-/* z=0: interior back wall of the envelope */
-.env__back{
-  position:absolute; inset:0; z-index:1; border-radius:4px;
-  background:linear-gradient(180deg, #5c749e 0%, #6d84ac 48%, #546a92 100%);
+/* z=1: interior back board + French blue toile lining */
+.parcel__back{
+  position:absolute; inset:0; z-index:1; border-radius:5px;
+  background:linear-gradient(180deg, #6b82aa 0%, #5b729a 100%);
   box-shadow:
-    inset 0 22px 42px -18px rgba(24,38,62,.52),
-    0 24px 44px -18px rgba(34,52,80,.38);
-  transform:translateZ(0);
-  transition:opacity .55s var(--ease);
+    0 18px 38px -18px rgba(24,38,62,.45),
+    0 4px 12px -4px rgba(24,38,62,.18);
+}
+.parcel__back-liner{
+  position:absolute; top:7px; left:3.5%; right:3.5%; bottom:26%;
+  border-radius:2px;
+  background:#e9eef7 url("assets/open-envelope-liner.webp") center top/cover no-repeat;
+  box-shadow:inset 0 10px 22px -12px rgba(24,38,62,.38);
 }
 
-/* z=4: toile invitation letter tucked inside the pocket */
-.env__letter-clip{
-  position:absolute; left:0; right:0; bottom:0; top:-120%;
-  z-index:2; overflow:hidden; pointer-events:none;
-  transform:translateZ(4px);
+/* z=3: pocket-aligned clipping slot for the ivory invitation card */
+.parcel__slot{
+  position:absolute; left:7.5%; right:7.5%; bottom:6%; top:-100%;
+  z-index:3; overflow:hidden; pointer-events:none;
 }
-.env__letter{
-  position:absolute; left:50%; bottom:4%;
-  width:80%; aspect-ratio:896/1200;
-  transform:translate(-50%, 56%) scale(.94);
-  transform-origin:center bottom;
-  opacity:0; border-radius:4px; overflow:hidden;
-  background:#fffefa;
+.parcel__letter{
+  position:absolute; left:0; right:0; bottom:0; height:52%;
+  padding:clamp(7px,1.8vw,11px);
+  border-radius:4px;
+  background:linear-gradient(180deg, #fffefb 0%, #f6efe1 100%);
   box-shadow:
-    0 0 0 2px #fffefa,
-    0 16px 32px -12px rgba(24,38,62,.4);
+    0 10px 26px -10px rgba(24,38,62,.38),
+    0 1px 3px rgba(24,38,62,.14);
+  opacity:0;
+  transform:translateY(18%);
   transition:
-    transform 1.15s cubic-bezier(.22,1,.36,1),
-    opacity .28s ease;
+    transform .92s cubic-bezier(.22,1,.36,1),
+    opacity .24s ease;
+  will-change:transform, opacity;
 }
-.env__letter-img{
-  width:100%; height:100%; object-fit:cover; display:block;
+.parcel__letter-border{
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  width:100%; height:100%;
+  padding-top:clamp(10px,2.5vw,18px);
+  border:1px solid rgba(176,141,60,.48);
+  border-radius:2px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212,217,233,.28), transparent 65%);
 }
-.hero.is-rising .env__letter{
-  opacity:1;
-  transform:translate(-50%, -22%) rotate(-2deg) scale(1);
+.parcel__letter-kicker{
+  font-family:var(--sans); font-size:clamp(.48rem,1.45vw,.6rem); font-weight:500;
+  letter-spacing:.3em; text-transform:uppercase; color:var(--gold);
+}
+.parcel__letter-name{
+  margin-top:clamp(2px,.6vw,5px);
+  font-size:clamp(1.35rem,4.6vw,1.95rem); line-height:1.12;
+  color:var(--blue);
+}
+.parcel__letter-rule{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:46%; height:8px; margin:clamp(3px,.8vw,6px) 0;
+}
+.parcel__letter-rule::before{
+  content:""; position:absolute; left:0; right:0; top:50%; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+}
+.parcel__letter-rule i{
+  position:relative; width:4px; height:4px; background:#fffefb;
+  border:1px solid var(--gold); transform:rotate(45deg);
+}
+.parcel__letter-note{
+  font-family:var(--serif); font-style:italic;
+  font-size:clamp(.68rem,2vw,.86rem); letter-spacing:.04em;
+  color:var(--ink); opacity:.86;
 }
 
-/* z=8: front linen pocket */
-.env__pocket{
-  position:absolute; inset:0; z-index:3; pointer-events:none;
-  border-radius:4px; overflow:hidden;
-  transform:translateZ(8px);
-  transition:opacity .55s var(--ease);
+/* z=4: folded linen-blue front pocket */
+.parcel__pocket{
+  position:absolute; inset:0; z-index:4; pointer-events:none;
+  border-radius:5px; overflow:hidden;
 }
-.env__flap-shadow{
+.parcel__flap-shade{
   position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(ellipse 68% 42% at 50% 56%, rgba(20,34,58,.26), transparent 72%);
-  transition:opacity .5s var(--ease);
+  background:radial-gradient(ellipse 72% 46% at 50% 52%, rgba(20,34,58,.24), transparent 72%);
+  transition:opacity .45s var(--ease);
 }
-.hero.is-flap-open .env__flap-shadow{ opacity:0; }
 
-/* z=12 → z=1 when open: two-sided hinged top flap (height = 360/555 = 64.86%) */
-.env__flap{
-  position:absolute; top:0; left:0; width:100%; height:64.86%;
-  z-index:4; pointer-events:none;
+/* z=5 closed -> z=2 open: isolated 3D top flap (172 / 286 = 60.14%) */
+.parcel__flap{
+  position:absolute; top:0; left:0; width:100%; height:60.14%;
+  z-index:5; pointer-events:none;
   transform-origin:50% 0%;
   transform-style:preserve-3d;
   -webkit-transform-style:preserve-3d;
-  transform:translateZ(12px) rotateX(0deg);
+  transform:perspective(1000px) rotateX(0deg);
   transition:
-    transform .85s cubic-bezier(.32,1.1,.4,1),
-    z-index 0s .42s,
-    opacity .55s var(--ease);
+    transform .78s cubic-bezier(.3,1,.36,1),
+    z-index 0s .36s;
+  will-change:transform;
 }
-.env__flap-outer,
-.env__flap-inner{
+.parcel__flap-front,
+.parcel__flap-back{
   position:absolute; inset:0;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
 }
-.env__flap-inner{ transform:rotateX(180deg); }
-.hero.is-flap-open .env__flap{
-  z-index:1;
-  transform:translateZ(1px) rotateX(176deg);
+.parcel__flap-front{ transform:rotateX(0deg); }
+.parcel__flap-back{ transform:rotateX(180deg); }
+.parcel__flap-liner{
+  position:absolute; inset:0;
+  background:#e9eef7 url("assets/open-envelope-liner.webp") center 38%/cover no-repeat;
+  clip-path:polygon(3.5% 100%, 96.5% 100%, 96.5% 94%, 54.8% 14%, 50% 9.5%, 45.2% 14%, 3.5% 94%);
 }
 
-/* z=16: pearl wax seal floating cleanly on the flap tip */
-.env__seal{
-  position:absolute; z-index:5; left:50%; top:56%; translate:-50% -50%;
-  width:34%; aspect-ratio:1; object-fit:contain;
-  transform:translateZ(16px);
-  filter:drop-shadow(0 10px 16px rgba(24,38,62,.34));
-  animation:sealBreathe 4s ease-in-out infinite;
+/* z=6: pearl wax seal centered on the flap tip */
+.parcel__seal{
+  position:absolute; z-index:6; left:50%; top:58%;
+  width:31%; aspect-ratio:1; object-fit:contain;
+  transform:translate(-50%, -50%) scale(1);
+  filter:drop-shadow(0 9px 15px rgba(24,38,62,.34));
+  animation:sealIdle 4s ease-in-out infinite;
   pointer-events:none;
 }
-@keyframes sealBreathe{
-  0%,100%{ transform:translateZ(16px) scale(1); }
-  50%{ transform:translateZ(20px) scale(1.045); }
+@keyframes sealIdle{
+  0%,100%{ transform:translate(-50%, -50%) scale(1); }
+  50%{ transform:translate(-50%, -50%) scale(1.045); }
 }
-.envelope.is-open .env__seal{
-  animation:sealLift .46s cubic-bezier(.34,1.2,.44,1) forwards;
+.parcel-btn.is-open .parcel__seal{
+  animation:sealPop .42s cubic-bezier(.34,1.25,.44,1) forwards;
 }
-@keyframes sealLift{
-  0%{ transform:translateZ(16px) scale(1) rotateX(0deg) rotate(0deg); opacity:1; }
-  45%{ transform:translateZ(48px) scale(1.14) rotateX(18deg) rotate(-8deg); opacity:1; }
-  100%{ transform:translateZ(72px) scale(1.26) rotateX(30deg) rotate(16deg) translateY(-14px); opacity:0; }
+@keyframes sealPop{
+  0%{ transform:translate(-50%, -50%) scale(1) rotate(0deg); opacity:1; }
+  45%{ transform:translate(-50%, -60%) scale(1.13) rotate(-6deg); opacity:1; }
+  100%{ transform:translate(-50%, -72%) scale(1.22) rotate(10deg); opacity:0; }
 }
 
-/* Bottom block: honoree name, date line, interactive "Tap the seal to open" prompt */
-.cover-card__foot{
-  position:relative; z-index:2; width:100%;
+/* Bottom signature & tactile cue */
+.cover-foot{
   display:flex; flex-direction:column; align-items:center;
-  transition:opacity .85s var(--ease) .25s, transform .85s var(--ease) .25s;
+  transition:opacity .38s var(--ease), transform .38s var(--ease);
 }
-.cover-card__title{ line-height:1.08; margin:0; }
-.cover-card__name{
+.cover-foot__title{ line-height:1.08; margin:0; }
+.cover-foot__name{
   display:block; font-family:var(--serif); font-weight:600;
-  font-size:clamp(2.05rem,6.2vw,3rem); letter-spacing:.035em; color:var(--ink);
-}
-.cover-card__meta{
-  margin-top:clamp(6px,1svh,10px);
-  font-family:var(--sans); font-size:.72rem; letter-spacing:.24em;
-  text-transform:uppercase; color:var(--blue-mid);
+  font-size:clamp(2.15rem,6.5vw,3.15rem); letter-spacing:.035em; color:var(--ink);
 }
 .cover-cue{
-  margin-top:clamp(14px,2.1svh,22px);
+  margin-top:clamp(12px,1.9svh,20px);
   display:inline-flex; align-items:center; gap:9px;
-  padding:8px 20px; border-radius:999px;
-  border:1px solid rgba(176,141,60,.42);
-  background:rgba(255,254,251,.9);
+  padding:9px 22px; border-radius:999px;
+  border:1px solid rgba(176,141,60,.45);
+  background:rgba(255,254,251,.92);
   font-family:var(--sans); font-size:.66rem; font-weight:500;
   letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
-  box-shadow:0 8px 18px -14px rgba(34,52,80,.35);
+  box-shadow:0 10px 22px -14px rgba(34,52,80,.35);
   transition:transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease);
 }
 @media (hover:hover){
   .cover-cue:hover{
     transform:translateY(-2px); border-color:var(--gold); background:#fff;
-    box-shadow:0 12px 24px -14px rgba(176,141,60,.55);
+    box-shadow:0 14px 26px -14px rgba(176,141,60,.55);
   }
 }
 .cover-cue:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
@@ -428,52 +408,41 @@ body.cover .toile-wash{
   50%{ box-shadow:0 0 0 5px rgba(176,141,60,0); opacity:1; }
 }
 
-/* Opening & flying transitions: folio copy fades, letter flies to fill the viewport,
-   then hands off seamlessly to the toile gatefold veil on home.html */
-.hero.is-opened .cover-card__head{ opacity:0; transform:translateY(-14px); pointer-events:none; }
-.hero.is-opened .cover-card__foot{ opacity:0; transform:translateY(14px); pointer-events:none; }
-.hero.is-opened .cover-card__frame{ opacity:.22; }
-.hero.is-opened .env{ transform:rotateX(4deg) rotateY(0deg); }
-.hero.is-flying .env{ transform:none; }
-.hero.is-flying .cover-card{
-  background:transparent; border-color:transparent; box-shadow:none;
+/* Staged opening choreography (pure deterministic CSS, zero viewport coordinate math) */
+.hero.is-opened .cover-head{ opacity:0; transform:translateY(-16px); pointer-events:none; }
+.hero.is-opened .cover-foot{ opacity:0; transform:translateY(16px); pointer-events:none; }
+.hero.is-opened .parcel-tilt{ transform:perspective(1100px) rotateX(0deg) rotateY(0deg); }
+
+.hero.is-flap-open .parcel__flap{
+  z-index:2;
+  transform:perspective(1000px) rotateX(180deg);
 }
-.hero.is-flying .cover-card__frame{ opacity:0; }
-.hero.is-flying .env__letter-clip{
-  overflow:visible; z-index:10; transform:translateZ(20px);
-}
-.hero.is-flying .env__back,
-.hero.is-flying .env__pocket,
-.hero.is-flying .env__flap,
-.hero.is-flying .env__glow{ opacity:0; transition:opacity .5s var(--ease); }
-.hero.is-flying .env__letter{
-  translate:var(--fly-x, 0px) var(--fly-y, 0px);
-  scale:var(--fly-s, 2.4);
-  transform:translate(-50%, 0) rotate(0deg) scale(1);
-  box-shadow:none; border-radius:0;
-  transition:
-    translate 1.05s cubic-bezier(.7,0,.15,1),
-    scale 1.05s cubic-bezier(.7,0,.15,1),
-    transform 1.05s var(--ease);
+.hero.is-flap-open .parcel__flap-shade{ opacity:0; }
+
+.hero.is-rising .parcel{ transform:translateY(6%) scale(1.04); }
+.hero.is-rising .parcel__letter{
+  opacity:1;
+  transform:translateY(-38%);
 }
 
-/* motion enable button (iOS needs a gesture) — compact, sits below the folio */
+html.is-leaving .parcel{
+  transform:translateY(12%) scale(1.22);
+  transition:transform .58s cubic-bezier(.4,0,.2,1);
+}
+
+/* iOS motion permission pill */
 .motion-btn{
   position:absolute; left:50%; bottom:calc(14px + env(safe-area-inset-bottom, 0px));
   transform:translateX(-50%);
   display:none; align-items:center; gap:.4em;
   font-family:var(--sans); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase;
   color:var(--gold); border:1px solid rgba(176,141,60,.45); border-radius:999px;
-  padding:.4em 1em; background:rgba(255,253,248,.72); backdrop-filter:blur(4px);
-  transition:opacity .45s var(--ease), visibility 0s .45s;
+  padding:.4em 1em; background:rgba(255,253,248,.75); backdrop-filter:blur(4px);
+  transition:opacity .35s var(--ease), visibility 0s .35s;
 }
 .hero.is-opened .motion-btn{ opacity:0; visibility:hidden; }
 .motion-btn.is-shown{ display:inline-flex; }
 .motion-btn:active{ transform:translateX(-50%) scale(.97); }
-.motion-btn.is-note{
-  color:#8a97ac; border-color:rgba(138,151,172,.5); cursor:default;
-  font-size:.56rem; letter-spacing:.06em; text-transform:none;
-}
 
 /* ============================================================
    2 · THE INVITATION CARD — classic toile card (original style)
@@ -485,10 +454,13 @@ body.cover .toile-wash{
   flex-direction:column; align-items:center; justify-content:center;
 }
 
-/* arriving from the cover: the opening gallery settles smoothly as the paper veil lifts */
-/* arriving from the cover: the opening gallery rises from behind the gatefold */
-html.from-cover .gallery{ animation:cardLand 1.2s cubic-bezier(.19,1,.22,1) .55s both; }
-@keyframes cardLand{ from{ opacity:0; transform:scale(.95) translateY(24px); } to{ opacity:1; transform:none; } }
+/* arriving from the cover: gentle upward bloom as the ivory veil lifts */
+html.from-cover .gallery{ animation:homeLand .95s cubic-bezier(.22,1,.36,1) .12s both; }
+html.from-cover .card-section{ animation:homeLand 1.05s cubic-bezier(.22,1,.36,1) .24s both; }
+@keyframes homeLand{
+  from{ opacity:0; transform:translateY(20px) scale(.985); }
+  to{ opacity:1; transform:none; }
+}
 /* short laptop screens: keep the whole letter on the first view */
 @media (min-width:861px) and (max-height:820px){
   .section.home-hero .inv-card{ max-width:min(560px, calc((100svh - 150px) / 1.3393)); }
@@ -1170,12 +1142,10 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   :root{ --gut:18px; }
   body{ line-height:1.55; }
   .vinyl{ right:14px; bottom:14px; width:58px; height:58px; }
-  .hero{ padding:16px 14px 48px; }
-  .cover-card{ width:100%; max-width:390px; padding:24px 18px 22px; gap:10px; }
-  .cover-card__frame{ inset:9px; }
-  .cover-card__eyebrow{ font-size:.6rem; letter-spacing:.28em; }
-  .cover-card__meta{ font-size:.66rem; letter-spacing:.2em; }
-  .cover-cue{ padding:7px 16px; font-size:.62rem; letter-spacing:.2em; }
+  .hero{ padding:16px 14px 44px; }
+  .cover-stage{ gap:14px; }
+  .cover-head__eyebrow{ font-size:.6rem; letter-spacing:.28em; }
+  .cover-cue{ padding:8px 18px; font-size:.62rem; letter-spacing:.2em; }
   .letter__frame{ padding:34px 22px; }
   .letter__title .script{ font-size:1.35rem; }
   .clock{ gap:6px; }
@@ -1215,5 +1185,5 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important; }
   .reveal{ opacity:1; transform:none; }
-  .floaty,.scene,.envelope__seal{ animation:none !important; }
+  .floaty,.scene,.parcel__seal,.cover-cue__dot{ animation:none !important; }
 }
