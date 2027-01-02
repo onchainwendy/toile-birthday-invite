@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=65">
+<link rel="stylesheet" href="styles.css?v=66">
 
 <!-- arriving from the cover: start under the paper veil, card still swollen -->
 <script>
@@ -213,8 +213,8 @@ try{
         <img src="assets/giftbox.webp" alt="" class="dcard__art" aria-hidden="true" loading="lazy" decoding="async">
         <span class="dcard__num">03</span>
         <h3 class="dcard__title">A gift registry</h3>
-        <p class="dcard__body" data-registry>Your presence is the only gift we ask for. If you’d still like to mark the day, the registry is just a click away.</p>
-        <p class="dcard__cta"><a class="btn btn--ghost" id="registryBtn" href="#" target="_blank" rel="noopener">Visit the registry<span class="btn__ext" aria-hidden="true">&#8599;</span></a></p>
+        <p class="dcard__body" data-registry>Your presence is the only gift we ask for. If you’d still like to mark the day, here are a few gentle favorites for Kien Mattheu.</p>
+        <p class="dcard__cta"><button class="btn btn--ghost" id="registryBtn" type="button" aria-haspopup="dialog" aria-controls="registryModal">View gift ideas</button></p>
       </article>
     </div>
   </section>
@@ -340,6 +340,124 @@ try{
   </figure>
 </div>
 
-<script src="app.js?v=44"></script>
+<!-- gift registry dialog -->
+<div class="reg-modal" id="registryModal" role="dialog" aria-modal="true" aria-labelledby="regTitle" hidden>
+  <div class="reg-modal__scrim" data-reg-close></div>
+  <div class="reg-modal__panel">
+    <button class="reg-modal__close" id="regClose" type="button" aria-label="Close gift registry">&#215;</button>
+
+    <header class="reg-modal__head">
+      <img src="assets/bow.webp" alt="" class="reg-modal__bow" aria-hidden="true" loading="lazy" decoding="async">
+      <p class="eyebrow">with gratitude</p>
+      <h2 class="reg-modal__title" id="regTitle"><span class="script">A Gift Registry</span></h2>
+      <p class="reg-modal__lede">Your presence is truly the sweetest gift. For anyone asking what Kien Mattheu loves or needs, here is a little wishlist.</p>
+    </header>
+
+    <div class="reg-group">
+      <h3 class="reg-group__title">
+        <span class="reg-group__num">01</span>
+        <span>Eczema-Friendly Skin Care</span>
+      </h3>
+      <p class="reg-note">Fragrance-free, dye-free &amp; gentle formulas are always appreciated for his sensitive skin.</p>
+      <div class="reg-grid reg-grid--products">
+        <article class="reg-item reg-item--photo">
+          <div class="reg-item__media">
+            <img src="assets/gift-cerave-cream.webp" alt="CeraVe Moisturizing Cream 16 oz jar" width="640" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="reg-item__body">
+            <span class="reg-item__tag">Moisturizer · 16 oz / 453 g</span>
+            <h4 class="reg-item__name">CeraVe Moisturizing Cream</h4>
+            <p class="reg-item__desc">National Eczema Association accepted, with 3 essential ceramides to protect dry, sensitive skin.</p>
+          </div>
+        </article>
+
+        <article class="reg-item reg-item--photo">
+          <div class="reg-item__media">
+            <img src="assets/gift-cetaphil-wash.webp" alt="Cetaphil PRO AD Derma Skin Restoring Wash 295 mL bottle" width="640" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="reg-item__body">
+            <span class="reg-item__tag">Bath Wash · 10 fl oz / 295 mL</span>
+            <h4 class="reg-item__name">Cetaphil PRO AD Derma Wash</h4>
+            <p class="reg-item__desc">Non-drying Skin Restoring Wash made for dry, itchy, eczema-prone skin with Filaggrin Technology.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="reg-group">
+      <h3 class="reg-group__title">
+        <span class="reg-group__num">02</span>
+        <span>100% Cotton Clothes · Size 12–18 Months</span>
+      </h3>
+      <ul class="reg-list">
+        <li class="reg-list__item">
+          <span class="reg-list__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3z"/></svg>
+          </span>
+          <div>
+            <h4 class="reg-list__name">Soft Cotton Onesies &amp; Sleep &amp; Plays</h4>
+            <p class="reg-list__desc">Size 12–18M · Breathable, tagless, flat seams in light blue, ivory, or soft neutrals.</p>
+          </div>
+        </li>
+        <li class="reg-list__item">
+          <span class="reg-list__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v11H5V7zM9 5v13M15 5v13M5 11h14"/></svg>
+          </span>
+          <div>
+            <h4 class="reg-list__name">Breathable Pajama Sets</h4>
+            <p class="reg-list__desc">Size 12–18M · Loose-fit 100% cotton or bamboo-cotton to keep sensitive skin cool overnight.</p>
+          </div>
+        </li>
+        <li class="reg-list__item">
+          <span class="reg-list__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6v5l-2 5H8l-2-5V9a6 6 0 0 1 6-6zM9 9h6"/></svg>
+          </span>
+          <div>
+            <h4 class="reg-list__name">Cotton Bibs, Socks &amp; Muslin Towels</h4>
+            <p class="reg-list__desc">Size 12–18M · Gentle everyday basics with soft cuffs and no rough elastic bands.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="reg-group">
+      <h3 class="reg-group__title">
+        <span class="reg-group__num">03</span>
+        <span>Little Gifts &amp; Keepsakes</span>
+      </h3>
+      <ul class="reg-list">
+        <li class="reg-list__item">
+          <span class="reg-list__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16zM4 18h16"/></svg>
+          </span>
+          <div>
+            <h4 class="reg-list__name">Board Books</h4>
+            <p class="reg-list__desc">Sturdy picture books for bedtime stories and curious little fingers.</p>
+          </div>
+        </li>
+        <li class="reg-list__item">
+          <span class="reg-list__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="6" y="13" width="12" height="7" rx="1.5"/><rect x="8" y="7" width="8" height="6" rx="1.5"/><circle cx="12" cy="4.5" r="2"/></svg>
+          </span>
+          <div>
+            <h4 class="reg-list__name">Wooden Stacking &amp; Sensory Toys</h4>
+            <p class="reg-list__desc">Simple, smooth-edged toys that invite open-ended play as he grows.</p>
+          </div>
+        </li>
+        <li class="reg-list__item">
+          <span class="reg-list__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 6h18v4H3zM12 6v14M12 6c-1.5-2.8-5-2.5-4.5 0M12 6c1.5-2.8 5-2.5 4.5 0"/></svg>
+          </span>
+          <div>
+            <h4 class="reg-list__name">Baby Essentials or Gift Cards</h4>
+            <p class="reg-list__desc">Unscented baby wipes, cotton towels, or a small gift card for everyday care.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=45"></script>
 </body>
 </html>

@@ -105,7 +105,37 @@
       elVenue.href = PARTY.venueUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PARTY.venue));
     }
     var rd = $("#rsvpDeadline");   if (rd) rd.textContent = "Kindly reply by " + PARTY.rsvpBy;
-    var rb = $("#registryBtn");    if (rb) {
+    var rb = $("#registryBtn");
+    var regModal = $("#registryModal");
+    var regClose = $("#regClose");
+    var regLastFocus = null;
+    function openRegistry() {
+      if (!regModal) return;
+      regLastFocus = document.activeElement;
+      regModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (regClose) regClose.focus();
+    }
+    function closeRegistry() {
+      if (!regModal || regModal.hidden) return;
+      regModal.hidden = true;
+      document.body.style.overflow = "";
+      if (regLastFocus && regLastFocus.focus) regLastFocus.focus();
+    }
+    if (rb && regModal) {
+      rb.addEventListener("click", function (e) {
+        if (PARTY.registry) { window.open(PARTY.registry, "_blank", "noopener"); return; }
+        e.preventDefault();
+        openRegistry();
+      });
+      if (regClose) regClose.addEventListener("click", closeRegistry);
+      $$("[data-reg-close]", regModal).forEach(function (el) {
+        el.addEventListener("click", closeRegistry);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !regModal.hidden) closeRegistry();
+      });
+    } else if (rb) {
       if (PARTY.registry) { rb.href = PARTY.registry; }
       else { rb.addEventListener("click", function (e) { e.preventDefault(); toast("Registry coming soon"); }); }
     }
