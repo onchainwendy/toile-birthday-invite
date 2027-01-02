@@ -153,7 +153,7 @@
       });
     }
     var qj = $(".toile-nav");
-    var heroSec = $("#gallery") || $("#letter");
+    var heroSec = $("#gallery:not([hidden])") || $("#letter");
     if (qj && heroSec && "IntersectionObserver" in window) {
       var qjObserver = new IntersectionObserver(function (entries) {
         qj.classList.toggle("is-visible", !entries[0].isIntersecting);

@@ -29,6 +29,7 @@
 
 /* ---------- reset ---------- */
 *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+[hidden]{ display:none !important; }
 html{ scroll-behavior:smooth; }
 body{
   font-family:var(--sans);
@@ -563,6 +564,7 @@ html.is-leaving .parcel{
 /* arriving from the cover: gentle upward bloom as the ivory veil lifts */
 html.from-cover .gallery{ animation:homeLand .95s cubic-bezier(.22,1,.36,1) .12s both; }
 html.from-cover .card-section{ animation:homeLand 1.05s cubic-bezier(.22,1,.36,1) .24s both; }
+html.from-cover .gallery[hidden] + .card-section{ animation-delay:.12s; }
 @keyframes homeLand{
   from{ opacity:0; transform:translateY(20px) scale(.985); }
   to{ opacity:1; transform:none; }
