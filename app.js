@@ -373,19 +373,48 @@
       $$(".reveal").forEach(function (el) { el.classList.add("in"); });
     }
 
-    /* ---------- phone motion 2.5D tilt on the cover ---------- */
+    /* ---------- interactive 3D tilt, sunlight sheen & shadow parallax on cover ---------- */
     var envBtn = $("#envelopeBtn");
     var tiltBox = $("#parcelTilt");
+    var heroSecCover = $("#hero");
     var motionBtn = $("#motionBtn");
     var gyroOn = false, gyroReceived = false, baseBeta = null, baseGamma = null;
+
+    function setParcelLight(rx, ry) {
+      if (!tiltBox || (envBtn && envBtn.classList.contains("is-open"))) return;
+      tiltBox.style.setProperty("--mx", rx.toFixed(2) + "deg");
+      tiltBox.style.setProperty("--my", ry.toFixed(2) + "deg");
+      /* Shift specular paper sheen and table shadow in response to tilt */
+      var gx = Math.max(10, Math.min(90, 42 - ry * 3.2));
+      var gy = Math.max(8, Math.min(88, 28 + rx * 2.8));
+      var sx = Math.max(-14, Math.min(14, -ry * 1.15));
+      var sy = Math.max(4, Math.min(22, 12 + rx * 0.85));
+      tiltBox.style.setProperty("--gx", gx.toFixed(1) + "%");
+      tiltBox.style.setProperty("--gy", gy.toFixed(1) + "%");
+      tiltBox.style.setProperty("--sx", sx.toFixed(1) + "px");
+      tiltBox.style.setProperty("--sy", sy.toFixed(1) + "px");
+    }
+
+    /* Desktop pointer parallax across the cover stage */
+    if (heroSecCover && tiltBox && !reduceMotion && matchMedia("(hover:hover)").matches) {
+      heroSecCover.addEventListener("pointermove", function (e) {
+        if (!envBtn || envBtn.classList.contains("is-open")) return;
+        var nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+        var ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+        setParcelLight(-ny * 13, nx * 15);
+      });
+      heroSecCover.addEventListener("pointerleave", function () {
+        if (!envBtn || envBtn.classList.contains("is-open")) return;
+        setParcelLight(2.5, -2);
+      });
+    }
 
     function applyTilt(beta, gamma) {
       if (!tiltBox || (envBtn && envBtn.classList.contains("is-open"))) return;
       if (baseBeta === null) { baseBeta = beta; baseGamma = gamma; }
       var db = Math.max(-26, Math.min(26, beta - baseBeta));
       var dg = Math.max(-26, Math.min(26, gamma - baseGamma));
-      tiltBox.style.setProperty("--mx", (-db * 0.55).toFixed(2) + "deg");
-      tiltBox.style.setProperty("--my", ( dg * 0.55).toFixed(2) + "deg");
+      setParcelLight(-db * 0.45, dg * 0.45);
     }
     function onGyro(e) {
       if (e.beta === null || e.gamma === null) return;
@@ -454,6 +483,8 @@
         if (tiltBox) {
           tiltBox.style.setProperty("--mx", "0deg");
           tiltBox.style.setProperty("--my", "0deg");
+          tiltBox.style.setProperty("--sx", "0px");
+          tiltBox.style.setProperty("--sy", "12px");
         }
         var hero = envBtn.closest(".hero");
         if (hero) hero.classList.add("is-opened");

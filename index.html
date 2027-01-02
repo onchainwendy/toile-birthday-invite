@@ -22,8 +22,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="preload" as="image" href="assets/cover-seal.webp">
-<link rel="preload" as="image" href="assets/open-envelope-liner.webp">
-<link rel="stylesheet" href="styles.css?v=63">
+<link rel="preload" as="image" href="assets/env-pocket.webp">
+<link rel="preload" as="image" href="assets/env-flap-front.webp">
+<link rel="preload" as="image" href="assets/env-flap-back.webp">
+<link rel="preload" as="image" href="assets/env-back.webp">
+<link rel="stylesheet" href="styles.css?v=64">
 </head>
 <body class="cover">
 
@@ -71,76 +74,64 @@
       </header>
 
       <div class="parcel-wrap">
+        <!-- Soft watercolor toile marginalia framing the floating parcel -->
+        <div class="parcel-deco" aria-hidden="true">
+          <img src="assets/cloud.webp" alt="" class="parcel-deco__item parcel-deco__cloud-l" decoding="async">
+          <img src="assets/cloud.webp" alt="" class="parcel-deco__item parcel-deco__cloud-r" decoding="async">
+          <img src="assets/elephant.webp" alt="" class="parcel-deco__item parcel-deco__elephant" decoding="async">
+          <img src="assets/giraffe-sitting.webp" alt="" class="parcel-deco__item parcel-deco__giraffe" decoding="async">
+        </div>
+
         <button class="parcel-btn" id="envelopeBtn" type="button" aria-label="Open the invitation">
-          <div class="parcel-tilt" id="parcelTilt" aria-hidden="true">
-            <div class="parcel">
-              <span class="parcel__shadow"></span>
+          <div class="parcel-float">
+            <div class="parcel-tilt" id="parcelTilt" aria-hidden="true">
+              <div class="parcel">
+                <span class="parcel__aura"></span>
+                <span class="parcel__shadow"></span>
+                <span class="parcel__contact"></span>
 
-              <!-- z=1: interior back board lined with French blue toile -->
-              <span class="parcel__back">
-                <span class="parcel__back-liner"></span>
-              </span>
+                <!-- z=1: real cotton interior back board lined with French blue toile -->
+                <span class="parcel__back">
+                  <img src="assets/env-back.webp" alt="" class="parcel__img" fetchpriority="high" decoding="async">
+                </span>
 
-              <!-- z=3: pocket-clipped slot holding the ivory letterpress card -->
-              <span class="parcel__slot">
-                <span class="parcel__letter">
-                  <span class="parcel__letter-border">
-                    <span class="parcel__letter-kicker">The Invitation</span>
-                    <span class="parcel__letter-name script">Kien Mattheu</span>
-                    <span class="parcel__letter-rule"><i></i></span>
-                    <span class="parcel__letter-note">First Birthday Celebration</span>
+                <!-- z=3: pocket-clipped slot holding the toile-framed letterpress card -->
+                <span class="parcel__slot">
+                  <span class="parcel__letter">
+                    <span class="parcel__letter-plaque">
+                      <img src="assets/bow.webp" alt="" class="parcel__letter-bow" decoding="async">
+                      <span class="parcel__letter-kicker">Calling All Party Animals</span>
+                      <span class="parcel__letter-name script">Kien Mattheu</span>
+                      <span class="parcel__letter-rule"><i></i></span>
+                      <span class="parcel__letter-note">First Birthday Celebration</span>
+                    </span>
                   </span>
                 </span>
-              </span>
 
-              <!-- z=4: folded linen-blue front pocket -->
-              <span class="parcel__pocket">
-                <svg class="parcel__svg" viewBox="0 0 420 286" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="pLeft" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#879ec3"/>
-                      <stop offset="100%" stop-color="#6c84ac"/>
-                    </linearGradient>
-                    <linearGradient id="pRight" x1="1" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#8fa6cb"/>
-                      <stop offset="100%" stop-color="#7088b0"/>
-                    </linearGradient>
-                    <linearGradient id="pBottom" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#98afd3"/>
-                      <stop offset="100%" stop-color="#7890b8"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M0,0 L214,154 L0,286 Z" fill="url(#pLeft)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-                  <path d="M420,0 L206,154 L420,286 Z" fill="url(#pRight)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-                  <path d="M0,286 L186,136 Q210,118 234,136 L420,286 Z" fill="url(#pBottom)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
-                </svg>
-                <span class="parcel__flap-shade"></span>
-              </span>
-
-              <!-- z=5 closed -> z=2 open: isolated 3D hinged top flap -->
-              <span class="parcel__flap">
-                <span class="parcel__flap-front">
-                  <svg class="parcel__svg" viewBox="0 0 420 172" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="pFlapOut" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#9eb4d7"/>
-                        <stop offset="58%" stop-color="#879ec4"/>
-                        <stop offset="100%" stop-color="#778fb8"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M0,0 L420,0 L420,8 L234,158 Q210,175 186,158 L0,8 Z" fill="url(#pFlapOut)" stroke="rgba(34,52,80,0.14)" stroke-width="1.1"/>
-                  </svg>
+                <!-- z=4: real handmade cotton-paper front pocket + dynamic flap shadow -->
+                <span class="parcel__pocket">
+                  <img src="assets/env-pocket.webp" alt="" class="parcel__img" fetchpriority="high" decoding="async">
+                  <img src="assets/env-flap-shadow.webp" alt="" class="parcel__flap-shade" decoding="async">
+                  <span class="parcel__sheen"></span>
                 </span>
-                <span class="parcel__flap-back">
-                  <svg class="parcel__svg" viewBox="0 0 420 172" preserveAspectRatio="none">
-                    <path d="M0,172 L420,172 L420,164 L234,14 Q210,-3 186,14 L0,164 Z" fill="#7d94bc" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-                  </svg>
-                  <span class="parcel__flap-liner"></span>
-                </span>
-              </span>
 
-              <!-- z=6: pearl wax seal centered on the flap tip -->
-              <img src="assets/cover-seal.webp" alt="" class="parcel__seal" fetchpriority="high" decoding="async">
+                <!-- z=5 closed -> z=2 open: isolated 3D cotton top flap -->
+                <span class="parcel__flap">
+                  <span class="parcel__flap-front">
+                    <img src="assets/env-flap-front.webp" alt="" class="parcel__img" fetchpriority="high" decoding="async">
+                    <span class="parcel__sheen parcel__sheen--flap"></span>
+                  </span>
+                  <span class="parcel__flap-back">
+                    <img src="assets/env-flap-back.webp" alt="" class="parcel__img" fetchpriority="high" decoding="async">
+                  </span>
+                </span>
+
+                <!-- z=6: pearl wax seal with periodic pearlescent glint -->
+                <span class="parcel__seal-wrap">
+                  <img src="assets/cover-seal.webp" alt="" class="parcel__seal" fetchpriority="high" decoding="async">
+                  <span class="parcel__seal-glint"></span>
+                </span>
+              </div>
             </div>
           </div>
         </button>
@@ -164,6 +155,6 @@
 
 </main>
 
-<script src="app.js?v=42"></script>
+<script src="app.js?v=43"></script>
 </body>
 </html>
