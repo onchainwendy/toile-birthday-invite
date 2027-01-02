@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=68">
+<link rel="stylesheet" href="styles.css?v=69">
 
 <!-- arriving from the cover: start under the paper veil, card still swollen -->
 <script>
@@ -360,7 +360,7 @@ try{
         <span>Eczema-Friendly Skin Care</span>
       </h3>
       <p class="reg-note">Fragrance-free, dye-free &amp; gentle formulas are always appreciated for his sensitive skin.</p>
-      <div class="reg-grid reg-grid--products">
+      <div class="reg-grid reg-grid--products" id="regCarousel">
         <article class="reg-item reg-item--photo">
           <div class="reg-item__media">
             <img src="assets/gift-cerave-cream.webp?v=2" alt="CeraVe Moisturizing Cream 16 oz jar" width="567" height="600" loading="lazy" decoding="async">
@@ -382,6 +382,10 @@ try{
             <p class="reg-item__desc">Non-drying Skin Restoring Wash made for dry, itchy, eczema-prone skin with Filaggrin Technology.</p>
           </div>
         </article>
+      </div>
+      <div class="reg-dots" id="regDots" aria-label="Skin care carousel pagination">
+        <button class="reg-dot is-active" type="button" aria-label="Show item 1" data-reg-slide="0"></button>
+        <button class="reg-dot" type="button" aria-label="Show item 2" data-reg-slide="1"></button>
       </div>
     </div>
 
@@ -460,6 +464,6 @@ try{
   </div>
 </div>
 
-<script src="app.js?v=45"></script>
+<script src="app.js?v=46"></script>
 </body>
 </html>

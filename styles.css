@@ -1228,6 +1228,14 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   line-height:1.25; color:var(--ink);
 }
 .reg-list__desc{ font-size:.85rem; line-height:1.5; color:#52637e; margin-top:2px; }
+.reg-dots{ display:none; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
+.reg-dot{
+  width:7px; height:7px; padding:0; border-radius:50%;
+  border:1px solid var(--blue-mid); background:transparent;
+  transition:width .25s var(--ease), background .25s var(--ease);
+}
+.reg-dot.is-active{ width:20px; border-radius:999px; background:var(--blue); border-color:var(--blue); }
+.reg-dot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
 
 /* ============================================================
    4f · RETURN-VISIT COMFORT — quick-jump, inline errors, folds
@@ -1418,7 +1426,19 @@ html{ scrollbar-color:var(--blue-soft) var(--paper-deep); scrollbar-width:thin; 
   .lightbox__btn--prev{ left:8px; }
   .lightbox__btn--next{ right:8px; }
   .lightbox__btn--close{ top:8px; right:8px; }
-  .reg-grid--products{ grid-template-columns:1fr; }
+  .reg-grid--products{
+    display:flex; gap:12px;
+    overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    margin:14px -14px 0; padding:4px 14px 10px;
+    scroll-padding-inline:14px;
+  }
+  .reg-grid--products::-webkit-scrollbar{ display:none; }
+  .reg-grid--products .reg-item{
+    flex:0 0 82%; max-width:290px;
+    scroll-snap-align:center;
+  }
+  .reg-dots{ display:flex; }
   .reg-modal__scroll{ margin:6px; padding:26px 14px 24px; }
   .reg-modal__close{ top:12px; right:12px; width:34px; height:34px; font-size:1.18rem; }
 }

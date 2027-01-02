@@ -135,6 +135,35 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !regModal.hidden) closeRegistry();
       });
+      var regTrack = $("#regCarousel");
+      var regDots = $$("[data-reg-slide]", regModal);
+      if (regTrack && regDots.length) {
+        var regCards = $$(".reg-item", regTrack);
+        regDots.forEach(function (dot) {
+          dot.addEventListener("click", function () {
+            var idx = parseInt(dot.getAttribute("data-reg-slide"), 10) || 0;
+            if (regCards[idx]) {
+              regTrack.scrollTo({ left: regCards[idx].offsetLeft - 14, behavior: "smooth" });
+            }
+          });
+        });
+        var regScrollTick = null;
+        regTrack.addEventListener("scroll", function () {
+          if (regScrollTick) return;
+          regScrollTick = window.requestAnimationFrame(function () {
+            regScrollTick = null;
+            var center = regTrack.scrollLeft + regTrack.clientWidth / 2;
+            var best = 0, bestDist = Infinity;
+            regCards.forEach(function (c, i) {
+              var d = Math.abs((c.offsetLeft + c.offsetWidth / 2) - center);
+              if (d < bestDist) { bestDist = d; best = i; }
+            });
+            regDots.forEach(function (dot, i) {
+              dot.classList.toggle("is-active", i === best);
+            });
+          });
+        }, { passive: true });
+      }
     } else if (rb) {
       if (PARTY.registry) { rb.href = PARTY.registry; }
       else { rb.addEventListener("click", function (e) { e.preventDefault(); toast("Registry coming soon"); }); }
